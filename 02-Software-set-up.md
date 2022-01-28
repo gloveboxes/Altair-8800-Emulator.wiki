@@ -1,4 +1,4 @@
-In this unit, you'll install the software required for Azure Sphere development.
+# In this unit, you'll install the software required for Azure Sphere development.
 
 The following list outlines the steps you'll need to complete. Be sure to follow the steps for your computer operating system.
 
@@ -110,11 +110,19 @@ The following packages are optional, but recommended if you wish to explore the 
 
 For Windows users, you must clone the project into the WSL2 filesystem. Not the Windows filesystem.
 
-Use the following command to clone the Altair8800Linux GitHub repository.
+Use the following commands to clone the Altair8800Linux GitHub repo to your computer.
 
-```bash
-git clone --recurse-submodules git clone --recurse-submodules https://github.com/gloveboxes/Altair8800Linux.git
-```
+1. Clone the repo
+
+    ```bash
+    git clone https://github.com/gloveboxes/Altair8800Linux.git
+    ```
+
+1. Git initialize the repo submodules
+
+    ```bash
+    cd Altair8800Linux && git submodule update --init --recursive
+    ```
 
 ### Build the Altair 8800 emulator
 
