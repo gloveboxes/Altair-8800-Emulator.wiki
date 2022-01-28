@@ -11,3 +11,4 @@ The following list outlines the steps that you'll follow in the next exercise to
 1. Configure the Mosquitto MQTT broker.
 1. Start the Mosquitto broker with the new configuration.
 1. Start the Web Terminal HTTP server.
+ 
