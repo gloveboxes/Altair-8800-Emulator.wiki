@@ -118,7 +118,7 @@ Use the following commands to clone the Altair8800Linux GitHub repo to your comp
     git clone https://github.com/gloveboxes/Altair8800Linux.git
     ```
 
-1. Git initialize the repo submodules
+1. Initialize the repo submodules
 
     ```bash
     cd Altair8800Linux && git submodule update --init --recursive
