@@ -1,4 +1,4 @@
-# Altair Emulator web terminal
+# Altair Emulator Web Terminal
 
 The Altair emulator connects to an MQTT broker and redirects standard input and output messages over [MQTT](https://en.wikipedia.org/wiki/MQTT?azure-portal=true). The Web terminal application connects to the MQTT broker and listens for messages from the Altair emulator.
 
