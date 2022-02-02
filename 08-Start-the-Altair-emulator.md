@@ -39,8 +39,9 @@ You need to pass the IoT Central and derived device key to your application.
 
     **"args": ["-s", "<YOUR_SCOPE_ID>", "-d", "<YOUR_DEVICE_ID>", "-k", "<YOUR_DERIVED_DEVICE_KEY>"],**
 
-1. Save the launch.json file
-1. Press <kbd>F5</kbd> to compile and launch the Altair emulator
+1. Save the launch.json file.
+1. Select the **Clang** Kit.
+1. Press <kbd>F5</kbd> to compile and launch the Altair emulator.
 
 ## Run the Altair emulator from the command line
 
