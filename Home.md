@@ -1,4 +1,4 @@
-# Welcome to the Altair8800Linux wiki
+# Welcome to the Cloud Enabled Altair 8800 Emulator in C for Unix-like operating systems wiki
 
 For reference until all the docs in place. Refer to [Learn computing fundamentals with Altair 8800 and Azure Sphere](https://docs.microsoft.com/en-us/learn/paths/altair-azure-sphere-computing-fundamentals/).
 
