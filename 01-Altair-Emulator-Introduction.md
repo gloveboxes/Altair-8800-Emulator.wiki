@@ -1,4 +1,4 @@
-# Altair 8800 Emulator on Linux
+# Altair 8800 Emulator for Unit-like operating systems
 
 Welcome to the learning path about the cloud-connected Altair 8800 emulator. In this module, you'll learn about the hardware requirements for the Altair emulator and how to install the required software on your computer.
 

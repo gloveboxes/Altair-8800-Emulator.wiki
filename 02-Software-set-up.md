@@ -98,14 +98,6 @@ If you are building the Altair project on a Raspberry Pi with a PI Sense HAT the
 1. Select **Finish**
 1. Press <kbd>ENTER</kbd>
 
-## Install optional software packages
-
-The following packages are optional, but recommended if you wish to explore the Altair 8800 emulator source code.
-
-1. Install [Visual Studio Code](https://code.visualstudio.com&azure-portal=true).
-1. Install the [Visual Studio Code Remote-WSL extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl&azure-portal=true).
-1. Install the [Visual Studio Code CodeLLDB extension](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb)
-
 ### Clone the repository
 
 For Windows users, you must clone the project into the WSL2 filesystem. Not the Windows filesystem.
