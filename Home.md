@@ -9,7 +9,7 @@ The Cloud Enabled Altair 8800 Emulator in C for Unix-like operating systems:
 
 ## Altair Emulator on Unix-like operating systems documentation
 
-Navigate the wiki documentation in order starting from the **01 Altair Emulator Introduction** page.
+Navigate the wiki sidebar documentation in order starting from the **01 Altair Emulator Introduction** page.
 
 ## MS Learn documentation
 
