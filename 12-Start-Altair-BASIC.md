@@ -36,7 +36,7 @@ To program the Altair, you first need to connect the web terminal to the Altair 
 Altair BASIC responds with the amount of memory and version information.
 
 > [!div class="mx-imgBorder"]
-> ![Screenshot that shows Altair BASIC starting.](../media/altair-basic-init.png)
+> ![Screenshot that shows Altair BASIC starting.](media/altair-basic-init.png)
 
 ## Write and run an application
 
@@ -51,7 +51,7 @@ Altair BASIC responds with the amount of memory and version information.
    Your web terminal should look similar to the following image.
 
    > [!div class="mx-imgBorder"]
-   > ![The illustration shows Altair BASIC with your first program.](../media/altair-basic-first-program.png)
+   > ![The illustration shows Altair BASIC with your first program.](media/altair-basic-first-program.png)
 
 1. Run the program by entering the following command:
 

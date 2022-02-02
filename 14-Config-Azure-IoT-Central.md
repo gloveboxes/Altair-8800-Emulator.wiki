@@ -34,7 +34,9 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
 1. On the left pane, select **Views**, and then select the **Editing device and cloud data** tile.
 
-    :::image type="content" source="../media/iot-central-view-properties-create.png" alt-text="Screenshot that shows the tile for editing device and cloud data.":::
+    ![](media/iot-central-view-properties-create.png)
+
+    <!-- :::image type="content" source="../media/iot-central-view-properties-create.png" alt-text="Screenshot that shows the tile for editing device and cloud data."::: -->
 
 1. For **Form name**, enter **Properties**.
 
@@ -56,7 +58,9 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
 1. On the left pane, select **Views**, and then select the **Visualizing the device** tile.
 
-    :::image type="content" source="../media/iot-central-visualize-create.png" alt-text="Screenshot that shows the tile for visualizing the device.":::
+    ![](media/iot-central-visualize-create.png)
+
+    <!-- :::image type="content" source="../media/iot-central-visualize-create.png" alt-text="Screenshot that shows the tile for visualizing the device."::: -->
 
 1. Name the view **Environment**.
 1. In the **Start with a visual** list, select **Line chart**, and then select **Add tile**.
@@ -66,7 +70,9 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 1. Select **Capability**.
 1. In the capability list, select **Pressure**.
 
-    :::image type="content" source="../media/iot-central-visualize-tile-capabilities.png" alt-text="Screenshot that the Telemetry section for selecting capabilities.":::
+    ![](media/iot-central-visualize-tile-capabilities.png)
+
+    <!-- :::image type="content" source="../media/iot-central-visualize-tile-capabilities.png" alt-text="Screenshot that the Telemetry section for selecting capabilities."::: -->
 
 1. Select **Update**.
 1. Select **Save**.
@@ -76,7 +82,9 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
 To publish the template to the Azure IoT Central application, select the **Publish** button.
 
-:::image type="content" source="../media/iot-central-template-publish.png" alt-text="Screenshot of the pane for customizing an interface, with the Publish button.":::
+![](media/iot-central-template-publish.png)
+
+<!-- :::image type="content" source="../media/iot-central-template-publish.png" alt-text="Screenshot of the pane for customizing an interface, with the Publish button."::: -->
 
 ## View your Altair device
 

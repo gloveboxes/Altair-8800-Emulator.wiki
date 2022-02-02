@@ -202,7 +202,7 @@ The CP/M disk image includes the Word-Master text editor. To use Word-Master, yo
 
 To switch between line input mode and character input mode, select **Ctrl+L**. When you're finished with Word-Master, switch back to line input mode. Web terminal communications over MQTT in line input mode are more efficient.
 
-![Screenshot of Altair running the Word-Master text editor.](../media/word-master-character-mode.png)
+![Screenshot of Altair running the Word-Master text editor.](media/word-master-character-mode.png)
 
 For more information, view the [Word-Master user's guide](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Word-Master_Manual.pdf?azure-portal=true).
 
