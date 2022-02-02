@@ -95,9 +95,7 @@ You can learn more about BASIC from the following BASIC applications included wi
 
 ## Use ports to read temperature and air pressure
 
-The BASIC language has an extensibility mechanism called ports. The Altair emulator includes support for ports that the *IOT.BAS* application uses. The *IOT.BAS* application calls *in* port 43 to read the temperature and port 44 to read the air pressure. These calls are routed to the C `sphere_port_in` value in *main.c* of the Altair emulator.
-
-If you have an Avnet Azure Sphere Starter Kit, the temperature and pressure data is read from the onboard sensors. If you have an Azure Sphere device from Seeed Studio, random temperature and pressure data is used.
+The BASIC language has an extensibility mechanism called ports. The Altair emulator includes support for ports that the *IOT.BAS* application uses. The *IOT.BAS* application calls *in* port 43 to read the temperature and port 44 to read the air pressure. These calls are routed to the C `sphere_port_in` value in *main.c* of the Altair emulator. Random temperature and pressure data is used.
 
 The following BASIC program is a listing of *IOT.BAS*:
 
@@ -180,7 +178,7 @@ static uint8_t sphere_port_in(uint8_t port) {
 When you run this application, temperature and pressure data is published to Azure IoT Central. You can view the data in the Azure IoT Central web portal, under the **Environment** tab for your device.
 
 > [!div class="mx-imgBorder"]
-> ![Screenshot that shows an I o T Central chart.](../media/iot-central-environment-chart.png)
+> ![Screenshot that shows an I o T Central chart.](media/iot-central-environment-chart.png)
 
 ### Extend the IOT.BAS app
 

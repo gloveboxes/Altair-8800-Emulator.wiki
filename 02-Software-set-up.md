@@ -1,4 +1,4 @@
-# In this unit, you'll install the software required for Azure Sphere development.
+# In this unit, you'll install the software required for the Altair emulator
 
 The following list outlines the steps you'll need to complete. Be sure to follow the steps for your computer operating system.
 
