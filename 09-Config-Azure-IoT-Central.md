@@ -14,7 +14,7 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
 1. On the left pane, select **Device**, select **Manage template**, then select **Edit template**.
 
-1. Select **Customize**, and then expand the **Desired temperature** property.
+1. Select **Customize**, and then expand the **LED brightness** property.
 
    Update the property by using the information from the following table:
 
@@ -28,8 +28,6 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
 1. Select **Save**.
 
-1. Repeat the preceding steps for the **LED brightness**, **CPU state**, and **Local serial port** properties.
-
 ### Add the Properties view
 
 1. On the left pane, select **Views**, and then select the **Editing device and cloud data** tile.
@@ -38,7 +36,7 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
     <!-- :::image type="content" source="../media/iot-central-view-properties-create.png" alt-text="Screenshot that shows the tile for editing device and cloud data."::: -->
 
-1. For **Form name**, enter **Properties**.
+1. Name the form **Properties**.
 
 1. Expand **Properties**.
 
@@ -46,10 +44,22 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
     <!-- :::image type="content" source="../media/iot-central-template-properties-select-properties.png" alt-text="Screenshot that shows the controls for expanding and viewing the Properties list."::: -->
 
-1. Select the checkboxes next to the following properties:
-
-    * **LED brightness**
-
+1. Select the following the properties:
+    - Software version
+    - Start time
+1. Select **Add section**.
+1. Select the following the properties:
+    - Humidity
+    - Pressure
+    - Temperature
+    - Weather
+1. Select **Add section**.
+1. Select the following the properties:
+    - CountryCode
+    - Location
+1. Select **Add section**.
+1. Select the following the properties:
+    - LED brightness
 1. Select **Add section**.
 1. Select **Save**.
 1. Select **Back**.
@@ -64,11 +74,14 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
 1. Name the view **Environment**.
 1. In the **Start with a visual** list, select **Line chart**, and then select **Add tile**.
-1. Select the **Configure** icon on the tile.
+1. Select the **Edit** icon on the tile.
+1. Name the chart **Weather**.
 1. Select **Capability**.
-1. In the capability list, select **Temperature**.
+1. In the capability list, select **temperature**.
 1. Select **Capability**.
-1. In the capability list, select **Pressure**.
+1. In the capability list, select **pressure**.
+1. Select **Capability**.
+1. In the capability list, select **humidity**.
 
     ![](media/iot-central-visualize-tile-capabilities.png)
 
@@ -88,7 +101,7 @@ To publish the template to the Azure IoT Central application, select the **Publi
 
 ## View your Altair device
 
-1. On the left pane, select **Devices**, select the **Altair on Azure Sphere** template, and then select your device.
+1. On the left pane, select **Devices**, select the **Altair Emulator** template, and then select your device.
 
 1. To explore the device views, select the various tabs.
 

@@ -72,6 +72,21 @@ Follow these steps to install the required packages.
 
 ## Raspberry Pi users
 
+### Install Raspberry Pi OS
+
+The easiest way to install Raspberry Pi OS is to use the latest version of the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
+
+1. Learn how to use the [Raspberry Pi Imager](https://youtu.be/ntaXWS8Lk34).
+1. Select the Raspberry Pi Imager settings icon to configure the operating system installation, wifi settings and more.
+1. Use Raspberry Pi OS 64 bit if [compatible](https://www.raspberrypi.com/software/operating-systems/) with your Raspberry Pi.
+
+### Raspberry pi OS 64bit
+
+If using Raspberry Pi OS 64 bit then you need to manually set up the WiFi network. Follow
+[Raspberry Pi OS 64bit set up](https://gist.github.com/bartosjiri/c54978791fb9f599e95a086cccc6f3b4).
+
+## Connect to your Raspberry Pi
+
 1. From your desktop computer, start an SSH session to your Raspberry Pi.
 1. From the SSH session, run the following command to install the required packages
 
