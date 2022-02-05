@@ -76,16 +76,12 @@ Follow these steps to install the required packages.
 
 The easiest way to install Raspberry Pi OS is to use the latest version of the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
 
+1. Check which version of Raspberry Pi OS your Raspberry Pi is [compatible](https://www.raspberrypi.com/software/operating-systems/) with.
+1. If compatible, then install Raspberry Pi OS 64 bit **no desktop** to maximize memory for the Altair emulator build process.  
 1. Learn how to use the [Raspberry Pi Imager](https://youtu.be/ntaXWS8Lk34).
-1. Select the Raspberry Pi Imager settings icon to configure the operating system installation, wifi settings and more.
-1. Use Raspberry Pi OS 64 bit if [compatible](https://www.raspberrypi.com/software/operating-systems/) with your Raspberry Pi.
+1. Select the Raspberry Pi Imager Settings icon to configure the operating system installation, wifi settings and more.
 
-### Raspberry pi OS 64bit
-
-If using Raspberry Pi OS 64 bit then you need to manually set up the WiFi network. Follow
-[Raspberry Pi OS 64bit set up](https://gist.github.com/bartosjiri/c54978791fb9f599e95a086cccc6f3b4).
-
-## Connect to your Raspberry Pi
+### Connect to your Raspberry Pi
 
 1. From your desktop computer, start an SSH session to your Raspberry Pi.
 1. From the SSH session, run the following command to install the required packages
@@ -96,7 +92,7 @@ If using Raspberry Pi OS 64 bit then you need to manually set up the WiFi networ
 
 ### Raspberry Pi Sense HAT support
 
-If you are building the Altair project on a Raspberry Pi with a PI Sense HAT then you need to enable I2C support.
+If you are building the Altair project on a Raspberry Pi with a [Raspberry Pi PI Sense HAT](https://www.raspberrypi.com/products/sense-hat/) then you need to enable the I2C bus.
 
 1. Open a Terminal window
 1. Run the following command to start the Raspberry Pi config utility.
@@ -113,22 +109,22 @@ If you are building the Altair project on a Raspberry Pi with a PI Sense HAT the
 1. Select **Finish**
 1. Press <kbd>ENTER</kbd>
 
-### Clone the repository
+### Clone the Altair emulator repository
 
 For Windows users, you must clone the project into the WSL2 filesystem. Not the Windows filesystem.
 
-Use the following commands to clone the Altair8800Linux GitHub repo to your computer.
+Run the following commands to clone the Altair8800 emulator repo to your computer.
 
 1. Clone the repo
 
     ```bash
-    git clone https://github.com/gloveboxes/Altair8800Linux.git
+    git clone https://github.com/gloveboxes/Altair8800.Emulator.UN-X.git
     ```
 
 1. Initialize the repo submodules
 
     ```bash
-    cd Altair8800Linux && git submodule update --init --recursive
+    cd Altair8800.Emulator.UN-X && git submodule update --init --recursive
     ```
 
 ### Build the Altair 8800 emulator
@@ -142,7 +138,8 @@ Test that you can build the Altair 8800 project.
     cd AltairHL_emulator && \
     mkdir -p build && \
     cmake -B build && \
-    cmake --build build --config release --target all
+    cmake --build build --config release --target all && \
+    cd ..
     ```
 
 1. Check the build completion message to confirm a successful build. The build completion message will be similar to `[100%] Built target serializer`. If the build process fails, check that you installed all the required packages.
