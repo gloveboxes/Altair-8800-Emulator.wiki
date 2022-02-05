@@ -15,7 +15,7 @@ Navigate the wiki sidebar documentation in order starting from the **01 Altair E
 
 For further documentation refer to [Learn computing fundamentals with Altair 8800 and Azure Sphere](https://docs.microsoft.com/en-us/learn/paths/altair-azure-sphere-computing-fundamentals/).
 
-## Altair emulator and Azure Data and AI services
+## Altair 8800 meets Azure Data and AI services
 
 The Altair emulator integrates with Azure IoT, Data, and AI services, along with Open Weather Map. Have some fun with some retro computing, running software from yesteryear, and learn new cloud Data and AI skills too.
 

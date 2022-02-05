@@ -30,3 +30,25 @@ From the Azure management portal
 1. Select the **Weather** database you just created.
 1. Name the Table **Telemetry**.
 1. Select **Save**
+
+
+## Define the query
+
+```sql
+    SELECT
+        deviceId as DeviceId,
+        AVG(telemetry.temperature) AS Temperature,
+        AVG(telemetry.humidity) AS Humidity,
+        AVG(telemetry.pressure) AS Pressure,
+        MAX(enqueuedTime) AS TimeStamp,
+        telemetry.latitude as Latitude,
+        telemetry.longitude as Longitude,
+        Count(*) as Count
+    INTO [weather-storage]
+    FROM [weather-eh] TIMESTAMP BY enqueuedTime
+    GROUP BY
+        deviceId,
+        telemetry.latitude,
+        telemetry.longitude,
+        TumblingWindow(minute, 5)
+```
