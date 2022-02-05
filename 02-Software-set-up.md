@@ -109,6 +109,8 @@ If you are building the Altair project on a Raspberry Pi with a [Raspberry Pi PI
 1. Select **Finish**
 1. Press <kbd>ENTER</kbd>
 
+Note. Later, you will learn how to control the brightness of the Pi Sense HAT LED Panel from Azure IoT Central.
+
 ### Clone the Altair emulator repository
 
 For Windows users, you must clone the project into the WSL2 filesystem. Not the Windows filesystem.
