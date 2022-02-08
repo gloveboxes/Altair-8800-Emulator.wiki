@@ -1,5 +1,17 @@
 # Run the Altair emulator
 
+## Docker
+
+```bash build the Altair8800 image
+docker build --pull --rm -f "Docker/dockerfile" -t altair8800:latest "Docker"
+```
+
+### Run the Docker Altair8800 container
+
+```bash
+docker run -d  -p 8081:8081 -p 8080:8080 --name altair8800  altair8800:latest 
+```
+
 ## Open Web Terminal
 
 You will connect to the Altair emulator using the Web Terminal.
