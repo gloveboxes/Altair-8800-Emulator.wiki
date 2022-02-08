@@ -73,5 +73,5 @@ On Linux, macOS, and Windows Subsystem for Linux, run the following commands:
 1. Run the following command to start the Altair Web Terminal HTTP server.
 
     ```bash
-    cd Terminal && python3 -m http.server 8081 &
+    cd Terminal && nohup python3 -m http.server 8081 &
     ```

@@ -79,6 +79,12 @@ Test that you can build the Altair 8800 project.
 ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>"
 ```
 
+You can also run the Altair emulator as a background with the following command.
+
+```bash
+nohup ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" &
+```
+
 ## Start exploring the Altair emulator
 
 1. Switch back to your web browser and you will see the Altair emulator has started.
