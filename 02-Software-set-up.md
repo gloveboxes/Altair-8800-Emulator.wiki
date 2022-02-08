@@ -147,3 +147,7 @@ Test that you can build the Altair 8800 project.
 1. Check the build completion message to confirm a successful build. The build completion message will be similar to `[100%] Built target serializer`. If the build process fails, check that you installed all the required packages.
 
 1. Close the command prompt.
+
+## Docker
+
+Install Docker.
