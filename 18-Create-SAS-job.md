@@ -35,20 +35,28 @@ From the Azure management portal
 ## Define the query
 
 ```sql
+-- https://docs.microsoft.com/en-us/azure/stream-analytics/stream-analytics-parsing-json
+
+WITH Telemetry AS (
     SELECT
         deviceId as DeviceId,
+        enrichments.deviceName as DeviceName,
+        telemetry.latitude as Latitude,
+        telemetry.longitude as Longitude,
         AVG(telemetry.temperature) AS Temperature,
         AVG(telemetry.humidity) AS Humidity,
         AVG(telemetry.pressure) AS Pressure,
         MAX(enqueuedTime) AS TimeStamp,
-        telemetry.latitude as Latitude,
-        telemetry.longitude as Longitude,
         Count(*) as Count
-    INTO [weather-storage]
     FROM [weather-eh] TIMESTAMP BY enqueuedTime
     GROUP BY
         deviceId,
+        enrichments.deviceName,
         telemetry.latitude,
         telemetry.longitude,
         TumblingWindow(minute, 5)
+)
+
+SELECT * INTO [weather-storage] FROM Telemetry
+SELECT * INTO [weather-cosmosdb] FROM Telemetry
 ```
