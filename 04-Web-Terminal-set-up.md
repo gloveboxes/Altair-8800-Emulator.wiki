@@ -9,7 +9,7 @@ Load the Mosquitto configuration file. The configuration file defines the ports 
 ## Windows Subsystem for Linux users
 
 1. Open an WSL Ubuntu Terminal window.
-1. Go to the *Altair8800Linux* folder that you cloned to your computer.
+1. Go to the *Altair8800* folder that you cloned to your computer.
 1. Run the following command to load the Mosquitto configuration file.
 
     ```bash
@@ -24,7 +24,7 @@ Load the Mosquitto configuration file. The configuration file defines the ports 
 
 ## Linux desktop and Raspberry Pi users
 
-1. From a terminal window, go to the *Altair8800Linux* folder that you cloned to your computer.
+1. From a terminal window, go to the *Altair8800* folder that you cloned to your computer.
 1. Run the following command to load the Mosquitto configuration file.
 
     ```bash
@@ -39,7 +39,7 @@ Load the Mosquitto configuration file. The configuration file defines the ports 
 
 ## macOS users
 
-From a terminal window, go to the *Altair8800Linux* folder that you cloned to your computer.
+From a terminal window, go to the *Altair8800* folder that you cloned to your computer.
 
 ### macOS on Intel computers
 
@@ -69,7 +69,7 @@ brew services restart mosquitto
 
 On Linux, macOS, and Windows Subsystem for Linux, run the following commands:
 
-1. From a terminal window, go to the *Altair8800Linux* folder that you cloned to your computer.
+1. From a terminal window, go to the *Altair8800* folder that you cloned to your computer.
 1. Run the following command to start the Altair Web Terminal HTTP server.
 
     ```bash

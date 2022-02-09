@@ -14,4 +14,4 @@ Connecting with the [Open Weather Map](https://openweathermap.org/) API is optio
 1. From the Open Weather Map page, select **Pricing**.
 1. From the **Free** column, select **Get API key**.
 
-This will add the current weather observations to your API key.
+This will add the current weather observations to the Open Weather MAP API key you created in the previous step.

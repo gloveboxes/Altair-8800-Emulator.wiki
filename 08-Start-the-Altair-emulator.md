@@ -2,18 +2,7 @@
 
 ## Docker users
 
-### Run the Docker Altair8800 container
-
-```bash
-docker run -d  -p 8081:8081 -p 8080:8080 --name altair8800  altair8800:latest
-```
-
-## Open Web Terminal
-
-You will connect to the Altair emulator using the Web Terminal.
-
-1. Open your web brower
-1. Navigate to http://localhost:8081/app.html
+For Docker users go to the [Docker section](#Altair-and-Docker-users), otherwise follow these steps.
 
 ## Run the Altair emulator from Visual Studio Code
 
@@ -25,7 +14,7 @@ You need to pass the IoT Central and derived device key to your application.
 
 1. Open a Terminal command prompt.
     If you are using Windows Subsystem for Linux then open a WSL command prompt.
-1. Go to the *Altair8800Linux/AltairHL_emulator* folder
+1. Go to the *Altair8800/AltairHL_emulator* folder
 1. Run the following command to open the folder with VS Code.
 
     ```bash
@@ -53,20 +42,75 @@ You need to pass the IoT Central and derived device key to your application.
 
 ## Run the Altair emulator from the command line
 
-### Start the Altair emulator from the command line
+1. From a Terminal window, navigate to the *Altair8800** folder you cloned to your computer.
+1. Change to the AltairHL_emulator folder.
 
-```bash
-./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>"
-```
+    ```bash
+    cd AltairHL_emulator
+    ```
 
-You can also run the Altair emulator as a background with the following command.
+1. Start the Altair emlator.
 
-```bash
-nohup ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>" &
-```
+    ```bash
+    ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>"
+    ```
 
-## Start exploring the Altair emulator
+1. You can also run the Altair emulator as a background service with the following command.
 
-1. Switch back to your web browser and you will see the Altair emulator has started.
+    ```bash
+    nohup ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>" &
+    ```
 
-    ![](media/web_terminal.png)
+## Altair and Docker users
+
+If you followed the [Software set up](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki/02-Software-set-up#Altair-and-Docker-users) docs you should have already built the Altair docker image.
+
+### Create the Altair docker environment file
+
+1. Using the text edit or your choice, create an Altair docker *altair.env* environment file.
+1. Paste the following text into the environment file and then update with your data.
+
+    ```text
+    ScopeId=<YOUR_SCOPE_ID>
+    DeviceId=<YOUR_DEVICE_ID>
+    DeviceKey=<YOUR_DERIVED_DEVICE_KEY>
+    OpenWeatherMapKey=<YOUR_OPEN_WEATHER_MAP_API_KEY>
+    ```
+
+1. Save and name the environment file *altair.env*.
+1. Start the Altair docker image in interactive mode to test everything starts correctly.
+
+    ```bash
+    docker run -it -p 8081:8081 -p 8080:8080 --env-file <ALTAIR_ENVIRONMENT_PATH_AND_FILE_NAME> --name altair8800 --rm altair8800:latest
+    ```
+
+    For example.
+
+    ```bash
+    docker run -it -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm altair8800:latest
+    ```
+
+1. Check the Docker interactive terminal output for any error messages.
+
+1. From a Terminal window, stop the docker image.
+
+    ```bash
+    docker stop altair8800
+    ```
+
+1. Start the Altair docker image as a background/daemon container.
+
+    ```bash
+    docker run -d -p 8081:8081 -p 8080:8080 --env-file <ALTAIR_ENVIRONMENT_PATH_AND_FILE_NAME> --name altair8800  altair8800:latest
+    ```
+
+## Start exploring the Altair emulator from the Altair Web Terminal
+
+1. Open Altair Web Terminal. You will connect to the Altair emulator using the Web Terminal.
+
+    1. Open your web browser.
+    1. Navigate to http://localhost:8081/app.html.
+
+        ![](media/web_terminal.png)
+
+1. From the Altair Web Terminal you may need to press the <kbd>Enter</kbd> key to display the CPM command prompt.
