@@ -9,7 +9,7 @@ docker build --pull --rm -f "Docker/dockerfile" -t altair8800:latest "Docker"
 ### Run the Docker Altair8800 container
 
 ```bash
-docker run -d  -p 8081:8081 -p 8080:8080 --name altair8800  altair8800:latest 
+docker run -d  -p 8081:8081 -p 8080:8080 --name altair8800  altair8800:latest
 ```
 
 ## Open Web Terminal
@@ -61,7 +61,7 @@ You need to pass the IoT Central and derived device key to your application.
 
 Test that you can build the Altair 8800 project.
 
-1. From a terminal window, go to the *Altair8800Linux* folder that you cloned to your computer.
+1. From a terminal window, go to the *Altair8800* folder that you cloned to your computer.
 1. Run the following commands to compile the Altair project:
 
     ```bash
@@ -76,13 +76,13 @@ Test that you can build the Altair 8800 project.
 ### Start the Altair emulator from the command line
 
 ```bash
-./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>"
+./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>"
 ```
 
 You can also run the Altair emulator as a background with the following command.
 
 ```bash
-nohup ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" &
+nohup ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>" &
 ```
 
 ## Start exploring the Altair emulator

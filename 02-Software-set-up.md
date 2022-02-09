@@ -120,20 +120,20 @@ Run the following commands to clone the Altair8800 emulator repo to your compute
 1. Clone the repo
 
     ```bash
-    git clone https://github.com/gloveboxes/Altair8800.Emulator.UN-X.git
+    git clone https://github.com/gloveboxes/Altair8800.Emulator.UN-X.git Altair8800
     ```
 
 1. Initialize the repo submodules
 
     ```bash
-    cd Altair8800.Emulator.UN-X && git submodule update --init --recursive
+    cd Altair8800 && git submodule update --init --recursive
     ```
 
 ### Build the Altair 8800 emulator
 
 Test that you can build the Altair 8800 project.
 
-1. From a terminal window, go to the *Altair8800Linux* folder that you cloned to your computer.
+1. From a terminal window, go to the *Altair8800* folder that you cloned to your computer.
 1. Run the following commands to compile the Altair project:
 
     ```bash
