@@ -117,6 +117,6 @@ If you followed the [Software set up](https://github.com/gloveboxes/Altair8800.E
     1. Open your web browser.
     1. Navigate to http://localhost:8081/app.html. The Web terminal page will look similar to the following image.
 
-![](media/web_terminal.png)
+    ![](media/web_terminal.png)
 
 1. From the Altair Web Terminal, press the <kbd>Enter</kbd> key to display the CPM command prompt.
