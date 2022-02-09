@@ -1,10 +1,6 @@
 # Run the Altair emulator
 
-## Docker
-
-```bash build the Altair8800 image
-docker build --pull --rm -f "Docker/dockerfile" -t altair8800:latest "Docker"
-```
+## Docker users
 
 ### Run the Docker Altair8800 container
 
@@ -49,29 +45,13 @@ You need to pass the IoT Central and derived device key to your application.
     - Your device id.
     - Your derived device key.
 
-    **"args": ["-s", "<YOUR_SCOPE_ID>", "-d", "<YOUR_DEVICE_ID>", "-k", "<YOUR_DERIVED_DEVICE_KEY>"],**
+    **"args": ["-s", "<YOUR_SCOPE_ID>", "-d", "<YOUR_DEVICE_ID>", "-k", "<YOUR_DERIVED_DEVICE_KEY>", "-o", "<YOUR_OPEN_WEATHER_MAP_API_KEY>"],**
 
 1. Save the launch.json file.
 1. Select the **Clang** Kit.
 1. Press <kbd>F5</kbd> to compile and launch the Altair emulator.
 
 ## Run the Altair emulator from the command line
-
-### Build the Altair 8800 emulator
-
-Test that you can build the Altair 8800 project.
-
-1. From a terminal window, go to the *Altair8800* folder that you cloned to your computer.
-1. Run the following commands to compile the Altair project:
-
-    ```bash
-    cd AltairHL_emulator && \
-    mkdir -p build && \
-    cmake -B build && \
-    cmake --build build --config release --target all
-    ```
-
-1. Check the build completion message to confirm a successful build. The build completion message will be similar to `[100%] Built target serializer`. If the build process fails, check that you installed all the required packages.
 
 ### Start the Altair emulator from the command line
 

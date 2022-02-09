@@ -4,7 +4,7 @@ The following list outlines the steps you'll need to complete. Be sure to follow
 
 There are two approaches, you can install the bits you require directly on your computer, or you can install using docker. Take the approach that works best for you.
 
-For Docker users go to the [Docker section](#Altair-and-Docker), otherwise follow the steps for your operating system.
+For Docker users go to the [Docker section](#Altair-and-Docker-users), otherwise follow the steps for your operating system.
 
 1. Install Visual Studio Code.
 1. Install the required libraries.
@@ -152,6 +152,50 @@ Test that you can build the Altair 8800 project.
 
 1. Close the command prompt.
 
-## Altair and Docker
+## Altair and Docker users
 
-Install Docker.
+Ensure you have Docker installed on your computer or device. For more information on installing docker then review the [Install Docker Engine](https://docs.docker.com/engine/install/) documentation.
+
+### Tip for installing Docker on Raspberry Pi
+
+Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for install Docker on Debian/Raspberry Pi OS.
+
+```bash
+ curl -fsSL https://get.docker.com -o get-docker.sh
+ sudo sh get-docker.sh
+ ```
+
+### Manage Docker as a non-root user
+
+Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) document.
+
+1. Grant the current user Docker rights
+
+    ```bash
+    sudo groupadd docker
+    sudo usermod -aG docker $USER
+    ```
+
+1. Reboot the system.
+
+### Build the Altair 8800 docker image
+
+From a Terminal window, run the following commands.
+
+1. Clone the repo
+
+    ```bash
+    git clone https://github.com/gloveboxes/Altair8800.Emulator.UN-X.git Altair8800
+    ```
+
+1. Go to the Altair repo folder on your computer.
+
+    ```bash
+    cd Altair8800
+    ```
+
+1. Build the docker image
+
+    ```bash
+    docker build --pull --rm -f "Docker/dockerfile" -t altair8800:latest "Docker"
+    ```
