@@ -39,17 +39,21 @@ You need to pass the IoT Central and derived device key to your application.
 1. Save the launch.json file.
 1. Select the **Clang** Kit.
 1. Press <kbd>F5</kbd> to compile and launch the Altair emulator.
+1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
 
 ## Run the Altair emulator from the command line
 
 1. From a Terminal window, navigate to the *Altair8800** folder you cloned to your computer.
 1. Change to the AltairHL_emulator folder.
+1. Run the following commands to compile the Altair project:
 
     ```bash
-    cd AltairHL_emulator
+    cd AltairHL_emulator && \
+    mkdir -p build && \
+    cmake -B build && \
+    cmake --build build --config release --target all
     ```
-
-1. Start the Altair emlator.
+1. Start the Altair emulator.
 
     ```bash
     ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>"
@@ -60,6 +64,8 @@ You need to pass the IoT Central and derived device key to your application.
     ```bash
     nohup ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>" &
     ```
+
+1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
 
 ## Altair and Docker users
 
@@ -104,7 +110,7 @@ If you followed the [Software set up](https://github.com/gloveboxes/Altair8800.E
     docker run -d -p 8081:8081 -p 8080:8080 --env-file <ALTAIR_ENVIRONMENT_PATH_AND_FILE_NAME> --name altair8800  altair8800:latest
     ```
 
-## Start exploring the Altair emulator from the Altair Web Terminal
+## Start the Altair Web Terminal
 
 1. Open Altair Web Terminal. You will connect to the Altair emulator using the Web Terminal.
 
