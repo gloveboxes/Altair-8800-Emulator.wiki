@@ -112,7 +112,7 @@ If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-use
 
 ## Start the Altair Web Terminal
 
-1. Open Altair Web Terminal. You will connect to the Altair emulator using the Web Terminal.
+1. Open the Altair Web Terminal.
 
     1. Open your web browser.
     1. Navigate to http://localhost:8081/app.html. The Web terminal page will look similar to the following image.
