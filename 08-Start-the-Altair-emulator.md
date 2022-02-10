@@ -69,7 +69,7 @@ You need to pass the IoT Central and derived device key to your application.
 
 ## Altair and Docker users
 
-If you followed the [Software set up](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki/02-Software-set-up#Altair-and-Docker-users) docs you should have already built the Altair docker image.
+If you followed the [Software set up](/wiki/02-Software-set-up#Altair-and-Docker-users) docs you should have already built the Altair docker image.
 
 ### Create the Altair docker environment file
 

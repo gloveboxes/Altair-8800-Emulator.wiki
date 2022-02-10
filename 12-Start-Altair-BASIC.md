@@ -19,7 +19,7 @@ By default, the Altair emulator runs CP/M. To change the boot order and run Alta
     ###################################################################################################################
     ```
 
-1. Rebuild and run the Altair emulator. From Visual Studio Code, select <kbd>F5</kbd>.
+1. Follow the [Start the Altair emulator](/wiki/08-Start-the-Altair-emulator) instructions to rebuild the Altair emulator or Docker image.
 
 ## Connect to the web terminal
 
