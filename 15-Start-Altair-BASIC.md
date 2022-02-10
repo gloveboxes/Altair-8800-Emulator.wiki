@@ -1,5 +1,11 @@
 # Starting Altair BASIC
 
+This exercise is optional.
+
+By default Altair emulator boots CP/M as it is more flexible and you can save files.
+
+## Altair BASIC
+
 Altair BASIC was the first high-level programing language for the Altair 8800. For this exercise, imagine you're a game developer in the 1970s who wants to build a game on the Altair 8800. This exercise is an introduction to Altair BASIC. The rest is up to your imagination.
 
 ## Change the boot order
@@ -81,7 +87,6 @@ There are six preloaded Altair BASIC applications:
 * *TICTACTOE.BAS*
 * *SIMPLE.BAS*
 * *LOOPY.BAS*
-* *WEATHER.BAS*
 * *IOT.BAS*
 
 To load and run one of them:

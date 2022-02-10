@@ -17,9 +17,10 @@ Follow the [Create an IoT Central application](https://docs.microsoft.com/en-us/
 1. Select **Administration** from the sidebar menu.
 1. Select **Device connection**.
 1. Select **+New** to create a new enrollment group.
-1. Name your group.
+1. Name your group **altair-emulator**.
 1. Select **Shared access signature** attestation type.
 1. Select **Save**
+1. While on this page, copy the **ID scope** of your Azure IoT Central application somewhere safe. You will need the *ID scope** when you start the Altair emulator.
 
 ## Create a device key
 
@@ -32,5 +33,4 @@ Follow the [Create an IoT Central application](https://docs.microsoft.com/en-us/
     az iot central device compute-device-key --pk {primaryKey} --device-id {deviceid}
     ```
 
-1. Copy the derived key somewhere safe as you'll need to configure the Visal Studio Code launcher.
-
+1. Cope the **Device ID**, and the **Derived key** somewhere safe as you will need this data when you start the Altair emulator.

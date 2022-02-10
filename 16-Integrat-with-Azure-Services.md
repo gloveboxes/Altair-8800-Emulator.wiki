@@ -8,5 +8,4 @@ The Altair emulator integrates with Azure IoT, Data, and AI services, along with
 
 ## Exporting data from IoT Central
 
-Azure IoT Central has built in analytics including integrated [Azure Time Series Analytics](https://azure.microsoft.com/services/time-series-insights/) but there will be occasions when you need to extend the capabilities of Azure IoT Central.
-
+Azure IoT Central has built in analytics including integrated [Azure Time Series Analytics](https://azure.microsoft.com/services/time-series-insights/) but you can extend the capabilities of Azure IoT Central.
