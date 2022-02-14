@@ -2,12 +2,12 @@
 
 Follow the link that matches your set up. For:
 
-* [Visual Studio Code users](#Visual-Studio-Code-users)
+* [Visual Studio Code users](#Start-for-Visual-Studio-Code-users)
 * [Linux and WSL users](#Start-for-Linux-and-WSL-users)
 * [Docker users](#Start-for-Docker-users)
 * [Raspberry Pi users](#Start-for-Raspberry-Pi-users)
 
-## Visual Studio Code users
+## Start for Visual Studio Code users
 
 ### Install Visual Studio Code
 
