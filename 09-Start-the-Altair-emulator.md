@@ -1,4 +1,4 @@
-# Run the Altair emulator
+# Start the Altair emulator
 
 ## Start the Altair emulator
 
