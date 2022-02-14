@@ -1,115 +1,5 @@
 # Run the Altair emulator
 
-## Docker users
-
-For Docker users go to the [Docker section](#Altair-and-Docker-users), otherwise follow these steps.
-
-## Run the Altair emulator from Visual Studio Code
-
-### Install Visual Studio Code
-
-1. Install [Visual Studio Code](https://code.visualstudio.com&azure-portal=true).
-
-You need to pass the IoT Central and derived device key to your application.
-
-1. Open a Terminal command prompt.
-    If you are using Windows Subsystem for Linux then open a WSL command prompt.
-1. Go to the *Altair8800/AltairHL_emulator* folder
-1. Run the following command to open the folder with VS Code.
-
-    ```bash
-    code .
-    ```
-
-1. Install the following Visual Studio Code extensions:
-    - If using WSL, then install the [Visual Studio Code Remote-WSL extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl&azure-portal=true).
-    - [Visual Studio Code CodeLLDB extension](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb)
-    - [CMake Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
-    - [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
-1. Open the .vscode/launch.json file in VS Code.
-1. Update the [args] json property for the build configuration.
-1. Add the following information.
-
-    - Your DPS or IoT Central ID Scope.
-    - Your device id.
-    - Your derived device key.
-
-    **"args": ["-s", "<YOUR_SCOPE_ID>", "-d", "<YOUR_DEVICE_ID>", "-k", "<YOUR_DERIVED_DEVICE_KEY>", "-o", "<YOUR_OPEN_WEATHER_MAP_API_KEY>"],**
-
-1. Save the launch.json file.
-1. Select the **Clang** Kit.
-1. Press <kbd>F5</kbd> to compile and launch the Altair emulator.
-1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
-
-## Run the Altair emulator from the command line
-
-1. From a Terminal window, navigate to the *Altair8800** folder you cloned to your computer.
-1. Change to the AltairHL_emulator folder.
-1. Run the following commands to compile the Altair project:
-
-    ```bash
-    cd AltairHL_emulator && \
-    mkdir -p build && \
-    cmake -B build && \
-    cmake --build build --config release --target all
-    ```
-1. Start the Altair emulator.
-
-    ```bash
-    ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>"
-    ```
-
-1. You can also run the Altair emulator as a background service with the following command.
-
-    ```bash
-    nohup ./build/Altair_emulator -s "<YOUR_SCOPE_ID>" -d "<YOUR_DEVICE_ID>" -k "<YOUR_DERIVED_DEVICE_KEY>" -o "<YOUR_OPEN_WEATHER_MAP_API_KEY>" &
-    ```
-
-1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
-
-## Altair and Docker users
-
-If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-users) docs you should have already built the Altair docker image.
-
-### Create the Altair docker environment file
-
-1. Using the text edit or your choice, create an Altair docker *altair.env* environment file.
-1. Paste the following text into the environment file and then update with your data.
-
-    ```text
-    ScopeId=<YOUR_SCOPE_ID>
-    DeviceId=<YOUR_DEVICE_ID>
-    DeviceKey=<YOUR_DERIVED_DEVICE_KEY>
-    OpenWeatherMapKey=<YOUR_OPEN_WEATHER_MAP_API_KEY>
-    ```
-
-1. Save and name the environment file *altair.env*.
-1. Start the Altair docker image in interactive mode to test everything starts correctly.
-
-    ```bash
-    docker run -it -p 8081:8081 -p 8080:8080 --env-file <ALTAIR_ENVIRONMENT_PATH_AND_FILE_NAME> --name altair8800 --rm altair8800:latest
-    ```
-
-    For example.
-
-    ```bash
-    docker run -it -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm altair8800:latest
-    ```
-
-1. Check the Docker interactive terminal output for any error messages.
-
-1. From a Terminal window, stop the docker image.
-
-    ```bash
-    docker stop altair8800
-    ```
-
-1. Start the Altair docker image as a background/daemon container.
-
-    ```bash
-    docker run -d -p 8081:8081 -p 8080:8080 --env-file <ALTAIR_ENVIRONMENT_PATH_AND_FILE_NAME> --name altair8800  altair8800:latest
-    ```
-
 ## Start the Altair Web Terminal
 
 1. Open the Altair Web Terminal.
@@ -120,3 +10,9 @@ If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-use
     ![](media/web_terminal.png)
 
 1. From the Altair Web Terminal, press the <kbd>Enter</kbd> key to display the CPM command prompt.
+
+## Start the Altair emulator
+
+* [Visual Studio Code Users]()
+* []()
+
