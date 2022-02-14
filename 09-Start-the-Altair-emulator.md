@@ -1,7 +1,5 @@
 # Start the Altair emulator
 
-## Start the Altair emulator
-
 Follow the link that matches your set up. For:
 
 * [Visual Studio Code users](#Visual-Studio-Code-users)
