@@ -13,6 +13,6 @@
 
 ## Start the Altair emulator
 
-* [Visual Studio Code Users]()
+* [Visual Studio Code Users](./09a-Start-for-VS-Code-users)
 * []()
 

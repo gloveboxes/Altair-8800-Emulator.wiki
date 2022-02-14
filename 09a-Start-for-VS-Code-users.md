@@ -20,6 +20,7 @@ You need to pass the IoT Central and derived device key to your application.
     - [Visual Studio Code CodeLLDB extension](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb)
     - [CMake Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
     - [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+
 1. Open the .vscode/launch.json file in VS Code.
 1. Update the [args] json property for the build configuration.
 1. Add the following information.
