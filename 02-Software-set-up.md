@@ -158,6 +158,13 @@ Ensure you have Docker installed on your computer or device. For more informatio
 
 ### Tip for installing Docker on Raspberry Pi
 
+#### Install the git client
+
+```bash
+sudo apt install git
+```
+#### Docker convenience scripts
+
 Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for install Docker on Debian/Raspberry Pi OS.
 
 ```bash
