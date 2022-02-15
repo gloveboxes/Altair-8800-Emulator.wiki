@@ -81,7 +81,7 @@ Follow these steps to install the required packages.
 The easiest way to install Raspberry Pi OS is to use the latest version of the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
 
 1. Check which version of Raspberry Pi OS your Raspberry Pi is [compatible](https://www.raspberrypi.com/software/operating-systems/) with.
-1. If compatible, then install Raspberry Pi OS 64 bit **no desktop** to maximize memory for the Altair emulator build process.  
+1. If compatible, then install Raspberry Pi OS 64 bit **no desktop** to maximize memory for the Altair emulator build process.
 1. Learn how to use the [Raspberry Pi Imager](https://youtu.be/ntaXWS8Lk34).
 1. Select the Raspberry Pi Imager Settings icon to configure the operating system installation, wifi settings and more.
 
@@ -163,6 +163,7 @@ Ensure you have Docker installed on your computer or device. For more informatio
 ```bash
 sudo apt install git
 ```
+
 #### Docker convenience scripts
 
 Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for install Docker on Debian/Raspberry Pi OS.
