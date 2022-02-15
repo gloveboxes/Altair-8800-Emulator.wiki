@@ -202,7 +202,7 @@ From a Terminal window, run the following commands.
 1. Enable Raspberry Pi Sense HAT. If you have a Pi Sense Hat then you need to enable support in the dockerfile. Run the following command.
 
    ```bash
-   sed -i 's/# RUN cd /Altair8800/AltairHL_emulator && sed/RUN cd /Altair8800/AltairHL_emulator && sed/g' Docker/dockerfile
+   sed -i 's/# RUN cd \/Altair8800\/AltairHL_emulator && sed/RUN cd \/Altair8800\/AltairHL_emulator && sed/g' Docker/dockerfile
    ```
 
 1. Build the docker image
