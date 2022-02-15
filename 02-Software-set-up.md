@@ -171,7 +171,8 @@ Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/ins
 1. Grant the current user Docker rights
 
     ```bash
-    sudo groupadd docker && sudo usermod -aG docker $USER
+    sudo groupadd docker /
+    sudo usermod -aG docker $USER
     ```
 
 1. Reboot the system.
