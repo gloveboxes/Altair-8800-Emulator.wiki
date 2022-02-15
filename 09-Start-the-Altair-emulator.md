@@ -120,6 +120,14 @@ If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-use
     docker run -d -p 8081:8081 -p 8080:8080 --env-file --env-file altair.env --name altair8800  altair8800:latest
     ```
 
+1. For Raspberry Pi Docker users with a Raspberry Pi Sense Hat
+
+    To access the underlying hardware on a Raspberry Pi you need to run the Docker container in privileged mode.
+
+    ```bash
+    docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm altair8800:latest
+    ```
+
 1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
 
 ## Start for Raspberry Pi users
