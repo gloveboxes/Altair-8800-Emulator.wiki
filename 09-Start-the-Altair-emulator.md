@@ -163,6 +163,15 @@ tbc...
 
 1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
 
+## Trouble shooting Raspberry Pi issues
+
+1. Ensure strong WiFi connection
+1. Disabling the WiFi power management can improve stability
+
+    ```bash
+    sudo iw wlan0 set power_save off
+    ```
+
 ## Start the Altair Web Terminal
 
 1. Open the Altair Web Terminal.
