@@ -161,8 +161,7 @@ Ensure you have Docker installed on your computer or device. For more informatio
 Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for install Docker on Debian/Raspberry Pi OS.
 
 ```bash
- curl -fsSL https://get.docker.com -o get-docker.sh
- sudo sh get-docker.sh
+ curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
  ```
 
 ### Manage Docker as a non-root user
@@ -172,8 +171,7 @@ Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/ins
 1. Grant the current user Docker rights
 
     ```bash
-    sudo groupadd docker
-    sudo usermod -aG docker $USER
+    sudo groupadd docker && sudo usermod -aG docker $USER
     ```
 
 1. Reboot the system.
