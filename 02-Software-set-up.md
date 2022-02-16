@@ -156,17 +156,9 @@ Test that you can build the Altair 8800 project.
 
 Ensure you have Docker installed on your computer or device. For more information on installing docker then review the [Install Docker Engine](https://docs.docker.com/engine/install/) documentation.
 
-### Tip for installing Docker on Raspberry Pi
+### Docker convenience scripts
 
-#### Install the git client
-
-```bash
-sudo apt install git
-```
-
-#### Docker convenience scripts
-
-Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for install Docker on Debian/Raspberry Pi OS.
+Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for install Docker on Debian/Ubuntu/Raspberry Pi OS.
 
 ```bash
  curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
@@ -186,7 +178,29 @@ Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/ins
 
 ### Build the Altair 8800 docker image
 
+You can use a prebuilt Altair 8800 docker image. Run the following command to pull the prebuilt Docker image.
+
+#### For AMD64 or ARM64 platforms
+
+```bash
+docker pull glovebox/altair8800
+```
+
+#### For Raspberry Pi ARM64 with Pi Sense HAT
+
+```bash
+docker pull glovebox/altair8800-pisense
+```
+
+### Build Docker image from source
+
 From a Terminal window, run the following commands.
+
+Install the git client
+
+```bash
+sudo apt install git
+```
 
 1. Clone the repo
 
