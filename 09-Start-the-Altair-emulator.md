@@ -76,7 +76,7 @@ You need to pass the IoT Central and derived device key to your application.
 
 ## Start for Docker users
 
-If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-users) docs you should have already built the Altair docker image.
+If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-users) docs you should have already pulled or built the Altair docker image.
 
 ### Update the Altair environment file
 
@@ -94,6 +94,23 @@ If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-use
     ```
 
 1. Save file.
+
+### Start the Docker Altair container
+
+#### Prebuilt pulled image
+
+```bash
+docker run -it -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm glovebox/altair8800:latest
+```
+
+Raspberry Pi with Pi Sense HAT
+
+```bash
+docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --name glovebox/altair8800 --rm altair8800:latest
+```
+
+#### Built from source docker image
+
 1. Start the Altair docker image in interactive mode to test everything starts correctly.
 
     ```bash
