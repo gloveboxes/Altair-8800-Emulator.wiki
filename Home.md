@@ -32,3 +32,65 @@ The Altair 8800 was built on the [Intel 8080](https://en.wikipedia.org/wiki/Inte
 The original Altair 8800 was programmed directly via the front panel. It was a painstaking, error-prone process to load and run a program. The Altair 8800 had a series of LEDs and switches that you used to load apps and determine the state of the Altair.
 
 You could save and load applications from a paper tape reader connected to the Altair 8800. As the Altair 8800 grew in popularity, more options became available. You could attach a keyboard, a computer monitor, and finally disk drives, a more reliable way to save and load applications.
+
+## Introduction to Intel 8080 ports
+
+The 8080 can address up to 256 input ports and 256 output ports; thus allowing for virtually unlimited system expansion. Access to the ports in via the IN and OUT CPU instruction. The following assembler code demonstrates the use of a timer port.
+
+```asm
+      ORG 0100H   ;CP/M base of TPA (transient program area)
+      MVI A,2     ;Move 2 to the accumulator to set a 4 second delay
+      OUT 30      ;Start timer
+LOOP: IN 30       ;Get delay timer state into the accumulator
+      CPI 00H     ;If accumulator equal to 0 then timer has expired
+      JZ BACK     ;Jump on zero
+      JMP LOOP
+BACK: RET
+```
+
+![](media/i8080_ports.png)
+
+## Extended Altair emulator software enabled ports
+
+The software enabled ports are defined in the io_ports.c file found in the Altair emulator project.
+
+### Output ports
+
+| Port | Description |
+|------|-------------|
+| 30   | Set timer period |
+| 31   | Publish JSON to IoT Hub/Central (Max 256 characters) (Note 3) |
+| 32   | Publish weather and pollution data to IoT Hub/Central (Note 3) |
+
+### Input ports
+
+| Port | Description |
+|------|-------------|
+| 30   | Query timer status. Enabled or expired (true or false) |
+| 42   | Returns current UTC time |
+| 44   | Returns random number seed between -32000 and 32000 |
+| 45   | Returns temperature (Note 1)
+| 46   | Returns pressure (Note 1)
+| 47   | Returns humidity (Note 1)
+| 48   | Returns observation (Note 1)
+| 49   | Returns latitude (Note 2)
+| 50   | Returns longitude (Note 2)
+| 53   | Returns wind speed (Note 1)
+| 54   | Returns wind direction (Note 1)
+| 55   | Returns country name (Note 2)
+| 57   | Returns city name (Note 2)
+| 60   | Returns air quality index (Note 1)
+| 61   | Returns carbon monoxide level (Note 1)
+| 62   | Returns nitrogen monoxide level (Note 1)
+| 63   | Returns nitrogen nitrogen dioxide level (Note 1)
+| 64   | Returns ozone level (Note 1)
+| 65   | Returns sulphur dioxide level (Note 1)
+| 66   | Returns ammonia level (Note 1)
+| 67   | Returns particulate matter 2.5 level (Note 1)
+| 68   | Returns particulate matter 1.0 level (Note 1)
+
+Notes.
+
+1. Requires Open Weather Map API Key an an active internet connection.
+1. Requires active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
+1. Requires an active internet connection and a free or paid tier or Azure IoT Central or IoT Hub.
