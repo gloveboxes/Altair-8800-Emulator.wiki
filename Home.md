@@ -39,7 +39,7 @@ The 8080 can address up to 256 input ports and 256 output ports; thus allowing f
 
 ```asm
       ORG 0100H   ;CP/M base of TPA (transient program area)
-      MVI A,2     ;Move 2 to the accumulator to set a 4 second delay
+      MVI A,2     ;Move 2 to the accumulator to set a 2 second delay
       OUT 30      ;Start timer
 LOOP: IN 30       ;Get delay timer state into the accumulator
       CPI 00H     ;If accumulator equal to 0 then timer has expired
