@@ -35,7 +35,9 @@ You could save and load applications from a paper tape reader connected to the A
 
 ## Introduction to Intel 8080 ports
 
-The 8080 can address up to 256 input ports and 256 output ports; thus allowing for virtually unlimited system expansion. Access to the ports in via the IN and OUT CPU instruction. The following assembler code demonstrates the use of a timer port.
+The 8080 can address up to 256 input ports and 256 output ports; thus allowing for virtually unlimited system expansion. Access to the ports in via the IN and OUT CPU instruction.
+
+The following assembler code demonstrates the use of a timer port. This is a snippet of the sleep.asm sample included on drive A: of th Altair emulator.
 
 ```asm
       ORG 0100H   ;CP/M base of TPA (transient program area)
@@ -47,6 +49,24 @@ LOOP: IN 30       ;Get delay timer state into the accumulator
       JMP LOOP
 BACK: RET
 ```
+
+The following C code demonstrates the use of the timer input/output port 30. This is a code snippet from the hw.c sample included on drive A: of th Altair emulator.
+
+```c
+outp(30,1);      /* Enable delay for 1 second */
+while(inp(30));  /* Wait for delay to expire */
+```
+
+The following BASIS code demonstrates the use of the timer input/output port 30. This is a code snippet from the COUNT.BAS sample included on drive A: of th Altair emulator.
+
+```basic
+900 REM SLEEP SUBROUTINE for 1 second
+1000 OUT 30, 1
+1100 WAIT 30, 1, 1
+1200 RETURN
+```
+
+## Example of i8080 ports used to integrate peripherals
 
 ![](media/i8080_ports.png)
 
