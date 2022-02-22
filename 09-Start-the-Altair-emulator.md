@@ -134,7 +134,7 @@ docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --na
 1. Start the Altair docker image as a background/daemon container.
 
     ```bash
-    docker run -d -p 8081:8081 -p 8080:8080 --env-file --env-file altair.env --name altair8800  altair8800:latest
+    docker run -d -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800  altair8800:latest
     ```
 
 1. For Raspberry Pi Docker users with a Raspberry Pi Sense Hat
@@ -143,6 +143,12 @@ docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --na
 
     ```bash
     docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm altair8800:latest
+    ```
+
+1. Map in the CopyX folder
+
+    ```bash
+    docker run -d --restart always -v $(pwd)/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 glovebox/altair8800:latest
     ```
 
 1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
