@@ -2,7 +2,7 @@
 
 The Altair web terminal is a remote terminal command prompt for the Altair Emulator. The web terminal runs in your web browser and can connect to the Altair emulator running on the local computer, or the to the emulator running on another computer on your network.
 
-When you start the Altair emulator, by default the [CP/M operating system](#Introduction-to-CP/M) is loaded. When you press the Enter key the A:> command prompt will be displayed, ready for your first command.
+When you start the Altair emulator, by default the [CP/M operating system](#introduction-to-cpm) is loaded. When you press the Enter key the A:> command prompt will be displayed, ready for your first command.
 
 The following image is of the web terminal command prompt.
 
@@ -12,7 +12,7 @@ The following image is of the web terminal command prompt.
 
 For more information about CP/M, see the [CP/M Wikipedia article](https://en.wikipedia.org/wiki/CP/M?azure-portal=true).
 
-CP/M originally stood for Control Program/Monitor. Later, CP/M became known as Control Program for Microcomputers. It was a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc. 
+CP/M originally stood for Control Program/Monitor. Later, CP/M became known as Control Program for Microcomputers. It was a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc.
 
 The first version was single-tasking on 8-bit processors with support for up to 64 kilobytes of memory. Later versions of CP/M added multiple-user variations and were migrated to 16-bit processors.
 
