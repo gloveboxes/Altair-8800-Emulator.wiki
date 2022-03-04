@@ -70,11 +70,11 @@ Use the following command to delete the Altair Docker container.
 docker container rm altair8800
 ```
 
-## Copying files to the Altair emulator Docker container
+## Copying files to the Altair emulator
 
-The Altair emulator includes the WordMaster text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards not the most user friendly.
+The Altair emulator includes the WordMaster text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards, not the most user friendly.
 
-It's easier to edit files including Assembler, C and BASIC code on your computer using programs like Visual Studio Code and then copy the file to the Altair emulator docker image using the CP/M CopyX program.
+It's easier to edit files including Assembler, C and BASIC code on your computer using Visual Studio Code, and then copy the file to the Altair emulator using the CP/M CopyX program.
 
 To enable CopyX support you need to map a local folder to a Docker volume. Follow these steps.
 
