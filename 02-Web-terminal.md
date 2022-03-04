@@ -34,7 +34,7 @@ Here are some CP/M commands to get you started:
     b:
     ```
 
-- Get a directory listing:
+- Display a directory listing:
 
     ```cpm
     dir
