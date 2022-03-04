@@ -52,13 +52,13 @@ To enable CopyX support you need to map a local folder to a Docker volume. Follo
 
 1. Create a CopyX folder on your computer
 1. Stop the Altair Docker container
-1. Restart the Altair Docker container mapping in the CopyX folder as follows.
+1. Start the Altair Docker container mapping the CopyX folder. The following command will map the CopyX folder that is a subfolder of the current directory at your command prompt.
 
     ```bash
     docker run -d -v $(pwd)/CopyX:/Altair8800/Altair8800/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
     ```
 
-1. Create a file in the CopyX folder and save the file. The file name **MUST** be in all **CAPITAL LETTERS**. The Altair CP/M file system only understands CAPITAL LETTER file names. If you don't name files using capital letters the file will not be found.
+1. Create a file in the CopyX folder and save the file. The file name **MUST** be in all **CAPITAL LETTERS**. The Altair CP/M file system uses all CAPITAL LETTERS for file names. If you don't name in the CopyX folder using capital letters the file will not be found or copied to the Altair emulator file system.
 
 1. From the Altair web terminal command prompt run the following command.
 
