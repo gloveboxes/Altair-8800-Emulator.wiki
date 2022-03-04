@@ -2,10 +2,15 @@
 
 The Altair 8800 is considered to be the computer that kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
 
-The Cloud Enabled Altair 8800 Emulator in C for Unix-like operating systems:
+The Altair 8800 Emulator runs on POSIX compatible systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
 
-1. Runs on Unix-like operating systems, including Linux, Windows Subsystem for Linux (WSL2), macOS, and Raspberry Pi OS.
-1. Is a subset of the sister project [Azure Sphere Cloud Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800).
+The project also aims to introduce climate monitoring services, anomaly detection AI services, and optionally C software development. The Altair project can run standalone, and is fantastic for exploring computer fundamentals including, machine level programming, Intel 8080 Assembler, along with C and BASIC development.
+
+Optionally, the project integrates with free cloud services including [Open Weather Map](http://openweathermap.org) weather and pollution services, [Air Visual](https://www.iqair.com/au/) pollution data, [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), as well as the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+
+![](media/altair_with_azure_data_ai.png)
+
+This project based on the [Azure Sphere Cloud Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800).
 
 ## Documentation
 
@@ -14,12 +19,6 @@ Navigate the wiki sidebar documentation in order starting from the **01 Altair E
 ## MS Learn documentation
 
 For further documentation refer to [Learn computing fundamentals with Altair 8800 and Azure Sphere](https://docs.microsoft.com/en-us/learn/paths/altair-azure-sphere-computing-fundamentals/).
-
-## Altair 8800 meets Azure Data and AI services
-
-The Altair emulator integrates with Azure IoT, Data, and AI services, along with Open Weather Map. Have some fun with some retro computing, running software from yesteryear, and learn new cloud Data and AI skills too.
-
-![](media/altair_with_azure_data_ai.png)
 
 ## Altair history
 

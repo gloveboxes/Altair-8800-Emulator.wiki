@@ -5,41 +5,7 @@
 1. Switch back to the web terminal in your web browser.
 1. The Altair emulator might have started running before you connected to the web terminal. If so, press the <kbd>Enter</kbd> key and the CP/M `>` prompt will appear in the web terminal.
 
-## Get started with CP/M
 
-For more information about CP/M, see the [CP/M reference manual](http://www.cpm.z80.de/manuals/cpm22-m.pdf?azure-portal=true).
-
-Here are some CP/M commands to get you started:
-
-- Get a directory listing:
-
-    ```cpm
-    dir
-    ```
-
-- Erase a file:
-
-    ```cpm
-    era *.txt
-    ```
-
-- Copy Microsoft BASIC `mbasic.com` from drive A to drive B:
-
-    ```cpm
-    pip b:=a:mbasic.com
-    ```
-
-- List the contents of a file:
-
-    ```cpm
-    type hw.c
-    ```
-
-- Rename a file:
-
-    ```cpm
-    ren hello.c=hw.c
-    ```
 
 ## Get started with Microsoft BASIC-80
 
