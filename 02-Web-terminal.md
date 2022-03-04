@@ -2,7 +2,7 @@
 
 The Altair web terminal is a remote terminal command prompt for the Altair Emulator. The web terminal runs in your web browser and can connect to the Altair emulator running on the local computer, or the to the emulator running on another computer on your network.
 
-When you start the Altair emulator, by default the [CP/M operating system](#introduction-to-cpm) is loaded. When you press the Enter key the CP/M A:> command prompt will be displayed, ready for your first command.
+When you start the Altair emulator, by default the [CP/M operating system](#introduction-to-cpm) is loaded. When you press the Enter key the CP/M A:> command prompt will be displayed, CP/M is ready for your first command.
 
 The following image is of the web terminal command prompt.
 
