@@ -2,7 +2,7 @@
 
 The Altair web terminal is a remote terminal command prompt for the Altair Emulator. The web terminal runs in your web browser and can connect to the Altair emulator running on the local computer, or the to the emulator running on another computer on your network.
 
-When you start the Altair emulator, by default the [CP/M operating system](#introduction-to-cpm) is loaded. When you press the Enter key the A:> command prompt will be displayed, ready for your first command.
+When you start the Altair emulator, by default the [CP/M operating system](#introduction-to-cpm) is loaded. When you press the Enter key the CP/M A:> command prompt will be displayed, ready for your first command.
 
 The following image is of the web terminal command prompt.
 
@@ -22,7 +22,7 @@ For more information about CP/M, see the [CP/M reference manual](http://www.cpm.
 
 Here are some CP/M commands to get you started:
 
-- Switching drives. The Altair emulator mounts two drives, drive A: and drive B:. To change drive, type the drive name and press Enter.
+- Changing drives. The Altair emulator mounts two drives, drive A: and drive B:. To change drives, from the Altair CP/M command prompt, type the drive name followed by Enter.
 
     ```cpm
     a:
