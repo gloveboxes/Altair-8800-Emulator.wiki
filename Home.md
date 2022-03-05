@@ -17,7 +17,7 @@ What will you learn:
 - Pain-free development of cross-platform Azure connected apps written in C/C++.
 - Azure services, including IoT, Stream Analytics, Anomaly detection
 
-![](media/altair_with_azure_data_ai.png)
+<!-- ![](media/altair_with_azure_data_ai.png) -->
 
 This project based on the [Azure Sphere Cloud Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800).
 
@@ -39,40 +39,27 @@ You could save and load applications from a paper tape reader connected to the A
 
 ## Altair 8800 emulator solution architecture
 
+The following diagram shows the over application architecture.
+
 ![](media/Altair_8800_Application_Architecture.png)
 
-## Introduction to Intel 8080 ports
+Starting from the bottom left and moving up and then to the right.
 
-The 8080 can address up to 256 input ports and 256 output ports; thus allowing for virtually unlimited system expansion. Access to the ports in via the IN and OUT CPU instruction.
+- **MQTT & Azure IoT C SDKs:** These libraries provide the Altair emulator with extended communitcations services. The Altair terminal IO is routed over MQTT, and the Azure IoT C SDK connects the Altair to Azure IoT Central.
+- **EdgeDevX:** This libraries simplifies access to Azure IoT service, provides timer services, plus a number of useful utilities.
+- **Terminal IO & Cloud Services:** The Intel 8080 CPU provides 256 input ports and 256 output ports. These ports were normally used to integrate peripherals such as disk drives, printers, and modems. However, for the Altair emulator, these ports are used to integrate communications and cloud services. Terminal input and output ports are routed over MQTT, other ports are used for timing services, access to weather and pollution data, along with publishing data to Azure IoT services.
+- **Intel 8080 emulator:** This is an open source software implementation of the Intel 8080 CPU. It is able to execute Intel 8080 binary files including the CP/M operating system and programming languages.
+- **CP/M:** CP/M originally stood for Control Program/Monitor. Later, CP/M became known as Control Program for Microcomputers. It was a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc.
+- **Programming languages:** Included on the main disk image is the Microsoft BASIC interpreter, the BSD C compiler and the Intel and Microsoft assemblers and linkers.
+- **Altair BASIC:** By default the Altair emulator boots CP/M, but it can also be configured to boot the original Altair BASIC program written by Bill Gates and Paul Allan. It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs by using a high-level programming language.
+- **Mosquitto MQTT Broker:** Is an open source MQTT message broker. It bridges communications between the Altair emulator and the Altair Web Terminal.
+- **Altair Web Terminal:** Is the Altair remote terminal, it is built using open sources libraries. Xterm.js provides a web browser hosted terminal, MQTT.js integrates with Xterm to route messages between Altair and the user via the Mosquitto MQTT broker.
+- **Air Visual:** Is a crowd sourced planet scale pollution monitor service. Air Visual provides free access to current pollution data.
+- **Open Weather Map**: Is a planet scale weather and pollution data service. Open Weather Map provides free access to current weather and pollution data.
 
-The following assembler code demonstrates the use of a timer port. This is a snippet of the sleep.asm sample included on drive A: of th Altair emulator.
+## Intel 8080 input and output ports
 
-```asm
-      ORG 0100H   ;CP/M base of TPA (transient program area)
-      MVI A,2     ;Move 2 to the accumulator to set a 2 second delay
-      OUT 30      ;Start timer
-LOOP: IN 30       ;Get delay timer state into the accumulator
-      CPI 00H     ;If accumulator equal to 0 then timer has expired
-      JZ BACK     ;Jump on zero
-      JMP LOOP
-BACK: RET
-```
-
-The following C code demonstrates the use of the timer input/output port 30. This is a code snippet from the hw.c sample included on drive A: of th Altair emulator.
-
-```c
-outp(30,1);      /* Enable delay for 1 second */
-while(inp(30));  /* Wait for delay to expire */
-```
-
-The following BASIS code demonstrates the use of the timer input/output port 30. This is a code snippet from the COUNT.BAS sample included on drive A: of th Altair emulator.
-
-```basic
-900 REM This sleep subroutine sleeps or delays for 1 second
-1000 OUT 30, 1
-1100 WAIT 30, 1, 1
-1200 RETURN
-```
+The Intel 8080 CPU can address up to 256 input ports and 256 output ports; thus allowing for virtually unlimited system expansion. Access to the ports in via the IN and OUT Intel 8080 CPU instruction.
 
 ## Example of i8080 ports used to integrate peripherals
 
@@ -117,8 +104,45 @@ The software enabled ports are defined in the io_ports.c file found in the Altai
 | 67   | Returns particulate matter 2.5 level (Note 1)
 | 68   | Returns particulate matter 1.0 level (Note 1)
 
-Notes.
+**Notes.**
 
 1. Requires Open Weather Map API Key an an active internet connection.
 1. Requires active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
 1. Requires an active internet connection and a free or paid tier or Azure IoT Central or IoT Hub.
+
+### Assembler access to Intel 8080 IO Ports
+
+The following assembler code demonstrates the use of a timer port. This is a snippet of the sleep.asm sample included on drive A: of th Altair emulator.
+
+```asm
+      ORG 0100H   ;CP/M base of TPA (transient program area)
+      MVI A,2     ;Move 2 to the accumulator to set a 2 second delay
+      OUT 30      ;Start timer
+LOOP: IN 30       ;Get delay timer state into the accumulator
+      CPI 00H     ;If accumulator equal to 0 then timer has expired
+      JZ BACK     ;Jump on zero
+      JMP LOOP
+BACK: RET
+```
+
+### BSD C access to Intel 8080 IO Ports
+
+The following C code demonstrates the use of the timer input/output port 30. This is a code snippet from the hw.c sample included on drive A: of th Altair emulator.
+
+```c
+outp(30,1);      /* Enable delay for 1 second */
+while(inp(30));  /* Wait for delay to expire */
+```
+
+### BASIC access to Intel 8080 IO Ports
+
+The following BASIC code demonstrates the use of the timer input/output port 30. This is a code snippet from the COUNT.BAS sample included on drive A: of th Altair emulator.
+
+```basic
+900 REM This sleep subroutine sleeps or delays for 1 second
+1000 OUT 30, 1
+1100 WAIT 30, 1, 1
+1200 RETURN
+```
+
+
