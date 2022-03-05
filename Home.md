@@ -4,9 +4,18 @@ The Altair 8800 is considered to be the computer that kick-started the personal 
 
 The Altair 8800 Emulator runs on POSIX compatible systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
 
-The project also aims to introduce climate monitoring services, anomaly detection AI services, and optionally C software development. The Altair project can run standalone, and is fantastic for exploring computer fundamentals including, machine level programming, Intel 8080 Assembler, along with C and BASIC development.
+The project also aims to introduce computer fundamentals highlighting climate monitoring services, anomaly detection AI services, and C software development. The Altair project can run standalone, and is fantastic safe way to explore machine level programming, Intel 8080 Assembler programming, along with C and BASIC development.
 
 Optionally, the project integrates with free cloud services including [Open Weather Map](http://openweathermap.org) weather and pollution services, [Air Visual](https://www.iqair.com/au/) pollution data, [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), as well as the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+
+What will you learn:
+
+- The history of personal computing.
+- Safe low level machine and assembly programming
+- Software development in BASIC and C
+- How to extend the Intel 8080 input/output ports to integrate with cloud services.
+- Pain-free development of cross-platform Azure connected apps written in C/C++.
+- Azure services, including IoT, Stream Analytics, Anomaly detection
 
 ![](media/altair_with_azure_data_ai.png)
 
@@ -15,10 +24,6 @@ This project based on the [Azure Sphere Cloud Enabled Altair 8800](https://githu
 ## Documentation
 
 Navigate the wiki sidebar documentation in order starting from the **01 Altair Emulator Introduction** page.
-
-## MS Learn documentation
-
-For further documentation refer to [Learn computing fundamentals with Altair 8800 and Azure Sphere](https://docs.microsoft.com/en-us/learn/paths/altair-azure-sphere-computing-fundamentals/).
 
 ## Altair history
 
@@ -31,6 +36,10 @@ The Altair 8800 was built on the [Intel 8080](https://en.wikipedia.org/wiki/Inte
 The original Altair 8800 was programmed directly via the front panel. It was a painstaking, error-prone process to load and run a program. The Altair 8800 had a series of LEDs and switches that you used to load apps and determine the state of the Altair.
 
 You could save and load applications from a paper tape reader connected to the Altair 8800. As the Altair 8800 grew in popularity, more options became available. You could attach a keyboard, a computer monitor, and finally disk drives, a more reliable way to save and load applications.
+
+## Altair 8800 emulator solution architecture
+
+![](media/Altair_8800_Application_Architecture.png)
 
 ## Introduction to Intel 8080 ports
 
@@ -59,7 +68,7 @@ while(inp(30));  /* Wait for delay to expire */
 The following BASIS code demonstrates the use of the timer input/output port 30. This is a code snippet from the COUNT.BAS sample included on drive A: of th Altair emulator.
 
 ```basic
-900 REM SLEEP SUBROUTINE for 1 second
+900 REM This sleep subroutine sleeps or delays for 1 second
 1000 OUT 30, 1
 1100 WAIT 30, 1, 1
 1200 RETURN
