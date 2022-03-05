@@ -1,6 +1,6 @@
 # Altair Emulator Web Terminal
 
-The Altair web terminal is a remote terminal command prompt for the Altair Emulator. The web terminal runs in your web browser and can connect to the Altair emulator running on the local computer, or the to the emulator running on another computer on your network.
+The Altair web terminal is a remote terminal command prompt for the Altair Emulator. The web terminal is hosted in your web browser connects to the Altair emulator running on your computer. You can also connect to the emulator running on another computer on your network.
 
 When you start the Altair emulator, by default the [CP/M operating system](#introduction-to-cpm) is loaded. When you press the Enter key the CP/M A> command prompt will be displayed, CP/M is ready for your first command.
 
@@ -22,7 +22,7 @@ For more information about CP/M, see the [CP/M reference manual](http://www.cpm.
 
 Here are some CP/M commands to get you started:
 
-- Changing drives. The Altair emulator mounts two drives, drive A: and drive B:. To change drives, from the Altair CP/M command prompt, type the drive name followed by Enter.
+- Changing drives. The Altair emulator mounts two drives, drive A: and drive B:. To change drives, from the Altair CP/M command prompt, type the drive name, then press the Enter key.
 
     ```cpm
     a:
@@ -66,7 +66,7 @@ Here are some CP/M commands to get you started:
 
 ## How does the web terminal work
 
-For the more technically minded, the Altair emulator connects to an MQTT broker and redirects terminal input and output messages over [MQTT](https://en.wikipedia.org/wiki/MQTT?azure-portal=true). The Web terminal connects to the same MQTT broker and listens for or sends messages to and from the Altair emulator. Te concept is very similar to starting an SSH session to a remote computer system.
+For the more technically minded, the Altair emulator connects to an MQTT broker and redirects terminal input and output messages over [MQTT](https://en.wikipedia.org/wiki/MQTT?azure-portal=true). The Web terminal connects to the same MQTT broker and listens for or sends messages to and from the Altair emulator. The concept is very similar to starting an SSH session on a remote computer system.
 
 The web terminal is an HTML/CSS/JavaScript application built on the [MQTT](https://www.eclipse.org/paho/index.php?page=clients/js/index.php&azure-portal=true) and [Xterm](https://xtermjs.org?azure-portal=true) JavaScript libraries.
 

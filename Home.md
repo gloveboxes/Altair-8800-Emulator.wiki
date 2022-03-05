@@ -110,6 +110,10 @@ The software-enabled ports are defined in the io_ports.c file found in the Altai
 1. Requires active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
 1. Requires an active internet connection and a free or paid tier or Azure IoT Central or IoT Hub.
 
+## Using Intel 8080 IO Port examples
+
+The follow code snippets are examples of using Intel 8080 IO ports. The code examples included on the CP/M boot disk expand on these snippets.
+
 ### Assembler access to Intel 8080 IO Ports
 
 The following assembler code demonstrates the use of a timer port. This is a snippet of the sleep.asm sample included on drive A: of th Altair emulator.
