@@ -63,11 +63,3 @@ Here are some CP/M commands to get you started:
     ```cpm
     ren hello.c=hw.c
     ```
-
-## How does the web terminal work
-
-For the more technically minded, the Altair emulator connects to an MQTT broker and redirects terminal input and output messages over [MQTT](https://en.wikipedia.org/wiki/MQTT?azure-portal=true). The Web terminal connects to the same MQTT broker and listens for or sends messages to and from the Altair emulator. The concept is very similar to starting an SSH session on a remote computer system.
-
-The web terminal is an HTML/CSS/JavaScript application built on the [MQTT](https://www.eclipse.org/paho/index.php?page=clients/js/index.php&azure-portal=true) and [Xterm](https://xtermjs.org?azure-portal=true) JavaScript libraries.
-
-![Altair emulator architecture](media/Altair_8800_Web_Terminal.png)
