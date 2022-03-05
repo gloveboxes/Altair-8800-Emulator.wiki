@@ -1,12 +1,12 @@
 # Running the Altair Emulator
 
-The easiest way to run the Altair 8800 emulator is with Docker. You need to install Docker on your Linux, macOS, Windows or Raspberry Pi computer.
+The easiest way to run the Altair 8800 emulator is with Docker. You need to install Docker on your Linux, macOS, Windows, or Raspberry Pi computer.
 
-If you prefer, you can compile the Altair code from source and run it as a native application on your computer. For more information, refer to [Compiling and Running the Altair emulator]().
+If you prefer, you can compile the Altair code from the source code and run it as a native application on your computer. For more information, refer to [Compiling and Running the Altair emulator]().
 
 ## Install Docker
 
-Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for installing Docker on Debian, Ubuntu, and Raspberry Pi OS.
+Docker has a [script](https://docs.docker.com/engine/install/debian/) to install Docker on Debian, Ubuntu, and Raspberry Pi OS.
 
 ```bash
  curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
@@ -62,7 +62,7 @@ docker stop altair8800
 
 ## Delete the Altair emulator Docker container
 
-First stop the Altair emulator Docker container, then delete the Altair emulator container. Note, deleting the Altair emulator Docker container will also delete any data and programs you have stored on the Altair.
+First, stop the Altair emulator Docker container, then delete the Altair emulator container. Note, deleting the Altair emulator Docker container will also delete any data and programs you have stored on the Altair.
 
 Use the following command to delete the Altair Docker container.
 
@@ -72,15 +72,15 @@ docker container rm altair8800
 
 ## Copying files to the Altair emulator
 
-The Altair emulator includes the WordMaster text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards, not the most user friendly.
+The Altair emulator includes the WordMaster text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards, not the most user-friendly.
 
-It's easier to edit files including Assembler, C and BASIC code on your computer using Visual Studio Code, and then copy the file to the Altair emulator using the CP/M CopyX program.
+It's easier to edit files including Assembler, C, and BASIC code on your computer using Visual Studio Code, and then copy the file to the Altair emulator using the CP/M CopyX program.
 
 To enable CopyX support you need to map a local folder to a Docker volume. Follow these steps.
 
 1. Create a CopyX folder on your computer
 1. Stop the Altair Docker container
-1. Start the Altair Docker container mapping the CopyX folder. The following command will map the CopyX folder that is a subfolder of the current directory at your command prompt.
+1. Start the Altair Docker container mapping the CopyX folder. The following command will map the CopyX folder which is a subfolder of the current directory at your command prompt.
 
     ```bash
     docker run -d -v $(pwd)/CopyX:/Altair8800/Altair8800/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
