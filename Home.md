@@ -1,17 +1,17 @@
-# Welcome to the Cloud Enabled Altair 8800 Emulator wiki
+# Welcome to the Cloud-Enabled Altair 8800 Emulator wiki
 
 The Altair 8800 is considered to be the computer that kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
 
-The Altair 8800 Emulator runs on POSIX compatible systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
+The Altair 8800 Emulator runs on POSIX compatible operating systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
 
-The project also aims to introduce computer fundamentals highlighting climate monitoring services, anomaly detection AI services, and C software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembler programming, along with C and BASIC development.
+The project introduces computer fundamentals with a climate monitoring theme, anomaly detection AI services, and C software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembler programming, along with C and BASIC development.
 
-Optionally, the project integrates with free cloud services including [Open Weather Map](http://openweathermap.org) weather and pollution services, [Air Visual](https://www.iqair.com/au/) pollution data, [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), as well as the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+Optionally, the project integrates with free cloud services from [Open Weather Map](http://openweathermap.org) weather and pollution services, [Air Visual](https://www.iqair.com/au/) pollution data, along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
 
 What will you learn:
 
 - The history of personal computing.
-- Safe low level machine and assembly programming
+- Safe low-level machine and assembly programming
 - Software development in BASIC and C
 - How to extend the Intel 8080 input/output ports to integrate with cloud services.
 - Pain-free development of cross-platform Azure connected apps written in C/C++.
@@ -19,7 +19,7 @@ What will you learn:
 
 <!-- ![](media/altair_with_azure_data_ai.png) -->
 
-This project is based on the [Azure Sphere Cloud Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800).
+This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800).
 
 ## Documentation
 
@@ -45,9 +45,9 @@ The following diagram summarizes the Altair emulator architecture.
 
 Starting from the bottom left and moving up and then to the right.
 
-- **MQTT & Azure IoT C SDKs:** These libraries provide the Altair emulator with extended communications services. The Altair terminal IO is routed over MQTT, and the Azure IoT C SDK connects the Altair to Azure IoT Central.
-- **EdgeDevX:** This library simplifies access to Azure IoT service, provides timer services, plus several of useful utilities.
-- **Terminal IO & Cloud Services:** The Intel 8080 CPU provides 256 input ports and 256 output ports. These ports were normally used to integrate peripherals such as disk drives, printers, and modems. However, for the Altair emulator, these ports are used to integrate communications and cloud services. Terminal input and output ports are routed over MQTT, other ports are used for timing services, access to weather and pollution data, plus Azure IoT services.
+- **MQTT & Azure IoT C SDKs:** These libraries provide the Altair emulator with communications services. The Altair terminal IO is routed over MQTT, and the Azure IoT C SDK connects the Altair to Azure IoT Central.
+- **EdgeDevX:** This library simplifies access to Azure IoT services, provides event-timer services, along with several useful utilities.
+- **Terminal IO & Cloud Services:** The Intel 8080 CPU provides 256 input ports and 256 output ports. The Intel 8080 ports were used to integrate peripherals such as disk drives, printers, and modems. However, for the Altair emulator, these ports are used to integrate communications and cloud services. Terminal input and output ports are routed over MQTT, other ports are used for timing services, access to weather and pollution data, plus Azure IoT services.
 - **Intel 8080 emulator:** This is an open-source software implementation of the Intel 8080 CPU. The Intel 8080 emulator executes Intel 8080 binary files including the CP/M operating system, compilers, apps, and games.
 - **CP/M:** CP/M originally stood for Control Program/Monitor. Later, CP/M became known as Control Program for Microcomputers. It was a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc.
 - **Programming languages:** Included on the main disk image are the Microsoft BASIC interpreter, the BSD C compiler, and the Intel and Microsoft assemblers and linkers.
@@ -55,7 +55,7 @@ Starting from the bottom left and moving up and then to the right.
 - **Mosquitto MQTT Broker:** Is an open-source MQTT message broker. It bridges communications between the Altair emulator and the Altair Web Terminal.
 - **Altair Web Terminal:** Provides a web browser-hosted Altair terminal, and is built using open sources libraries. Xterm.js provides a web browser-hosted terminal, MQTT.js integrates with Xterm to route messages between Altair and the user via the Mosquitto MQTT broker.
 - **Air Visual:** IAir Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to current pollution data.
-- **Open Weather Map**: Open Weather Map is a planet-scale weather and pollution data service. Open Weather Map provides free access to current weather and pollution data.
+- **Open Weather Map**: Open Weather Map provides planet-scale weather and pollution data services. Open Weather Map provides free access to current weather and pollution data.
 
 ## Intel 8080 input and output ports
 
@@ -82,7 +82,7 @@ The software-enabled ports are defined in the io_ports.c file found in the Altai
 | Port | Description |
 |------|-------------|
 | 30   | Query timer status. Enabled or expired (true or false) |
-| 42   | Returns current UTC time |
+| 42   | Returns the current UTC |
 | 44   | Returns random number seed between -32000 and 32000 |
 | 45   | Returns temperature (Note 1)
 | 46   | Returns pressure (Note 1)
