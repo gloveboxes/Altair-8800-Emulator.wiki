@@ -54,7 +54,7 @@ Starting from the bottom left and moving up and then to the right.
 - **Altair BASIC:** By default the Altair emulator boots CP/M, but it can also be configured to boot the original Altair BASIC program written by Bill Gates and Paul Allan. It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs by using a high-level programming language.
 - **Mosquitto MQTT Broker:** Is an open-source MQTT message broker. It bridges communications between the Altair emulator and the Altair Web Terminal.
 - **Altair Web Terminal:** Provides a web browser-hosted Altair terminal, and is built using open sources libraries. Xterm.js provides a web browser-hosted terminal, MQTT.js integrates with Xterm to route messages between Altair and the user via the Mosquitto MQTT broker.
-- **Air Visual:** IAir Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to current pollution data.
+- **Air Visual:** Air Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to current pollution data.
 - **Open Weather Map**: Open Weather Map provides planet-scale weather and pollution data services. Open Weather Map provides free access to current weather and pollution data.
 
 ## Intel 8080 input and output ports
