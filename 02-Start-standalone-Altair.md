@@ -55,7 +55,7 @@ docker run -d -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 808
 
 ### Raspberry Pi with Pi Sense HAT
 
-If plan you run the Altair emulator on a Raspberry Pi with a Pi Sense HAT then you need to enable I2C support on the Raspberry Pi. From an Raspberry Pi SSH session or Raspberry Pi command prompt run the following command.
+If you have a Raspberry Pi with a Pi Sense HAT, then run the following command to start the Altair docker image. This will map the CopyX folder into the Altair 8800 emulator container, map the ports for the web terminal, and enable privileged mode, required to access the Raspberry Pi hardware.
 
 ```bash
 sudo raspi-config nonint do_i2c 0
@@ -64,6 +64,16 @@ sudo raspi-config nonint do_i2c 0
 ```bash
 docker run -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
 ```
+
+## Open the Web Terminal
+
+Open the Web Terminal to access to the Altair emulator. Follow these steps.
+
+1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal.md) and the CP/M operating system.
+1. From your browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying using the device hostname, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
+1. Press the Enter key and you will be greeted by the CP/M command prompt.
+
+    ![](./media/web_terminal_initial.png)
 
 ## Stop the Altair emulator Docker container
 
