@@ -17,7 +17,7 @@ Programming the Altair emulator with the virtual front panel is best experienced
 
 To access the virtual front panel, you must be connected to the Altair emulator via the web terminal.
 
-> In the following procedure, you're directly setting memory addresses. You'll likely overwrite something important and crash the Altair emulator. If this happens, restart the Altair emulator and experiment again.
+> In the following procedure, you're directly setting memory addresses. You'll likely overwrite something important and crash the Altair emulator. If this happens, you might be able to [restart CP/M](#restarting-cpm), or you may need to restart the Altair emulator and experiment again.
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
 1. You can enter binary strings to represent the switches on a real Altair front panel. For example, if you type **0000000011110000** and then select the **Enter** key, you set 12 switches off and 4 switches on.
@@ -52,7 +52,7 @@ To access the virtual front panel, you must be connected to the Altair emulator 
 
 ## Extended Virtual front panel switches
 
-There are two extended virtual Altair front panel switches that you might find useful to understand what is in memory.
+There are two extended virtual Altair front panel switches that are useful to understand what is in memory.
 
 ### The List command
 
@@ -102,7 +102,8 @@ The **List** command will disassemble the next 20 Intel 8080 instructions from t
             Examine: Address bus: 0000000100000000 (0x0100), Data bus 11010011 (0xd3), OUT D8           (2 byte instruction)
     ```
 
-1. Type **L**, and press Enter. This will disassemble the next 20 Intel 8080 instructions.
+1. Type **L**, and press Enter. This will disassemble the next 20 Intel 8080 instructions. Compare the disassemble with the code in *DEMO.ASM*.
+
     > **Note, the CPU instruction pointer will be returned to 100H after the disassemble.**
 
     ```text
@@ -136,7 +137,7 @@ The **List** command will disassemble the next 20 Intel 8080 instructions from t
     Disassemble: Address bus: 0000000100011011 (0x011b), Data bus 00001010 (0x0a)
     ```
 
-
+1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer. Depending on what you have been changing in memory, you may need to [restart CP/M](#restarting-cpm).
 
 ### The Trace command
 
@@ -216,7 +217,7 @@ The trace command is like the list command except that instead of just disassemb
     Trace: Address bus: 1110011100110000 (0xe730), Data bus 11110100 (0xf4)
     ```
 
-1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer, in this case, 100H.
+1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer. Depending on what you have been changing in memory, you may need to [restart CP/M](#restarting-cpm).
 
 ## Restarting CP/M
 
