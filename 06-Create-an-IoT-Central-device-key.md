@@ -1,4 +1,4 @@
-# Azure IoT Hub and IoT Central configuation
+# Azure IoT Hub and IoT Central configuration
 
 Connect the Altair emulator to IoT Central.
 

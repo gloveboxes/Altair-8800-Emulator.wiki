@@ -65,8 +65,6 @@ sudo raspi-config nonint do_i2c 0
 docker run -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
 ```
 
-
-
 ## Stop the Altair emulator Docker container
 
 Use the following command to stop the Altair emulator Docker container.
