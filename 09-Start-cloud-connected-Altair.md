@@ -19,10 +19,11 @@ docker stop altair8800
 1. Update the values with your data.
 
     ```env
-    ID_SCOPE=REPLACE_WITH_YOUR_IOT_CENTRAL_ID_SCOPE
-    DEVICE_ID=REPLACE_WITH_YOUR_DEVICE_ID
-    DERIVED_KEY=REPLACE_WITH_YOUR_DERIVED_DEVICE_KEY
-    OPEN_WEATHER_MAP_API_KEY=REPLACE_WITH_YOUR_OPEN_WEATHER_MAP_API_KEY
+    ID_SCOPE=<REPLACE_WITH_YOUR_IOT_CENTRAL_ID_SCOPE>
+    DEVICE_ID=<REPLACE_WITH_YOUR_DEVICE_ID>
+    DERIVED_KEY=<REPLACE_WITH_YOUR_DERIVED_DEVICE_KEY>
+    OPEN_WEATHER_MAP_API_KEY=<REPLACE_WITH_YOUR_OPEN_WEATHER_MAP_API_KEY>
+    AIR_VISUAL_API_KEY=<REPLACE_WITH_YOUR_AIR_VISUAL_API_KEY>
     ```
 
 1. Save the file as **~/altair.env**. The commands below assume you have saved the environment file to your home directory.
@@ -56,7 +57,7 @@ docker run -d --env-file ~/altair.env --privileged -v ~/CopyX:/Altair8800/Altair
 Open the Web Terminal to access to the Altair emulator. Follow these steps.
 
 1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal) and the CP/M operating system.
-1. From your browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying using the device hostname, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
+1. From your browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
 1. Press the Enter key and you will be greeted by the CP/M command prompt.
 
     ![](./media/web_terminal_initial.png)
