@@ -50,11 +50,9 @@ To access the virtual front panel, you must be connected to the Altair emulator 
 
 1. To exit the CPU monitor, select **Ctrl+M**.
 
-## Extended Virtual front panel switches
+## The List extended virtual front panel command
 
-There are two extended virtual Altair front panel switches that are useful to understand what is in memory.
-
-### The List command
+This is an extended Altair front panel command.
 
 The **List** command will disassemble the next 20 Intel 8080 instructions from the current CPU instruction pointer set by the EXAMINE switch. To use the **List command** follow these steps.
 
@@ -139,7 +137,9 @@ The **List** command will disassemble the next 20 Intel 8080 instructions from t
 
 1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer. Depending on what you have been changing in memory, you may need to [restart CP/M](#restarting-cpm).
 
-### The Trace command
+## The Trace extended virtual front panel command
+
+This is an extended Altair front panel command.
 
 The trace command is like the list command except that instead of just disassembling the next 20 instructions in memory, the next 20 instructions are executed and dissembled. The big difference is the trace will follow the execution path of the application in memory. When the trace completes, the current CPU instruction pointer will point to the next instruction to be executed.
 
