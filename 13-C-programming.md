@@ -1,52 +1,86 @@
-# In this exercise, you'll learn how to start programming with C
+# In this exercise, you'll learn how to start programming with BD Software C
+
+The following text is an exert from the [BDS C wikipedia](https://en.wikipedia.org/wiki/BDS_C) article.
+
+*BDS C (or the BD Software C Compiler) is a compiler for a sizeable subset of the C programming language, that ran on and generated code for the Intel 8080 and Zilog Z80 processors. It was the first C compiler for CP/M.[1] It was written by Leor Zolman[2] and first released in 1979 when he was 20 years old. "BDS" stands for "Brain Damage Software."[citation needed]*
+
+*BDS C was popular and influential among CP/M users and developers. It ran much faster than other Z80-hosted compilers. It was possible to run BDS C on single-floppy machines with as little as 30K of RAM in comparison to most other commercial compilers which required many passes and the writing of intermediate files to disk.*
+
+## BDS C User's Guide
+
+Refer to the [BDS C User's Guide](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/BDS_C_Compiler.pdf) for more about the language and it's implementation.
 
 ## Compile C applications
 
-The CP/M disk image includes a simple C application. Follow these steps to edit, compile, and link the *hw.c* (helloworld) file:
+The CP/M disk image includes a simple *HW.C* (Hello, world) application. Like the COUNT.BAS application, the *HW.C* application uses Intel 8080 input and output port instructions. BDS C language has support for Intel 8080 CPU input and output ports instructions. The *HW.C* application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information on about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
-1. Copy the *hw.c* source code to read/write drive B by using the `pip` command:
+Follow these steps to edit, compile, and link the *HW.C* file:
 
-    ```bash
-    pip b:=a:hw.c
+1. List the *hw.c* file
+
+    ```cpm
+    type hw.c
     ```
 
-1. Edit the *hw.c* file with Word-Master:
+    ```c
+    main()
+    {
+      unsigned c, l;
 
-    ```bash
-    a:wm b:hw.c
+      printf("Hello from the Altair 8800 emulator running on the Azure Sphere\n");
+
+      for (l = 0; l < 65535; l++){
+        for (c = 0; c < 65535; c++){
+
+          outp(30,1);      /* Enable delay for 1 second */
+          while(inp(30));  /* Wait for delay to expire */
+
+          printf("l:%u, c:%u\n", l, c);
+        }
+      }
+    }
     ```
 
-1. Switch the web terminal to character input mode by selecting **Ctrl+L**.
+1. Edit the *hw.c* file
 
-1. Make your changes to the *hw.c* file.
+    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It is recommended to edit files with Visual Studio Code and the copy the file to CP/M using the copyx command.
 
-1. Save your updates to the *hw.c* file:
+    1. Edit the *hw.c* file with Word-Master:
 
-    1. Select the **Esc** key.
-    1. Select **E** to exit. Your file changes are saved to disk. 
+        ```bash
+        wm hw.c
+        ```
 
-1. Switch the web terminal to line input mode by selecting **Ctrl+L**.
+    1. Switch the web terminal to character input mode by selecting **Ctrl+L**.
+
+    1. Make your changes to the *hw.c* file.
+
+    1. Save your updates to the *hw.c* file:
+
+        1. Select the **Esc** key.
+        1. Select **E** to exit. Your file changes are saved to disk.
+
+    1. Switch the web terminal to line input mode by selecting **Ctrl+L**.
 
 1. Compile the *hw.c* file:
 
     ```bash
-    a:cc hw
+    cc hw
     ```
 
 1. Link the *hw* application:
 
     ```bash
-    a:clink hw
+    clink hw
     ```
 
 1. Run the *hw* application:
 
     ```bash
-    b:hw
+    hw
     ```
 
-1. Stop the *hw* application from running by selecting **Ctrl+C**.
-
+1. Stop the *hw* application by selecting **Ctrl+C**.
 
 ## Get started with the Word-Master text editor
 

@@ -13,8 +13,6 @@ In the following exercise, you'll learn how to start Altair BASIC and write your
 
 ## Get started with Microsoft BASIC-80
 
-
-
 Microsoft BASIC-80 is included on drive A.
 
 1. To start Microsoft BASIC, from the CP/M command prompt, enter:
