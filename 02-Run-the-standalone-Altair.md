@@ -37,7 +37,7 @@ The Docker Altair image will run on 64 bit Linux, macOS, Windows, and Raspberry 
 
 ## Create a CopyX folder
 
-The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembler, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file into the Altair emulator using the CP/M CopyX program.
+The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembler, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program.
 
 Create a CopyX folder on the computer you plan to run the Altair emulator Docker image. From a command prompt or SSH session, run the following command.
 
@@ -95,7 +95,7 @@ docker container rm altair8800
 
 ## Copying files to the Altair emulator
 
-1. Create a file in the ~/CopyX folder and save the file. The file name **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for file names. If you don't name the file with capital letters the file will not be found or copied to the Altair emulator filesystem.
+1. Create a file in the ~/CopyX folder and save the file. The file name **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for file names. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem.
 
 1. From the Altair web terminal command prompt run the following command.
 

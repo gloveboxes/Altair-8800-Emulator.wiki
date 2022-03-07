@@ -43,7 +43,7 @@ Follow these steps to edit, compile, and link the *HW.C* file:
 
 1. Edit the *hw.c* file
 
-    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It is recommended to edit files with Visual Studio Code and the copy the file to CP/M using the copyx command.
+    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It is recommended to edit files with Visual Studio Code and the copy the file to the Altair filesystem using the CP/M copyx command.
 
     1. Edit the *hw.c* file with Word-Master:
 
@@ -146,7 +146,7 @@ void copy_file()
 
 ## Get started with the Word-Master text editor
 
-It is recommended to use Visual Studio Code and the CP/M **copyx** program to edit files, but for the real retrocomputing diehards, the CP/M disk image includes the Word-Master text editor. To use Word-Master, you must switch the web terminal to character input mode. In character input mode, the web terminal sends each character that you type as an MQTT message to the Altair emulator.
+It is recommended to use Visual Studio Code and the CP/M **copyx** program to edit files then copy to the Altair filesystem. But for real retrocomputing diehards, the CP/M disk image includes the Word-Master text editor. To use Word-Master, you must switch the web terminal to character input mode. In character input mode, the web terminal sends each character that you type as an MQTT message to the Altair emulator.
 
 To switch between line input mode and character input mode, select **Ctrl+L**. When you're finished with Word-Master, switch back to line input mode. Web terminal communications over MQTT in line input mode are more efficient.
 
