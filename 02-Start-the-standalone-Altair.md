@@ -95,7 +95,7 @@ docker container rm altair8800
 
 ## Copying files to the Altair emulator
 
-1. Create a file in the ~/CopyX folder and save the file. The file name **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for file names. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem.
+1. Create a file in the ~/CopyX folder and save the file. The filename **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for filenames. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem. The CP/M filesystem limits filenames to eight characters, followed by a three character extension, for example FILENAME.TXT.
 
 1. From the Altair web terminal command prompt run the following command.
 

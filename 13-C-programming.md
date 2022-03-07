@@ -86,7 +86,7 @@ Follow these steps to edit, compile, and link the *HW.C* file:
 
 The COPYX.C application was initially written using the Word-Master text editor. When it was running sufficiently well, the application was further refined using Visual Studio Code, and then CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem.
 
-Like the the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from your computers filesystem to the Altair's filesystem. The Intel 8080 output port 33 is used to set the file name to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
+Like the the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from your computers filesystem to the Altair's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
 
 ```c
 #include <stdio.h>
