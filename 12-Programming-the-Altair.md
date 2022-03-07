@@ -5,8 +5,6 @@
 1. Switch back to the web terminal in your web browser.
 1. The Altair emulator might have started running before you connected to the web terminal. If so, press the <kbd>Enter</kbd> key and the CP/M `>` prompt will appear in the web terminal.
 
-
-
 ## Get started with Microsoft BASIC-80
 
 For more information on Microsoft BASIC, see the [Microsoft BASIC-80 reference manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Microsoft_BASIC-80.pdf?azure-portal=true).

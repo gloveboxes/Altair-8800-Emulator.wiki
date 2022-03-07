@@ -1,0 +1,104 @@
+# Running the Altair Emulator
+
+The easiest way to run the Altair 8800 emulator is with Docker. You need to install Docker on your Linux, macOS, Windows, or Raspberry Pi computer.
+
+If you prefer, you can compile the Altair code from the source code and run it as a native application on your computer. For more information, refer to [Compiling and Running the Altair emulator]().
+
+## Install Docker
+
+You need to first install Docker onto your computer.
+
+- [Install Docker Desktop on Windows](https://docs.docker.com/desktop/windows/install/)
+- [Install Docker Desktop on Mac](https://docs.docker.com/desktop/mac/install/)
+
+- Install Docker on Linux and Raspberry Pi
+
+    Docker has a [script](https://docs.docker.com/engine/install/debian/) to install Docker on Debian, Ubuntu, and Raspberry Pi OS.
+
+    ```bash
+     curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
+    ```
+
+## Manage Docker as a non-root user
+
+Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) document.
+
+1. Grant the current user Docker rights
+
+    ```bash
+    sudo usermod -aG docker $USER
+    ```
+
+1. Reboot the system.
+
+## Start the Altair Emulator Docker container
+
+The Docker Altair image will run on 64 bit Linux, macOS, Windows, and Raspberry Pi. Better still, if you have a Raspberry Pi plus a Pi Sense HAT, then the Altair 8800 front panel address and data bus LEDs can be displayed on the Pi Sense HAT 8x8 LED panel.
+
+## Create a CopyX folder
+
+The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembler, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file into the Altair emulator using the CP/M CopyX program.
+
+Create a CopyX folder on the computer you plan to run the Altair emulator Docker image. From a command prompt or SSH session, run the following command.
+
+```bash
+mkdir -p ~/CopyX
+```
+
+### Desktop Linux, macOS, Windows, and Raspberry Pi (with no Pi Sense HAT)
+
+Run the following command to start the Altair emulator. This will map the CopyX folder into the Altair 8800 emulator container and maps the ports for the web terminal.
+
+```bash
+docker run -d -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
+```
+
+### Raspberry Pi with Pi Sense HAT
+
+If plan you run the Altair emulator on a Raspberry Pi with a Pi Sense HAT then you need to enable I2C support on the Raspberry Pi. From an Raspberry Pi SSH session or Raspberry Pi command prompt run the following command.
+
+```bash
+sudo raspi-config nonint do_i2c 0
+```
+
+```bash
+docker run -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
+```
+
+
+
+## Stop the Altair emulator Docker container
+
+Use the following command to stop the Altair emulator Docker container.
+
+```bash
+docker stop altair8800
+```
+
+## Start the Altair emulator Docker container
+
+Use the following command to start the Altair emulator Docker container that you previously stopped.
+
+```bash
+docker stop altair8800
+```
+
+## Delete the Altair emulator Docker container
+
+First, stop the Altair emulator Docker container, then delete the Altair emulator container. Note, deleting the Altair emulator Docker container will also delete any data and programs you have stored on the Altair.
+
+Use the following command to delete the Altair Docker container.
+
+```bash
+docker container rm altair8800
+```
+
+## Copying files to the Altair emulator
+
+1. Create a file in the ~/CopyX folder and save the file. The file name **MUST** be all **CAPITAL LETTERS**. The Altair CP/M file system uses all CAPITAL LETTERS for file names. If you don't name the file with capital letters the file will not be found or copied to the Altair emulator file system.
+
+1. From the Altair web terminal command prompt run the following command.
+
+    ```cpm
+    a:copyx YOUR_FILE_NAME
+    ```

@@ -1,25 +1,34 @@
 # Welcome to the Cloud-Enabled Altair 8800 Emulator wiki
 
-The Altair 8800 is considered to be the computer that kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
+Welcome to the Altair 8800 emulator repo. If you are interested in [retrocomputing](https://en.wikipedia.org/wiki/Retrocomputing), software development, computer fundamentals, and cloud services you've arrived at the right repo.
 
-The Altair 8800 Emulator runs on POSIX compatible operating systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
+The Altair 8800 kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
 
-The project introduces computer fundamentals with a climate monitoring theme, anomaly detection AI services, and C software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembler programming, along with C and BASIC development.
+The Altair 8800 Emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
+
+The project introduces computer fundamentals with a climate monitoring theme, anomaly detection AI services, and C software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembler programming, along with C and BASIC development. All the source code is provided under an MIT License.
 
 Optionally, the project integrates with free cloud services from [Open Weather Map](http://openweathermap.org) weather and pollution services, [Air Visual](https://www.iqair.com/au/) pollution data, along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
 
 What will you learn:
 
-- The history of personal computing.
-- Safe low-level machine and assembly programming
-- Software development in BASIC and C
+- Safe low-level machine and assembly programming.
+- Software development in BASIC and C.
+- Programming the Altair 8800 emulator with the virtual front panel.
 - How to extend the Intel 8080 input/output ports to integrate with cloud services.
 - Pain-free development of cross-platform Azure connected apps written in C/C++.
-- Azure services, including IoT, Stream Analytics, Anomaly detection
+- Azure services, including IoT, Stream Analytics, Anomaly detection.
 
 <!-- ![](media/altair_with_azure_data_ai.png) -->
 
 This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800).
+
+## Skills required
+
+1. If you are planning on running the Altair emulator on a Raspberry Pi it is assumed you can:
+    - Create a Raspberry Pi boot disk and start your Raspberry Pi.
+    - Start an SSH session from your desktop computer to the Raspberry Pi.
+1. You have some basic software development knowledge.
 
 ## Documentation
 
@@ -37,7 +46,7 @@ The original Altair 8800 was programmed directly via the front panel. It was a p
 
 You could save and load applications from a paper tape reader connected to the Altair 8800. As the Altair 8800 grew in popularity, more options became available. You could attach a keyboard, a computer monitor, and finally disk drives, a more reliable way to save and load applications.
 
-## Altair 8800 emulator solution architecture
+## Altair 8800 emulator architecture
 
 The following diagram summarizes the Altair emulator architecture.
 
@@ -56,6 +65,7 @@ Starting from the bottom left and moving up and then to the right.
 - **Altair Web Terminal:** Provides a web browser-hosted Altair terminal, and is built using open sources libraries. Xterm.js provides a web browser-hosted terminal, MQTT.js integrates with Xterm to route messages between Altair and the user via the Mosquitto MQTT broker.
 - **Air Visual:** Air Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to current pollution data.
 - **Open Weather Map**: Open Weather Map provides planet-scale weather and pollution data services. Open Weather Map provides free access to current weather and pollution data.
+- **Azure IoT Central:** [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a customizable cloud-based Internet of Things (IoT) application platform. You can chart data, analysis data, create rules, and export data.
 
 ## Intel 8080 input and output ports
 

@@ -12,8 +12,29 @@ In this unit, you'll get some overview information about Azure IoT Central that 
 
 Azure IoT Central follows the [eight attributes of successful IoT solutions](https://azure.microsoft.com/resources/8-attributes-of-successful-iot-solutions?azure-portal=true).
 
-## Main tasks
+## Create an Azure IoT Central app
 
-The high-level steps that you'll follow in this module are:
+Use the following steps to create an Azure IoT Central application:
 
-1. Create an Azure IoT Central application.
+1. Open the [Azure IoT Central web portal](https://azure.microsoft.com/services/iot-central?azure-portal=true).
+
+1. Select **Build a solution**.
+
+1. Sign in with your Microsoft personal, work, or school account. If you don't have a Microsoft account, create one for free by using the **Create one!** link.
+
+1. Expand the sidebar menu by selecting the **Menu** icon.
+
+    ![](media/menu.png)
+    <!-- :::image type="content" source="../media/menu.png" alt-text="Screenshot that shows how to expand the sidebar menu."::: -->
+
+1. Go to **Build**, select **Custom app**, and then select **Create app**.
+
+1. Specify the **Application name** and **URL** values.
+
+1. Select the pricing plan. For now, select **Free**. You can move to a standard plan with two free devices after seven days.
+
+    ![](media/new-application.png)
+
+    <!-- :::image type="content" source="../media/new-application.png" alt-text="Screenshot that shows selections for creating a custom app."::: -->
+
+1. Select **Create**.
