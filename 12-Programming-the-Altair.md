@@ -1,4 +1,4 @@
-# In this exercise, you'll learn how to start programming the Altair emulator.
+# In this exercise, you'll learn how to start programming the Altair emulator
 
 ## Connect to the web terminal
 
@@ -17,7 +17,8 @@ Microsoft BASIC-80 is included on drive A.
     mbasic B:TEST.BAS
     ```
 
-    After Microsoft BASIC starts, it opens or creates a file called *TEST.BAS* on drive B.
+    - After Microsoft BASIC starts, it opens or creates a file called *TEST.BAS* on drive B.
+    - Name all files using **CAPITAL LETTERS**.
 
 1. Enter your first program:
 
@@ -26,6 +27,14 @@ Microsoft BASIC-80 is included on drive A.
     20 print i
     30 next i
     ```
+
+1. Run your program
+
+    ```basic
+    run
+    ```
+
+1. Stop the program by selecting **Ctrl+C**.
 
 1. Save your program to disk:
 
@@ -39,8 +48,6 @@ Microsoft BASIC-80 is included on drive A.
     load "B:TEST.BAS"
     ```
 
-1. Stop the program from running by selecting **Ctrl+C**.
-
 1. Quit BASIC:
 
     ```basic
@@ -49,79 +56,37 @@ Microsoft BASIC-80 is included on drive A.
 
 You can learn more about BASIC from the following BASIC applications included with the Altair emulator:
 
-* *DISKRW.BAS*
-* *STARTREK.BAS*
-* *TICTACTOE.BAS*
-* *SIMPLE.BAS*
-* *LOOPY.BAS*
-* *WEATHER.BAS*
-* *IOT.BAS*
+- **WEATHER.BAS** reads weather and pollution data from Open Weather Map and Air Visual, adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
+- **JSON.BAS** reads weather and pollution data and then publishes JSON data to Azure IoT Central.
+- **COUNT.BAS** demonstrates how to using the Intel 8080 IO Port 30 to sleep or delay an application for a specific period.
+- **DISKRW.BAS** is a test application that opens and repeatedly reads and writes a text file.
+- **STARTREK.BAS** is a game.
+- **TICTAK.BAS:** A simple game of naughts and crosses.
+- **LOOPY.BAS** is a test application that generates a lot of messages.
 
-## Use ports to read temperature and air pressure
+## Use Intel 8080 input and output ports
 
-The BASIC language has an extensibility mechanism called ports. The Altair emulator includes support for ports that the *IOT.BAS* application uses. The *IOT.BAS* application calls *in* port 43 to read the temperature and port 44 to read the air pressure. These calls are routed to the C `sphere_port_in` value in *main.c* of the Altair emulator. Random temperature and pressure data is used.
+The BASIC language has support for Intel 8080 CPU input and output ports instructions. The COUNT.BAS application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire.
 
-The following BASIC program is a listing of *IOT.BAS*:
+The following BASIC program is a listing of *COUNT.BAS*:
 
 ```basic
-10 PRINT
-20 PRINT "Avnet onboard temperature and pressure sensor App"
-30 PRINT
-70 A$=""
-80 C=INP(43)
-90 IF C = 0 THEN GOTO 120
-100 A$=A$+CHR$(C)
-110 GOTO 80
-120 PRINT "Temperature is ";A$;" degrees Celsius."
-130 A$=""
-140 C=INP(44)
-150 IF C = 0 THEN GOTO 180
-160 A$=A$+CHR$(C)
-170 GOTO 140
-180 PRINT "Air pressure is ";A$;" hPa."
-210 PRINT
+100 SLEEP% = 1
+200 FOR I = 0 TO 999
+300 FOR J = 0 TO 999999!
+400 PRINT "Loop: ";I;" Counter: ";J
+500 GOSUB 900
+600 NEXT J
+700 NEXT I
+800 END
+
+900 REM SLEEP SUBROUTINE
+1000 OUT 30, SLEEP%
+1100 WAIT 30, 1, 1
+1200 RETURN
 ```
 
-This is the `sphere_port_in` C function found in *main.c* of the Altair emulator application:
 
-```c
-/// <summary>
-/// Support for BASIC Port In for IOT.BAS temperature and pressure example
-/// Example shows environment temperature and pressure example
-/// </summary>
-/// <param name="port"></param>
-/// <returns></returns>
-static uint8_t sphere_port_in(uint8_t port) {
-  static bool reading_data = false;
-  static char data[10];
-  static int readPtr = 0;
-  uint8_t retVal = 0;
-  if (port == 43) {
-    if (!reading_data) {
-      readPtr = 0;
-      snprintf(data, 10, "%d", onboard_telemetry.latest.temperature);
-      publish_telemetry(onboard_telemetry.latest.temperature, onboard_telemetry.latest.pressure);
-      reading_data = true;
-    }
-    retVal = data[readPtr++];
-    if (retVal == 0x00) {
-      reading_data = false;
-    }
-  }
-  if (port == 44) {
-    if (!reading_data) {
-      readPtr = 0;
-      snprintf(data, 10, "%d", onboard_telemetry.latest.pressure);
-      reading_data = true;
-    }
-    retVal = data[readPtr++];
-    if (retVal == 0x00) {
-      reading_data = false;
-    }
-  }
-  return retVal;
-}
-```
 
 ### Run the IOT.BAS application
 
