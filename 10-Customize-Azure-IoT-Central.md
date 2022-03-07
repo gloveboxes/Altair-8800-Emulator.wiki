@@ -8,7 +8,6 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 
     It might take a minute or two for your device to be displayed in the devices section of Azure IoT Central.
 
-
 ## Open the Azure IoT Central web portal
 
 1. Go to [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true).
@@ -58,7 +57,6 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
     <!-- :::image type="content" source="../media/iot-central-template-properties-select-properties.png" alt-text="Screenshot that shows the controls for expanding and viewing the Properties list."::: -->
 
-
 1. Select the following the properties:
     - Humidity
     - Pressure
@@ -92,7 +90,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
     - City
     - Country
     - Location
-1. Select **Add section**. 
+1. Select **Add section**.
 
     Your summary page layout should look like the following image.
 
@@ -189,4 +187,4 @@ To publish the template to the Azure IoT Central application, select the **Publi
 1. Select the **Properties** tab.
 1. If you ae running the emulator on a Raspberry Pi with the Pi Sense HAT then update the following value:
 
-    * LED brightness: **2**
+    - LED brightness: **2**
