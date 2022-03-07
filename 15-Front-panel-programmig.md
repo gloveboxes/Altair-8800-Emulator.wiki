@@ -141,7 +141,7 @@ The **List** command will disassemble the next 20 Intel 8080 instructions from t
 
 This is an extended Altair front panel command.
 
-The trace command is like the list command except that instead of just disassembling the next 20 instructions in memory, the next 20 instructions are executed and dissembled. The big difference is the trace will follow the execution path of the application in memory. When the trace completes, the current CPU instruction pointer will point to the next instruction to be executed.
+The trace command disassembles while executing the next 20 instructions from the current CPU instruction point. When the trace completes, the current CPU instruction pointer will point to the next instruction to be executed.
 
 1. Run the demo application, this will load the demo application at address 100H (100000000 binary) and then execute the application.
 
