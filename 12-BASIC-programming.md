@@ -1,0 +1,199 @@
+# In this exercise, you'll learn how to start programming with BASIC
+
+Bill Gates and Paul Allen wrote [Altair BASIC](https://en.wikipedia.org/wiki/Altair_BASIC?azure-portal=true). It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs by using a high-level programming language.
+
+For more information on Microsoft BASIC, see the [Microsoft BASIC-80 reference manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Microsoft_BASIC-80.pdf?azure-portal=true).
+
+In the following exercise, you'll learn how to start Altair BASIC and write your first Altair BASIC application.
+
+## Connect to the web terminal
+
+1. Switch back to the web terminal in your web browser.
+1. The Altair emulator might have started running before you connected to the web terminal. If so, press the <kbd>Enter</kbd> key and the CP/M `>` prompt will appear in the web terminal.
+
+## Get started with Microsoft BASIC-80
+
+
+
+Microsoft BASIC-80 is included on drive A.
+
+1. To start Microsoft BASIC, from the CP/M command prompt, enter:
+
+    ```bash
+    mbasic B:TEST.BAS
+    ```
+
+    - After Microsoft BASIC starts, it opens or creates a file called *TEST.BAS* on drive B.
+    - Name all files using **CAPITAL LETTERS**.
+
+1. Enter your first program:
+
+    ```basic
+    10 for i = 1 to 1000
+    20 print i
+    30 next i
+    ```
+
+1. Run your program
+
+    ```basic
+    run
+    ```
+
+1. Stop the program by selecting **Ctrl+C**.
+
+1. Save your program to disk:
+
+    ```basic
+    save "B:TEST.BAS"
+    ```
+
+1. Load your program from disk:
+
+    ```basic
+    load "B:TEST.BAS"
+    ```
+
+1. Quit BASIC:
+
+    ```basic
+    system
+    ```
+
+You can learn more about BASIC from the following BASIC applications included with the Altair emulator:
+
+- **WEATHER.BAS** reads weather and pollution data from Open Weather Map and Air Visual, adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
+- **JSON.BAS** reads weather and pollution data and then publishes JSON data to Azure IoT Central.
+- **COUNT.BAS** demonstrates how to using the Intel 8080 IO Port 30 to sleep or delay an application for a specific period.
+- **DISKRW.BAS** is a test application that opens and repeatedly reads and writes a text file.
+- **STARTREK.BAS** is a game.
+- **TICTAK.BAS:** A simple game of naughts and crosses.
+- **LOOPY.BAS** is a test application that generates a lot of messages.
+
+## Use Intel 8080 input and output ports
+
+The BASIC language has support for Intel 8080 CPU input and output ports instructions. The COUNT.BAS application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information on about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+
+The following BASIC program is the listing of *COUNT.BAS*:
+
+```basic
+100 SLEEP% = 1
+200 FOR I = 0 TO 999
+300 FOR J = 0 TO 999999!
+400 PRINT "Loop: ";I;" Counter: ";J
+500 GOSUB 900
+600 NEXT J
+700 NEXT I
+800 END
+
+900 REM SLEEP SUBROUTINE
+1000 OUT 30, SLEEP%
+1100 WAIT 30, 1, 1
+1200 RETURN
+```
+
+### Run the COUNT.BAS application
+
+1. To start Microsoft BASIC, from the CP/M command prompt, enter:
+
+    ```cpm
+    mbasic count
+    ```
+
+    After Microsoft BASIC starts, it loads and runs the *COUNT.BAS* application and a counter will increment once per second.
+
+### Run the WEATHER.BAS application
+
+The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map and Air Visual. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data. For more information on about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+
+The following BASIC program is the listing of *WEATHER.BAS*:
+
+```basic
+10 WIDTH 150
+100 PRINT "===================================================="
+200 PRINT "OPEN WEATHER MAP IOT APP WITH JITTER"
+
+300 SECONDS% = 20
+400 PRINT "SEND WEATHER DATA TO IOT CENTRAL EVERY";SECONDS%;"SECONDS"
+500 PRINT "TEMPERATURE JITTERED RANDOMLY FOR ANOMALY DETECTION"
+600 REM GET RANDOM NUMBER SEED FROM PLATFORM
+
+700 PORT = 44 : GOSUB 5900 : RANDOMIZE VAL(RSTRING$)
+800 RJITKEY% = RND * 25: I = 0
+900 RCOUNT% = 0
+
+1000 WHILE 1
+1100 PRINT "============================================================================================================================"
+1200 PORT = 42 : GOSUB 5900 : TIME$ = RSTRING$
+
+1210 PRINT "Reading", "Jitter", "Time (UTC)"
+1230 PRINT RCOUNT%, RJITKEY%, TIME$
+1300 IF RCOUNT% MOD 51 = RJITKEY% THEN RJITKEY% = RND * 50 : RJITVAL% = (RND * 100) : RCOUNT% = 0 ELSE RJITVAL% = 0 : RCOUNT% = RCOUNT% + 1
+
+1400 REM GET TIME AS STRING
+
+1700 PRINT ""
+
+1800 REM GET TEMPERATURE AS A STRING
+1900 PORT = 45 : GOSUB 5900 : TEMPERATURE$ = STR$(VAL(RSTRING$) + RJITVAL%)
+2000 IF RJITVAL% = 0 THEN TITLE$ = "Celisius" ELSE TITLE$ = "JITTER"
+
+2200 PORT = 46 : GOSUB 5900 : PRESSURE$ = RSTRING$
+2500 PORT = 47 : GOSUB 5900 : HUMIDITY$ = RSTRING$
+2800 PORT = 48 : GOSUB 5900 : DESCRIPTION$ = RSTRING$
+3100 PORT = 53 : GOSUB 5900 : WINDSPEED$ = RSTRING$
+3400 PORT = 54 : GOSUB 5900 : WINDDIRECTION$ = RSTRING$
+
+3530 PRINT TITLE$, "Millibar", "Humidity %", "Wind km/h", "Wind degrees", "Description"
+3535 PRINT TEMPERATURE$, PRESSURE$, HUMIDITY$, WINDSPEED$, WINDDIRECTION$, DESCRIPTION$
+
+3550 PRINT ""
+3700 PORT = 60 : GOSUB 5900:  AQI$ = RSTRING$
+3800 PORT = 61 : GOSUB 5900 : CO$ = RSTRING$
+3810 PORT = 62 : GOSUB 5900 : NO$ = RSTRING$
+3820 PORT = 63 : GOSUB 5900 : NO2$ = RSTRING$
+3830 PORT = 64 : GOSUB 5900 : O3$ = RSTRING$
+3840 PORT = 65 : GOSUB 5900 : SO2$ = RSTRING$
+3850 PORT = 66 : GOSUB 5900 : NH3$ = RSTRING$
+3860 PORT = 67 : GOSUB 5900 : PM25$ = RSTRING$
+3870 PORT = 68 : GOSUB 5900 : PM10$ = RSTRING$
+
+3880 PRINT "AQI", "CO", "NO", "NO2", "O3", "SO2", "NH3", "PM2.5", "PM1.0"
+3885 PRINT AQI$, CO$, NO$, NO2$, O3$, SO2$, NH3$, PM25$, PM10$
+
+4200 PRINT ""
+4300 PORT = 57 : GOSUB 5900 : CITY$ = RSTRING$
+4500 PORT = 55 : GOSUB 5900 : COUNTRY$ = RSTRING$
+4800 PORT = 49 : GOSUB 5900 : LATITUDE$ = RSTRING$
+5100 PORT = 50 : GOSUB 5900 : LONGITUDE$ = RSTRING$
+
+5220 PRINT "Latitude", "Longitide", "Place"
+5230 PRINT LATITUDE$, LONGITUDE$, CITY$ + ", " + COUNTRY$
+
+5300 REM PUBLISH TO IOT CENTRAL WITH JITTER
+5400 OUT 32, RJITVAL%
+
+5600 GOSUB 6500
+
+5700 WEND
+5800 END
+
+5900 REM SUBROUTINE READS STRING DATA FROM PORT UNTIL NULL CHARACTER
+6000 RSTRING$ = ""
+6100 C=INP(PORT)
+6200 IF C = 0 THEN RETURN
+6300 RSTRING$ = RSTRING$ + CHR$(C)
+6400 GOTO 6100
+
+6500 PRINT "" : PRINT "Pause";SECONDS%;"seconds."
+6600 OUT 30, SECONDS%
+6700 IF INP(30) = 1 THEN GOTO 6700
+6800 RETURN
+```
+
+When you run this application, weather and pollution data is published to Azure IoT Central. You can view the data in the Azure IoT Central web portal, from the **Pollution** and **Weather** tabs for your device.
+
+![Screenshot that shows an I o T Central chart.](media/iot-central-device-tabs.png)
+
+
+
