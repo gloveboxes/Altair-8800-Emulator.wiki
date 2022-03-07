@@ -80,7 +80,7 @@ docker stop altair8800
 Use the following command to start the Altair emulator Docker container that you previously stopped.
 
 ```bash
-docker stop altair8800
+docker start altair8800
 ```
 
 ## Delete the Altair emulator Docker container
