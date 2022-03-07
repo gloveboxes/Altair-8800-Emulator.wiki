@@ -69,7 +69,7 @@ docker run -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 808
 
 Open the Web Terminal to access to the Altair emulator. Follow these steps.
 
-1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal.md) and the CP/M operating system.
+1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal) and the CP/M operating system.
 1. From your browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying using the device hostname, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
 1. Press the Enter key and you will be greeted by the CP/M command prompt.
 
