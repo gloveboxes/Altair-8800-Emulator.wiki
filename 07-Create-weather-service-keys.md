@@ -18,6 +18,4 @@ Open Weather Map air quality calculation is based on the Common Air Quality Inde
 
 ![The image shows how Open Weather Map calculate air quality index](./media/open_weather_map_air_quality_index.png)
 
-### Learn more about air quality indexes
-
 For more information, refer to [calculation of Air Quality index](https://en.wikipedia.org/wiki/Air_quality_index#CAQI).
