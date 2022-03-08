@@ -19,17 +19,15 @@ Install Docker on your computer.
      curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
     ```
 
-## Manage Docker as a non-root user
+    Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) document.
 
-Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) document.
+    1. Grant the current user Docker rights
 
-1. Grant the current user Docker rights
+        ```bash
+        sudo usermod -aG docker $USER
+        ```
 
-    ```bash
-    sudo usermod -aG docker $USER
-    ```
-
-1. Reboot the system.
+    1. Reboot the system.
 
 ## Start the Altair emulator Docker container
 
