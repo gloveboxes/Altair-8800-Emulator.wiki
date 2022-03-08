@@ -33,7 +33,7 @@ The CP/M disk image includes two demo assembly applications, **DEMO.ASM** and **
 
 1. Edit the *DEMO.ASM* file with Word-Master. From the CP/M command prompt, enter:
 
-    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It is recommended to edit files with Visual Studio Code and the copy the file to CP/M using the copyx command.
+    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It's recommended to edit files with Visual Studio Code and then copy the file to the Altair filesystem using the CP/M copyx command.
 
     1. Edit the *DEMO.ASM* file with Word-Master:
 
@@ -72,7 +72,7 @@ The CP/M disk image includes two demo assembly applications, **DEMO.ASM** and **
 
 ### The SLEEP.ASM example
 
-The SLEEP.ASM example uses uses Intel 8080 input and output port instructions. The *SLEEP.ASM* application sets a sleep period of 2 seconds using output port 30, and then waits on input port 30 for the delay period to expire. For more information on about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+The SLEEP.ASM example uses Intel 8080 input and output port instructions. The *SLEEP.ASM* application sets a sleep period of 2 seconds using output port 30, and then waits on input port 30 for the delay period to expire. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
 1. List the *SLEEP.ASM* file
 
@@ -128,7 +128,7 @@ The SLEEP.ASM example uses uses Intel 8080 input and output port instructions. T
 
 It is recommended to use Visual Studio Code and the CP/M **copyx** program to edit files, but for the real retrocomputing diehards, the CP/M disk image includes the Word-Master text editor. To use Word-Master, you must switch the web terminal to character input mode. In character input mode, the web terminal sends each character that you type as an MQTT message to the Altair emulator.
 
-To switch between line input mode and character input mode, select **Ctrl+L**. When you're finished with Word-Master, switch back to line input mode. Web terminal communications over MQTT in line input mode are more efficient.
+To switch between line input mode and character input mode, select **Ctrl+L**. When you're finished with Word-Master, switch back to line input mode. Web terminal communications over MQTT in **Line input mode** are more efficient.
 
 ![Screenshot of Altair running the Word-Master text editor.](media/word-master-character-mode.png)
 

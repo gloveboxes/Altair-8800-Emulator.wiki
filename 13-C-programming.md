@@ -4,15 +4,13 @@ The following text is an exert from the [BDS C wikipedia](https://en.wikipedia.o
 
 *BDS C (or the BD Software C Compiler) is a compiler for a sizeable subset of the C programming language, that ran on and generated code for the Intel 8080 and Zilog Z80 processors. It was the first C compiler for CP/M.[1] It was written by Leor Zolman[2] and first released in 1979 when he was 20 years old. "BDS" stands for "Brain Damage Software."[citation needed]*
 
-*BDS C was popular and influential among CP/M users and developers. It ran much faster than other Z80-hosted compilers. It was possible to run BDS C on single-floppy machines with as little as 30K of RAM in comparison to most other commercial compilers which required many passes and the writing of intermediate files to disk.*
-
 ## BDS C User's Guide
 
-Refer to the [BDS C User's Guide](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/BDS_C_Compiler.pdf) for more about the language and it's implementation.
+Refer to the [BDS C User's Guide](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/BDS_C_Compiler.pdf) for more about the language and its implementation.
 
 ## Compile C applications
 
-The CP/M disk image includes a simple *HW.C* (Hello, world) application. Like the COUNT.BAS application, the *HW.C* application uses Intel 8080 input and output port instructions. BDS C language has support for Intel 8080 CPU input and output ports instructions. The *HW.C* application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information on about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+The CP/M disk image includes a simple *HW.C* (Hello, world) application. Like the COUNT.BAS application, the *HW.C* application uses Intel 8080 input and output port instructions. BDS C language has support for Intel 8080 CPU input and output ports instructions. The *HW.C* application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
 Follow these steps to edit, compile, and link the *HW.C* file:
 
@@ -43,7 +41,7 @@ Follow these steps to edit, compile, and link the *HW.C* file:
 
 1. Edit the *hw.c* file
 
-    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It is recommended to edit files with Visual Studio Code and the copy the file to the Altair filesystem using the CP/M copyx command.
+    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It's recommended to edit files with Visual Studio Code and then copy the file to the Altair filesystem using the CP/M copyx command.
 
     1. Edit the *hw.c* file with Word-Master:
 
@@ -86,7 +84,7 @@ Follow these steps to edit, compile, and link the *HW.C* file:
 
 The COPYX.C application was initially written using the Word-Master text editor. When it was running sufficiently well, the application was further refined using Visual Studio Code, and then CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem.
 
-Like the the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from your computers filesystem to the Altair's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
+Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from the filesystem of your computer to the Altair's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
 
 ```c
 #include <stdio.h>
@@ -146,9 +144,9 @@ void copy_file()
 
 ## Get started with the Word-Master text editor
 
-It is recommended to use Visual Studio Code and the CP/M **copyx** program to edit files then copy to the Altair filesystem. But for real retrocomputing diehards, the CP/M disk image includes the Word-Master text editor. To use Word-Master, you must switch the web terminal to character input mode. In character input mode, the web terminal sends each character that you type as an MQTT message to the Altair emulator.
+It is recommended to use Visual Studio Code and the CP/M **copyx** program to edit files then copy them to the Altair filesystem. But for real retrocomputing diehards, the CP/M disk image includes the Word-Master text editor. To use Word-Master, you must switch the web terminal to character input mode. In character input mode, the web terminal sends each character that you type as an MQTT message to the Altair emulator.
 
-To switch between line input mode and character input mode, select **Ctrl+L**. When you're finished with Word-Master, switch back to line input mode. Web terminal communications over MQTT in line input mode are more efficient.
+To switch between line input mode and character input mode, select **Ctrl+L**. When you're finished with Word-Master, switch back to line input mode. Web terminal communications over MQTT in **Line input mode** are more efficient.
 
 ![Screenshot of Altair running the Word-Master text editor.](media/word-master-character-mode.png)
 

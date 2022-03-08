@@ -237,7 +237,7 @@ Given you are playing around with memory it's quite possible that you will corru
               Input: 00000000 00000000 (0x0000), NOP (1 byte instruction)
     ```
 
-1. Flick the virtual EXAMINE switch by typing **E** followed by Enter. This will set the CPU current instruction pointer to 100H. The CPU monitor will display the following text.
+1. Flick the virtual EXAMINE switch by typing **E** followed by the Enter key. This will set the CPU current instruction pointer to 100H. The CPU monitor will display the following text.
 
     ```text
     CPU MONITOR> e
