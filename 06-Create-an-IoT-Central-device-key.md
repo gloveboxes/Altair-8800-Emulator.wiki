@@ -6,8 +6,6 @@ To securely connect the Altair emulator to Azure IoT Central you need to create 
 
 Follow the [How to install the Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) guide to install the Azure CLI on your computer.
 
-The IoT extension for the Azure CLI provides the compute-device-key command for generating derived device keys. This command can be used on Windows, Linux, and macOS systems from PowerShell or a Bash shell with the [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) tools installed.
-
 ## Create an IoT Central enrollment group
 
 From the Azure IoT Central web portal, follow these steps.
