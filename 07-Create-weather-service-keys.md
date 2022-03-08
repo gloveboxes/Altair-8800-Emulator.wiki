@@ -1,6 +1,6 @@
 # Connect with Open Weather Map
 
-Connecting with the [Open Weather Map](https://openweathermap.org/) API is optional but recommended as the Altair can stream the weather information information to Azure IoT Central. The Weather information is then used to learn about Azure Stream Analytics, Power BI, and the [Azure Anomaly Detector API](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/#overview).
+Connecting with the [Open Weather Map](https://openweathermap.org/) API is optional but recommended as the Altair can stream weather and pollution information to Azure IoT Central. The Weather information is then used to learn about Azure Stream Analytics, Power BI, and the [Azure Anomaly Detector API](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/#overview).
 
 ## Generate a free Open Weather Map API key
 

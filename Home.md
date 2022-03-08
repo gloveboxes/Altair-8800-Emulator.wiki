@@ -65,7 +65,7 @@ Starting from the bottom left and moving up and then to the right.
 - **Altair Web Terminal:** Provides a web browser-hosted Altair terminal, and is built using open sources libraries. Xterm.js provides a web browser-hosted terminal, MQTT.js integrates with Xterm to route messages between Altair and the user via the Mosquitto MQTT broker.
 - **Air Visual:** Air Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to current pollution data.
 - **Open Weather Map**: Open Weather Map provides planet-scale weather and pollution data services. Open Weather Map provides free access to current weather and pollution data.
-- **Azure IoT Central:** [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a customizable cloud-based Internet of Things (IoT) application platform. You can chart data, analysis data, create rules, and export data.
+- **Azure IoT Central:** [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a customizable cloud-based Internet of Things (IoT) application platform. You can chart data, analyze data, create rules, and export data.
 
 ## Intel 8080 input and output ports
 
@@ -122,7 +122,7 @@ The software-enabled ports are defined in the io_ports.c file found in the Altai
 
 ## Using Intel 8080 IO Port examples
 
-The follow code snippets are examples of using Intel 8080 IO ports. The code examples included on the CP/M boot disk expand on these snippets.
+The following code snippets are examples of using Intel 8080 IO ports. The code examples included on the CP/M boot disk expand on these snippets.
 
 ### Assembler access to Intel 8080 IO Ports
 

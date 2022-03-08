@@ -4,7 +4,7 @@ In this unit, you'll get some overview information about Azure IoT Central that 
 
 ## Azure IoT Central
 
-[Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a cloud-based Internet of Things (IoT) application platform. It provides an easy way to connect, monitor, and manage your IoT assets at scale. It's built on Azure IoT Hub, Device Provisioning Service, Stream Analytics, and Time Series Insights.
+[Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a cloud-based Internet of Things (IoT) application platform. It provides an easy way to connect, monitor, and manage your IoT assets at scale. Azure IoT Central builds on Azure IoT Hub, Device Provisioning Service, Stream Analytics, and Time Series Insights.
 
 ![](media/architecture.png)
 

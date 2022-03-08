@@ -47,7 +47,7 @@ mkdir -p ~/CopyX
 
 ### Desktop Linux, macOS, Windows, and Raspberry Pi (with no Pi Sense HAT)
 
-Run the following command to start the Altair emulator. This will map the CopyX folder into the Altair 8800 emulator container and maps the ports for the web terminal.
+Run the following command to start the Altair emulator. This will map the CopyX folder into the Altair 8800 emulator container and map the ports for the web terminal.
 
 ```bash
 docker run -d -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
@@ -55,7 +55,7 @@ docker run -d -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 808
 
 ### Raspberry Pi with Pi Sense HAT
 
-If you have a Raspberry Pi with a Pi Sense HAT, then run the following command to start the Altair docker image. This will map the CopyX folder into the Altair 8800 emulator container, map the ports for the web terminal, and enable privileged mode, required to access the Raspberry Pi hardware.
+If you have a Raspberry Pi with a Pi Sense HAT, then run the following command to start the Altair docker image. This will map the CopyX folder into the Altair 8800 emulator container, map the ports for the web terminal, and enables Docker privileged mode, required to access the Raspberry Pi hardware.
 
 ```bash
 sudo raspi-config nonint do_i2c 0
@@ -67,7 +67,7 @@ docker run -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 808
 
 ## Open the Web Terminal
 
-Open the Web Terminal to access to the Altair emulator. Follow these steps.
+Open the Web Terminal to access the Altair emulator. Follow these steps.
 
 1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal) and the CP/M operating system.
 1. From your browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
@@ -103,7 +103,7 @@ docker container rm altair8800
 
 ## Copying files to the Altair emulator
 
-1. Create a file in the ~/CopyX folder and save the file. The filename **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for filenames. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem. The CP/M filesystem limits filenames to eight characters, followed by a three character extension, for example FILENAME.TXT.
+1. Create a file in the ~/CopyX folder and save the file. The filename **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for filenames. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem. The CP/M filesystem limits filenames to eight characters, followed by a three-character extension, for example, FILENAME.TXT.
 
 1. From the Altair web terminal command prompt run the following command.
 
