@@ -6,7 +6,7 @@ The Altair 8800 kick-started the personal computer revolution. You can learn mor
 
 The Altair 8800 Emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
 
-The project introduces computer fundamentals with a climate monitoring theme, anomaly detection AI services, and C software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembler programming, along with C and BASIC development. All the source code is provided under an MIT License.
+The project introduces computer fundamentals with a climate sustainability theme, anomaly detection AI services, and software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development. All the source code is provided under an MIT License.
 
 Optionally, the project integrates with free cloud services from [Open Weather Map](http://openweathermap.org) weather and pollution services, [Air Visual](https://www.iqair.com/au/) pollution data, along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
 
@@ -32,7 +32,7 @@ This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://gi
 
 ## Documentation
 
-Navigate the wiki sidebar documentation in order starting from the **01 Altair Emulator Introduction** page.
+Navigate the wiki sidebar documentation in order starting from the [Introduction to the Web Terminal.](./01-introduction-to-the-Web-Terminal.md) page.
 
 ## Altair history
 
@@ -42,34 +42,32 @@ Navigate the wiki sidebar documentation in order starting from the **01 Altair E
 
 The Altair 8800 was built on the [Intel 8080](https://en.wikipedia.org/wiki/Intel_8080?azure-portal=true) CPU, the second 8-bit microprocessor manufactured by Intel in 1974. By today's standards, it's a simple CPU design, perfect for learning computing fundamentals because of its small instruction set.
 
-The original Altair 8800 was programmed directly via the front panel. It was a painstaking, error-prone process to load and run a program. The Altair 8800 had a series of LEDs and switches that you used to load apps and determine the state of the Altair.
+The original Altair 8800 was programmed by setting switches on the front panel. It was a painstaking, error-prone process to load and run a program. The Altair 8800 had a series of LEDs and switches that you used to load apps and determine the state of the Altair.
 
 You could save and load applications from a paper tape reader connected to the Altair 8800. As the Altair 8800 grew in popularity, more options became available. You could attach a keyboard, a computer monitor, and finally disk drives, a more reliable way to save and load applications.
 
 ## Altair 8800 emulator architecture
 
-The following diagram summarizes the Altair emulator architecture.
-
-![](media/Altair_8800_Application_Architecture.png)
+![The following diagram summarizes the Altair emulator architecture.](media/Altair_8800_Application_Architecture.png)
 
 Starting from the bottom left and moving up and then to the right.
 
-- **MQTT & Azure IoT C SDKs:** These libraries provide the Altair emulator with communications services. The Altair terminal IO is routed over MQTT, and the Azure IoT C SDK connects the Altair to Azure IoT Central.
+- **MQTT & Azure IoT C SDKs:** These libraries provide the Altair emulator with communications services. The Altair terminal IO messages are routed over [MQTT](https://en.wikipedia.org/wiki/MQTT), and the Azure IoT C SDK connects the Altair to Azure IoT Central.
 - **EdgeDevX:** This library simplifies access to Azure IoT services, provides event-timer services, along with several useful utilities.
 - **Terminal IO & Cloud Services:** The Intel 8080 CPU provides 256 input ports and 256 output ports. The Intel 8080 ports were used to integrate peripherals such as disk drives, printers, and modems. However, for the Altair emulator, these ports are used to integrate communications and cloud services. Terminal input and output ports are routed over MQTT, other ports are used for timing services, access to weather and pollution data, plus Azure IoT services.
-- **Intel 8080 emulator:** This is an open-source software implementation of the Intel 8080 CPU. The Intel 8080 emulator executes Intel 8080 binary files including the CP/M operating system, compilers, apps, and games.
+- **Intel 8080 emulator:** This is an open-source software implementation of the Intel 8080 CPU. The Intel 8080 emulator executes Intel 8080 applications including the CP/M operating system, compilers, apps, and games.
 - **CP/M:** CP/M originally stood for Control Program/Monitor. Later, CP/M became known as Control Program for Microcomputers. It was a mass-market operating system created in 1974 for Intel 8080/85-based microcomputers by Gary Kildall of Digital Research, Inc.
-- **Programming languages:** Included on the main disk image are the Microsoft BASIC interpreter, the BSD C compiler, and the Intel and Microsoft assemblers and linkers.
-- **Altair BASIC:** By default the Altair emulator boots CP/M, but it can also be configured to boot the original Altair BASIC program written by Bill Gates and Paul Allan. It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs by using a high-level programming language.
-- **Mosquitto MQTT Broker:** Is an open-source MQTT message broker. It bridges communications between the Altair emulator and the Altair Web Terminal.
-- **Altair Web Terminal:** Provides a web browser-hosted Altair terminal, and is built using open sources libraries. Xterm.js provides a web browser-hosted terminal, MQTT.js integrates with Xterm to route messages between Altair and the user via the Mosquitto MQTT broker.
-- **Air Visual:** Air Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to current pollution data.
-- **Open Weather Map**: Open Weather Map provides planet-scale weather and pollution data services. Open Weather Map provides free access to current weather and pollution data.
-- **Azure IoT Central:** [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a customizable cloud-based Internet of Things (IoT) application platform. You can chart data, analyze data, create rules, and export data.
+- **Programming languages:** Included on the main disk image are the Microsoft BASIC interpreter, the BDS C compiler, and the Intel and Microsoft assemblers and linkers.
+- **Altair BASIC:** By default the Altair emulator boots CP/M, but it can also be configured to boot the original Altair BASIC program written by Bill Gates and Paul Allan. It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs using a high-level programming language.
+- **Mosquitto MQTT Broker:** [Mosquiito](https://mosquitto.org/) is an open-source MQTT message broker. The MQTT broker routes terminal messages between the Altair emulator and the Altair Web Terminal.
+- **Altair Web Terminal:** Provides a web browser-hosted Altair terminal. The web terminal is built using the Xterm and MQTT open source JavaScript libraries. Xterm.js provides a web browser-hosted terminal, MQTT.js integrates with Xterm to route messages between Altair emulator and the user.
+- **Air Visual:** Air Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to pollution data by geographic location.
+- **Open Weather Map**: Open Weather Map provides planet-scale weather and pollution data services. Open Weather Map provides free access to weather and pollution data by geographic location.
+- **Azure IoT Central:** [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a customizable cloud-based Internet of Things (IoT) application platform. You can chart data, analyze data, create rules, export data, and more.
 
 ## Intel 8080 input and output ports
 
-The Intel 8080 CPU can address up to 256 input ports and 256 output ports; thus allowing for virtually unlimited system expansion. Access to the ports is via the IN and OUT Intel 8080 CPU instruction.
+The Intel 8080 CPU can address up to 256 input ports and 256 output ports; allowing for virtually unlimited system expansion. Access to the ports is via the IN and OUT Intel 8080 CPU instructions.
 
 ## Example of i8080 ports used to integrate peripherals
 
@@ -77,7 +75,7 @@ The Intel 8080 CPU can address up to 256 input ports and 256 output ports; thus 
 
 ## Extended Altair emulator software-enabled ports
 
-The software-enabled ports are defined in the io_ports.c file found in the Altair emulator project.
+The Altair emulator uses Intel 8080 IO ports to provide application time services, true random numbers, and access to cloud services. The Intel 8080 software-enabled IO ports are defined in the *io_ports.c* file.
 
 ### Output ports
 
@@ -92,7 +90,8 @@ The software-enabled ports are defined in the io_ports.c file found in the Altai
 | Port | Description |
 |------|-------------|
 | 30   | Query timer status. Enabled or expired (true or false) |
-| 42   | Returns the current UTC |
+| 42   | Returns the current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) |
+| 43   | Returns the current local time |
 | 44   | Returns random number seed between -32000 and 32000 |
 | 45   | Returns temperature (Note 1)
 | 46   | Returns pressure (Note 1)

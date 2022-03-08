@@ -102,7 +102,9 @@ The following BASIC program is the listing of *COUNT.BAS*:
 
 ### Run the WEATHER.BAS application
 
-The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map and Air Visual. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data.
+The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map and Air Visual. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data. The weather app also adds some random jitter to the temperature on a random basis. The jitter is added to the temperature for use with the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+
+![This image displays output from the BASIC WEATHER application](./media/weather_basic_app.png)
 
 The following BASIC program is the listing of *WEATHER.BAS*:
 
@@ -122,9 +124,9 @@ The following BASIC program is the listing of *WEATHER.BAS*:
 
 1000 WHILE 1
 1100 PRINT "============================================================================================================================"
-1200 PORT = 42 : GOSUB 5900 : TIME$ = RSTRING$
+1200 PORT = 43 : GOSUB 5900 : TIME$ = RSTRING$
 
-1210 PRINT "Reading", "Jitter", "Time (UTC)"
+1210 PRINT "Reading", "Jitter", "Time"
 1230 PRINT RCOUNT%, RJITKEY%, TIME$
 1300 IF RCOUNT% MOD 51 = RJITKEY% THEN RJITKEY% = RND * 50 : RJITVAL% = (RND * 100) : RCOUNT% = 0 ELSE RJITVAL% = 0 : RCOUNT% = RCOUNT% + 1
 
@@ -191,4 +193,4 @@ The following BASIC program is the listing of *WEATHER.BAS*:
 
 When you run this application, weather and pollution data are published to Azure IoT Central. You can view the data in the Azure IoT Central web portal, from the **Pollution** and **Weather** tabs for your device.
 
-![Screenshot that shows an I o T Central chart.](media/iot-central-device-tabs.png)
+![Screenshot that shows an IoT Central chart.](media/iot-central-device-tabs.png)
