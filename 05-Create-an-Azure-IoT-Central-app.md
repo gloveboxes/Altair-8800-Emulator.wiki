@@ -1,6 +1,8 @@
 # Introduction to Azure IoT Central
 
-Connecting Azure IoT Central is optional, but it's very useful as you can stream and report weather, pollution, and diagnostics data. In this exercise you will create an Azure IoT Central application. Later you will learn about Altair applications that stream data to Azure IoT Central. Applications that stream data to Azure IoT Central include WEATHER.BAS, JSON.BAS, and JITTER.BAS.
+Connecting Azure IoT Central is optional, but it's very useful as you can stream and report weather, pollution, and diagnostics data. 
+
+In this exercise, you will create an Azure IoT Central application. Later you will learn about Altair applications that stream data to Azure IoT Central. Applications that stream data to Azure IoT Central include WEATHER.BAS, JSON.BAS, and JITTER.BAS.
 
 ## Azure IoT Central
 

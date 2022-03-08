@@ -1,6 +1,6 @@
 # Customize your Azure IoT Central application
 
-In this exercise you will be customizing Azure IoT Central to display the data that is sent from the Altair emulator and applications you run. Applications that stream data to Azure IoT Central include WEATHER.BAS, JSON.BAS, and JITTER.BAS.
+In this exercise, you will be customizing Azure IoT Central to display the data sent from the Altair emulator and the applications you run. Applications that stream data to Azure IoT Central include WEATHER.BAS, JSON.BAS, and JITTER.BAS.
 
 ## Open the Azure IoT Central device explorer
 
@@ -24,7 +24,7 @@ In this exercise you will be customizing Azure IoT Central to display the data t
 1. Select **Next: Review**
 1. Select **Create**
 1. Select **Import a model**
-Go to the *Altair8800* folder that you cloned to your computer, then select the **IoTPlugAndPlay** folder.
+Go to the *Altair8800* folder you cloned to your computer, then select the **IoTPlugAndPlay** folder.
 1. Select the climate-monitor-1.json file. This file describes the telemetry and properties of the Climate monitor application.
 
 ## Customize the properties
@@ -110,7 +110,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
     <!-- :::image type="content" source="../media/iot-central-visualize-create.png" alt-text="Screenshot that shows the tile for visualizing the device."::: -->
 
 1. Name the view **Weather**.
-1. In the **Start with a visual** list, select **Line chart**, and then select **Add tile**.
+1. Select **Line chart** from the **Start with a visual** list, then select **Add tile**.
 1. Select the **Size available** icon on the tile and select **3x3**.
 1. Select the **Edit** icon on the tile.
 1. Name the chart **Weather**.
@@ -141,7 +141,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
     <!-- :::image type="content" source="../media/iot-central-visualize-create.png" alt-text="Screenshot that shows the tile for visualizing the device."::: -->
 
 1. Name the view **pollution**.
-1. In the **Start with a visual** list, select **Line chart**, and then select **Add tile**.
+1. Select **Line chart** from the **Start with a visual** list, then select **Add tile**.
 1. Select the **Size available** icon on the tile, and select **4x4**.
 1. Select the **Edit** icon on the tile.
 1. Name the chart **Pollution**.

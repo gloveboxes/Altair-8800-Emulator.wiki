@@ -4,7 +4,7 @@ The following steps assume you have followed the [Start standalone Altair](./02-
 
 ## Stop the Altair docker container
 
-First stop the Altair Docker container. From a terminal window, run the following command.
+First, stop the Altair Docker container. From a terminal window, run the following command.
 
 ```bash
 docker stop altair8800
@@ -18,7 +18,7 @@ docker stop altair8800
 
     > **IMPORTANT**
     >
-    > - If you don't use a service then either delete the associated entry from the altair.env file, or leave the key value blank.
+    > - If you don't use a service then either delete the associated entry from the altair.env file or leave the key-value blank.
     > - Don't include any speech marks in key values.
 
     ```env
@@ -28,11 +28,11 @@ docker stop altair8800
     OPEN_WEATHER_MAP_API_KEY=
     ```
 
-1. **Save As** the file as **~/altair.env**. The commands below assume you have saved the Altair environment file to your computers home directory.
+1. **Save As** the file as **~/altair.env**. The commands below assume you have saved the Altair environment file to your computer's home directory.
 
 ## Start the Altair Docker image
 
-There are two Altair Docker images. The first is for general use on 64-bit [Linux, macOS, Windows and Raspberry Pi operating systems](#linux-macos-windows-and-raspberry-pi-users). The second image is for a Raspberry Pi running [Raspberry Pi OS with a Pi Sense HAT](#raspberry-pi-with-pi-sense-hat-users). Be sure to run the Docker image that matches your system.
+There are two Altair Docker images. The first is for general use on 64-bit [Linux, macOS, Windows, and Raspberry Pi operating systems](#linux-macos-windows-and-raspberry-pi-users). The second image is for a Raspberry Pi running [Raspberry Pi OS with a Pi Sense HAT](#raspberry-pi-with-pi-sense-hat-users). Be sure to run the Docker image that matches your system.
 
 ### Linux, macOS, Windows, and Raspberry Pi users
 

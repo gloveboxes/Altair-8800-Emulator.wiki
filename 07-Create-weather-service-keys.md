@@ -5,7 +5,7 @@ Connecting the Open Weather Map is optional but recommended as the Altair can st
 ## Create an Open Weather Map API Key
 
 1. From your web browser navigate to [https://openweathermap.org/api](https://openweathermap.org/api)
-1. Sign into Open Weather Map
+1. Sign in to Open Weather Map
 1. Select **API** from the Open Weather Map main menu.
 1. Subscribe to the Current Weather Data. Select the **Free** option, and select **Get API key**.
 1. Repeat and subscribe to the Air Pollution API. Select the **Free** option, and select **Get API key**.
