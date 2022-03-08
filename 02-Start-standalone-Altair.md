@@ -37,7 +37,7 @@ The Docker Altair image runs on 64 bit Linux, macOS, Windows, and Raspberry Pi O
 
 ## Create a CopyX folder
 
-The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. Word-Master was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembler, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program.
+The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. Word-Master was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembler, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program. For more information about the CopyX app, refer to [Copying files to the Altair emulator](#copying-files-to-the-altair-emulator).
 
 Create a CopyX folder on the computer you plan to run the Altair emulator Docker image. From a command prompt, run the following command.
 
@@ -64,7 +64,7 @@ If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  The
 - enable I2C hardware access,
 - map the CopyX folder into the Altair 8800 emulator container,
 - map the ports for the web terminal,
-- and enables Docker privileged mode required to access the Raspberry Pi hardware.
+- and enables Docker privileged mode required to access the Raspberry Pi Sense HAT.
 
 ```bash
 sudo raspi-config nonint do_i2c 0
@@ -79,7 +79,7 @@ docker run -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 808
 Open the Web Terminal to access the Altair emulator. Follow these steps.
 
 1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal) and the CP/M operating system.
-1. From your web browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
+1. From your web browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname in the URL, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
 1. Press the Enter key and you will be greeted by the CP/M command prompt.
 
     ![](./media/web_terminal_initial.png)
@@ -102,7 +102,9 @@ docker start altair8800
 
 ## Delete the Altair emulator Docker container
 
-First, stop the Altair emulator Docker container, then delete the Altair emulator container. Note, deleting the Altair emulator Docker container will also delete any data and programs you have stored on the Altair.
+First, stop the Altair emulator Docker container, then delete the Altair emulator container.
+
+**WARNING** Deleting the Altair emulator Docker container will also delete any data and programs you have stored on the Altair.
 
 Use the following command to delete the Altair Docker container.
 
