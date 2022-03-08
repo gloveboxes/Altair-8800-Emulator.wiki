@@ -1,6 +1,6 @@
 # Customize your Azure IoT Central application
 
-In this exercise, you will be customizing Azure IoT Central to display the data sent from the Altair emulator and the applications you run. Applications that stream data to Azure IoT Central include WEATHER.BAS, JSON.BAS, and JITTER.BAS.
+In this exercise, you will be customizing Azure IoT Central to display the data sent from the applications you run on the Altair emulator. Applications that stream data to Azure IoT Central include WEATHER.BAS, JSON.BAS, and JITTER.BAS.
 
 ## Open the Azure IoT Central device explorer
 
