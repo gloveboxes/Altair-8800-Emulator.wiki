@@ -23,7 +23,7 @@ In this exercise, you'll follow detailed steps to customize your Azure IoT Centr
 1. Select **Create**
 1. Select **Import a model**
 Go to the *Altair8800* folder that you cloned to your computer, then select the **IoTPlugAndPlay** folder.
-1. Select the climate-monitor-1.json file. This file describes the telemetry and properties for the Climate montor application.
+1. Select the climate-monitor-1.json file. This file describes the telemetry and properties of the Climate monitor application.
 
 ## Customize the properties
 
@@ -57,18 +57,18 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
     <!-- :::image type="content" source="../media/iot-central-template-properties-select-properties.png" alt-text="Screenshot that shows the controls for expanding and viewing the Properties list."::: -->
 
-1. Select the following the properties:
+1. Select the following properties:
     - Humidity
     - Pressure
     - Temperature
     - Weather
 1. Select **Add section**.
 1. Drag the newly added section in column 3 to column 1
-1. Select the following the properties:
+1. Select the following properties:
     - LED brightness
 1. Select **Add section**.
 1. Drag the newly added section in column 3 to column 1 below weather properties
-1. Select the following the properties:
+1. Select the following properties:
     - AirQualityIndexUS
     - Ammonia
     - CarbonMonoxide
@@ -81,12 +81,12 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
     - Wind Speed
 1. Select **Add section**.
 1. Drag the newly added section in column 3 to column 2
-1. Select the following the properties:
+1. Select the following properties:
     - Heartbeat
     - Software version
     - Start time
 1. Select **Add section**.
-1. Select the following the properties:
+1. Select the following properties:
     - City
     - Country
     - Location
@@ -109,7 +109,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
 1. Name the view **Weather**.
 1. In the **Start with a visual** list, select **Line chart**, and then select **Add tile**.
-1. Select the **Size available** icon on the tile, and select **3x3**.
+1. Select the **Size available** icon on the tile and select **3x3**.
 1. Select the **Edit** icon on the tile.
 1. Name the chart **Weather**.
 1. Select **Past 12 hours** from the Display range dropdown list.
@@ -146,7 +146,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 1. Select **Past 12 hours** from the Display range dropdown list.
 1. Select **Capability**.
 1. In the capability list, select **aqi**.
-1. Repeat adding capabilites, and add the following capabilities.
+1. Repeat adding capabilities, and add the following capabilities.
     1. co (carbon monoxide)
     1. nh3 (ammonia)
     1. no (nitrous oxide)
@@ -157,12 +157,11 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
     1. so2 (sulphur dioxide)
     1. Wind speed
 
-> Notes. Pollutants produced by vehicle exhausts include carbon monoxide, hydrocarbons, nitrogen oxides, particles, volatile organic compounds and sulfur dioxide. Hydrocarbons and nitrogen oxides react with sunlight and warm temperatures to form ground-level ozone. Ground-level ozone, a main ingredient in smog, can cause upper respiratory problems and lung damage.
+> Notes. Pollutants produced by vehicle exhausts include carbon monoxide, hydrocarbons, nitrogen oxides, particles, volatile organic compounds, and sulfur dioxide. Hydrocarbons and nitrogen oxides react with sunlight and warm temperatures to form ground-level ozone. Ground-level ozone, a key ingredient in smog, can cause upper respiratory problems and lung damage.
 
 1. Select **Update**.
 1. Select **Save**.
 1. Select **Back**.
-
 
 ### Publish the template
 
@@ -174,7 +173,7 @@ To publish the template to the Azure IoT Central application, select the **Publi
 
 ## View your Altair emulator device
 
-1. On the left pane, select **Devices**, select the **Climate monitor** template, and then select your device.
+1. On the left pane, select **Devices**, select the **Climate monitor** template and then select your device.
 
 1. To explore the device views, select the various tabs.
 
@@ -185,6 +184,6 @@ To publish the template to the Azure IoT Central application, select the **Publi
 ## Update the device properties
 
 1. Select the **Properties** tab.
-1. If you ae running the emulator on a Raspberry Pi with the Pi Sense HAT then update the following value:
+1. If you're running the emulator on a Raspberry Pi with the Pi Sense HAT then update the following value:
 
     - LED brightness: **2**
