@@ -6,17 +6,17 @@ The Altair 8800 kick-started the personal computer revolution. You can learn mor
 
 The Altair 8800 Emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
 
-The project introduces computer fundamentals with a climate sustainability theme, anomaly detection AI services, and software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development. All the source code is provided under an MIT License.
+The project introduces computer fundamentals with a climate sustainability theme and software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development. All the source code is provided under an MIT License.
 
 Optionally, the project integrates with free cloud services from [Open Weather Map](http://openweathermap.org) weather and pollution services, along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
 
-What will you learn:
+What will you learn about:
 
 - Safe low-level machine and assembly programming.
 - Software development in BASIC and C.
 - Programming the Altair 8800 emulator with the virtual front panel.
 - How to extend the Intel 8080 input/output ports to integrate with cloud services.
-- Pain-free development of cross-platform Azure connected apps written in C/C++.
+- Weather and pollution cloud services
 - Azure services, including IoT, Stream Analytics, Anomaly detection.
 
 <!-- ![](media/altair_with_azure_data_ai.png) -->
