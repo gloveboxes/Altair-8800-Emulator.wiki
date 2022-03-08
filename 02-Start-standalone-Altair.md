@@ -1,4 +1,4 @@
-# Running the Altair Emulator
+# Running the Altair emulator
 
 The easiest way to run the Altair 8800 emulator is with Docker. You need to install Docker on your Linux, macOS, Windows, or Raspberry Pi computer.
 
@@ -31,7 +31,7 @@ Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/ins
 
 1. Reboot the system.
 
-## Start the Altair Emulator Docker container
+## Start the Altair emulator Docker container
 
 The Docker Altair image runs on 64 bit Linux, macOS, Windows, and Raspberry Pi OS. Better still, if you have a Raspberry Pi and a Pi Sense HAT the Altair 8800 front panel address and data bus LEDs will be displayed on the Pi Sense HAT 8x8 LED panel. The address and data bus LEDs give you a visual indication of state of the Intel 8080 CPU.
 
@@ -92,7 +92,7 @@ Use the following command to stop the Altair emulator Docker container.
 docker stop altair8800
 ```
 
-## Start the Altair emulator Docker container
+## Restart the Altair emulator Docker container
 
 Use the following command to start the Altair emulator Docker container that you previously stopped.
 

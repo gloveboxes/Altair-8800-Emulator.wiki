@@ -9,9 +9,9 @@ Follow these steps to export data from Azure IoT Central.
 ## Create a data filter
 
 1. Name the data export **Weather**.
-1. Select **+ Filer**.
+1. Select **+ Filter**.
 1. Select **Device Template** from the dropdown list.
-1. Select the **Altair Emulator** from the device template dropdown list.
+1. Select the **Climate Monitor** from the device template dropdown list.
 1. Select **+ Message property filter.
 1. Name the filter **type**. Note, this must be lowercase.
 1. Select the **Equals** operator

@@ -9,7 +9,7 @@ For Docker users go to the [Docker section](#Altair-and-Docker-users), otherwise
 1. Install Visual Studio Code.
 1. Install the required libraries.
 1. Install and configure Mosquitto MQTT broker.
-1. Clone the Altair Emulator repository.
+1. Clone the Altair emulator repository.
 1. Build the Altair emulator project.
 
 ## Windows 10 and 11 users

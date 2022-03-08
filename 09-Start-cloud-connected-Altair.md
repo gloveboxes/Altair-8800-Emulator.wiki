@@ -1,4 +1,4 @@
-# In this exercise, you'll learn how to configure and start the cloud-connected Altair docker image
+# Configure and start the cloud-connected Altair docker image
 
 The following steps assume you have followed the [Start standalone Altair](./02-Start-standalone-Altair.md) guide and you are currently running the Altair Docker image in standalone mode.
 
@@ -16,13 +16,16 @@ docker stop altair8800
 1. Using Visual Studio Code or a text editor of your choice, open the docker *altair.env* environment file.
 1. Update the values with your data.
 
-    > **IMPORTANT** If you don't use a service then either delete the associated entry from the altair.env file, or leave the key value blank.
+    > **IMPORTANT**
+    >
+    > - If you don't use a service then either delete the associated entry from the altair.env file, or leave the key value blank.
+    > - Don't include any speech marks in key values.
 
     ```env
-    ID_SCOPE=<REPLACE_WITH_YOUR_IOT_CENTRAL_ID_SCOPE_OR_LEAVE_BLANK>
-    DEVICE_ID=<REPLACE_WITH_YOUR_DEVICE_ID_OR_LEAVE_BLANK>
-    DERIVED_KEY=<REPLACE_WITH_YOUR_DERIVED_DEVICE_KEY_OR_LEAVE_BLANK>
-    OPEN_WEATHER_MAP_API_KEY=<REPLACE_WITH_YOUR_OPEN_WEATHER_MAP_API_KEY_OR_LEAVE_BLANK>
+    ID_SCOPE=
+    DEVICE_ID=
+    DERIVED_KEY=
+    OPEN_WEATHER_MAP_API_KEY=
     ```
 
 1. **Save As** the file as **~/altair.env**. The commands below assume you have saved the Altair environment file to your computers home directory.

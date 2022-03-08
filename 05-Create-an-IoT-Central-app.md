@@ -1,4 +1,4 @@
-# Introduction to IoT Central
+# Introduction to Azure IoT Central
 
 In this unit, you'll get some overview information about Azure IoT Central that you might find helpful as you prepare to create a cloud-based Azure IoT Central application for the Altair 8800 emulator.
 
