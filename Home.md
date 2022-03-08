@@ -32,7 +32,7 @@ This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://gi
 
 ## Documentation
 
-Navigate the wiki sidebar documentation in order starting from the [Introduction to the Web Terminal.](./01-introduction-to-the-Web-Terminal) page.
+Navigate the wiki sidebar documentation starting with the [Introduction to the Web Terminal](./01-introduction-to-the-Web-Terminal) page.
 
 ## Altair history
 
