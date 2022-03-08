@@ -2,11 +2,11 @@
 
 The easiest way to run the Altair 8800 emulator is with Docker. You need to install Docker on your Linux, macOS, Windows, or Raspberry Pi computer.
 
-If you prefer, you can compile the Altair code from the source code and run it as a native application on your computer. For more information, refer to [Compiling and Running the Altair emulator]().
+If you prefer, you can compile the Altair code from the source code and run it as a native application on your computer. For more information, refer to [Compiling the Altair emulator](./200-Compiling-the-Altair-emulator.md).
 
 ## Install Docker
 
-You need to first install Docker onto your computer.
+You need to install Docker on your computer.
 
 - [Install Docker Desktop on Windows](https://docs.docker.com/desktop/windows/install/)
 - [Install Docker Desktop on Mac](https://docs.docker.com/desktop/mac/install/)
@@ -33,19 +33,23 @@ Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/ins
 
 ## Start the Altair Emulator Docker container
 
-The Docker Altair image will run on 64 bit Linux, macOS, Windows, and Raspberry Pi. Better still, if you have a Raspberry Pi plus a Pi Sense HAT, then the Altair 8800 front panel address and data bus LEDs can be displayed on the Pi Sense HAT 8x8 LED panel.
+The Docker Altair image runs on 64 bit Linux, macOS, Windows, and Raspberry Pi OS. Better still, if you have a Raspberry Pi and a Pi Sense HAT the Altair 8800 front panel address and data bus LEDs will be displayed on the Pi Sense HAT 8x8 LED panel. The address and data bus LEDs give you a visual indication of state of the Intel 8080 CPU.
 
 ## Create a CopyX folder
 
-The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. WordMaster was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembler, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program.
+The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. Word-Master was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembler, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program.
 
-Create a CopyX folder on the computer you plan to run the Altair emulator Docker image. From a command prompt or SSH session, run the following command.
+Create a CopyX folder on the computer you plan to run the Altair emulator Docker image. From a command prompt, run the following command.
 
 ```bash
 mkdir -p ~/CopyX
 ```
 
-### Desktop Linux, macOS, Windows, and Raspberry Pi (with no Pi Sense HAT)
+## Start the Altair Docker image
+
+There are two Altair Docker images. The first is for general use on 64-bit [Linux, macOS, Windows and Raspberry Pi operating systems](#linux-macos-windows-and-raspberry-pi-users). The second image is for a Raspberry Pi running [Raspberry Pi OS with a Pi Sense HAT](#raspberry-pi-with-pi-sense-hat-users). Be sure to run the Docker image that matches your system.
+
+### Linux, macOS, Windows, and Raspberry Pi users
 
 Run the following command to start the Altair emulator. This will map the CopyX folder into the Altair 8800 emulator container and map the ports for the web terminal.
 
@@ -53,7 +57,7 @@ Run the following command to start the Altair emulator. This will map the CopyX 
 docker run -d -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
 ```
 
-### Raspberry Pi with Pi Sense HAT
+### Raspberry Pi with Pi Sense HAT users
 
 If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  These commands will:
 
