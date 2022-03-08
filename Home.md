@@ -118,7 +118,7 @@ The Altair emulator uses Intel 8080 IO ports to provide application time service
 1. Requires an active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
 1. Requires an active internet connection and a free or paid tier or Azure IoT Central.
 
-## Using Intel 8080 IO Port examples
+## Using Intel 8080 Input Output ports
 
 The following code snippets use the Intel 8080 IO ports. The code samples included on the CP/M boot disk expand on these snippets.
 
