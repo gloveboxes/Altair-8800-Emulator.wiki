@@ -8,7 +8,7 @@ The Altair 8800 Emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) co
 
 The project introduces computer fundamentals with a climate sustainability theme, anomaly detection AI services, and software development. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development. All the source code is provided under an MIT License.
 
-Optionally, the project integrates with free cloud services from [Open Weather Map](http://openweathermap.org) weather and pollution services, [Air Visual](https://www.iqair.com/au/) pollution data, along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+Optionally, the project integrates with free cloud services from [Open Weather Map](http://openweathermap.org) weather and pollution services, along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
 
 What will you learn:
 
@@ -61,7 +61,6 @@ Starting from the bottom left and moving up and then to the right.
 - **Altair BASIC:** By default the Altair emulator boots CP/M, but it can also be configured to boot the original Altair BASIC program written by Bill Gates and Paul Allan. It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs using a high-level programming language.
 - **Mosquitto MQTT Broker:** [Mosquiito](https://mosquitto.org/) is an open-source MQTT message broker. The MQTT broker routes terminal messages between the Altair emulator and the Altair Web Terminal.
 - **Altair Web Terminal:** Provides a web browser-hosted Altair terminal. The web terminal is built using the Xterm and MQTT open source JavaScript libraries. Xterm.js provides a web browser-hosted terminal, MQTT.js integrates with Xterm to route messages between Altair emulator and the user.
-- **Air Visual:** Air Visual is a crowd-sourced planet-scale pollution monitor service. Air Visual provides free access to pollution data by geographic location.
 - **Open Weather Map**: Open Weather Map provides planet-scale weather and pollution data services. Open Weather Map provides free access to weather and pollution data by geographic location.
 - **Azure IoT Central:** [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a customizable cloud-based Internet of Things (IoT) application platform. You can chart data, analyze data, create rules, export data, and more.
 
@@ -115,7 +114,7 @@ The Altair emulator uses Intel 8080 IO ports to provide application time service
 
 **Notes.**
 
-1. Requires an Open Weather Map API Key, optionally, an Air Visual API Key, and an active internet connection.
+1. Requires an Open Weather Map API Key, and an active internet connection.
 1. Requires an active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
 1. Requires an active internet connection and a free or paid tier or Azure IoT Central.
 

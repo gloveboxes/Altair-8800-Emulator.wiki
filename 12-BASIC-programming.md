@@ -60,7 +60,7 @@ Microsoft BASIC-80 is included on drive A.
 
 You can learn more about BASIC from the following BASIC applications included with the Altair emulator:
 
-- **WEATHER.BAS** reads weather and pollution data from Open Weather Map and Air Visual, adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
+- **WEATHER.BAS** reads weather and pollution data from Open Weather Map and adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
 - **JSON.BAS** reads weather and pollution data and then publishes JSON data to Azure IoT Central.
 - **COUNT.BAS** demonstrates how to use the Intel 8080 IO Port 30 to sleep or delay an application for a specific period.
 - **DISKRW.BAS** is a test application that opens and repeatedly reads and writes a text file.
@@ -102,7 +102,7 @@ The following BASIC program is the listing of *COUNT.BAS*:
 
 ### Run the WEATHER.BAS application
 
-The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map and Air Visual. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data. The weather app also adds some random jitter to the temperature on a random basis. The jitter is added to the temperature for use with the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data. The weather app also adds some random jitter to the temperature on a random basis. The jitter is added to the temperature for use with the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
 
 ![This image displays output from the BASIC WEATHER application](./media/weather_basic_app.png)
 

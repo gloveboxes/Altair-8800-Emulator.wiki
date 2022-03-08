@@ -23,7 +23,6 @@ docker stop altair8800
     DEVICE_ID=<REPLACE_WITH_YOUR_DEVICE_ID_OR_LEAVE_BLANK>
     DERIVED_KEY=<REPLACE_WITH_YOUR_DERIVED_DEVICE_KEY_OR_LEAVE_BLANK>
     OPEN_WEATHER_MAP_API_KEY=<REPLACE_WITH_YOUR_OPEN_WEATHER_MAP_API_KEY_OR_LEAVE_BLANK>
-    AIR_VISUAL_API_KEY=<REPLACE_WITH_YOUR_AIR_VISUAL_API_KEY_OR_LEAVE_BLANK>
     ```
 
 1. **Save As** the file as **~/altair.env**. The commands below assume you have saved the Altair environment file to your computers home directory.
