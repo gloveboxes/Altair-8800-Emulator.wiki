@@ -67,5 +67,3 @@ Open the Web Terminal to access the Altair emulator. Follow these steps.
 1. Press the Enter key and you will be greeted by the CP/M command prompt.
 
     ![](./media/web_terminal_initial.png)
-
-    ![](./media/web_terminal_initial.png)
