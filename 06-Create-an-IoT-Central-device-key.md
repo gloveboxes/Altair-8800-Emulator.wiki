@@ -1,6 +1,6 @@
 # Azure IoT Central configuration
 
-To connect the Altair emulator to IoT Central you need to create a derived device key.
+To securely connect the Altair emulator to Azure IoT Central you need to create a device ID and a derived device key.
 
 ## Install the Azure CLI tools
 

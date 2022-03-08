@@ -1,6 +1,6 @@
 # Introduction to Azure IoT Central
 
-In this unit, you'll get some overview information about Azure IoT Central that you might find helpful as you prepare to create a cloud-based Azure IoT Central application for the Altair 8800 emulator.
+Connecting Azure IoT Central is optional, but it's very useful as you can stream and report weather, pollution, and diagnostics data. In this exercise you will create an Azure IoT Central application. Later you will learn about Altair applications that stream data to Azure IoT Central. Applications that stream data to Azure IoT Central include WEATHER.BAS, JSON.BAS, and JITTER.BAS.
 
 ## Azure IoT Central
 
