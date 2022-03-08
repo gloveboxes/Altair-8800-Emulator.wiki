@@ -1,12 +1,10 @@
 # In this exercise, you'll learn how to configure and start the cloud-connected Altair docker image
 
-## Start for Docker users
-
-The following steps assume you have followed the [Start standalone Altair](./02-Start-standalone-Altair.md) document and you are currently running the Altair running in standalone mode.
+The following steps assume you have followed the [Start standalone Altair](./02-Start-standalone-Altair.md) guide and you are currently running the Altair Docker image in standalone mode.
 
 ## Stop the Altair docker container
 
-You first need to stop the Altair Docker container. From a terminal window, run the following command.
+First stop the Altair Docker container. From a terminal window, run the following command.
 
 ```bash
 docker stop altair8800
@@ -26,9 +24,13 @@ docker stop altair8800
     AIR_VISUAL_API_KEY=<REPLACE_WITH_YOUR_AIR_VISUAL_API_KEY>
     ```
 
-1. Save the file as **~/altair.env**. The commands below assume you have saved the environment file to your home directory.
+1. **Save As** the file as **~/altair.env**. The commands below assume you have saved the Altair environment file to your computers home directory.
 
-## Linux, macOS, Windows, and Raspberry Pi (with no Pi Sense HAT)
+## Start the Altair Docker image
+
+There are two Altair Docker images. The first is for general use on 64-bit [Linux, macOS, Windows and Raspberry Pi operating systems](#linux-macos-windows-and-raspberry-pi-users). The second image is for a Raspberry Pi running [Raspberry Pi OS with a Pi Sense HAT](#raspberry-pi-with-pi-sense-hat-users). Be sure to run the Docker image that matches your system.
+
+### Linux, macOS, Windows, and Raspberry Pi users
 
 Run the following command to start the Altair emulator Docker image. This command will load the environment file, map the CopyX folder into the Altair 8800 emulator container, and map the ports for the web terminal.
 
@@ -36,7 +38,7 @@ Run the following command to start the Altair emulator Docker image. This comman
 docker run -d --env-file ~/altair.env -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
 ```
 
-## Raspberry Pi with Pi Sense HAT
+### Raspberry Pi with Pi Sense HAT users
 
 If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  These commands will:
 
@@ -46,13 +48,13 @@ If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  The
 - map the ports for the web terminal,
 - and enables Docker privileged mode required to access the Raspberry Pi hardware.
 
-### Enable I2C support for the Pi Sense HAT
+#### Enable I2C support for the Pi Sense HAT
 
 ```bash
 sudo raspi-config nonint do_i2c 0
 ```
 
-### Start the Docker image
+#### Start the Docker image
 
 ```bash
 docker run -d --env-file ~/altair.env --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
@@ -63,7 +65,7 @@ docker run -d --env-file ~/altair.env --privileged -v ~/CopyX:/Altair8800/Altair
 Open the Web Terminal to access the Altair emulator. Follow these steps.
 
 1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal) and the CP/M operating system.
-1. From your web browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
+1. From your web browser open the following link [localhost:8081/app.html](http://localhost:8081/app.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname in the URL, eg [raspberrypi:8081/app.html](http://raspberrypi:8081/app.html)
 1. Press the Enter key and you will be greeted by the CP/M command prompt.
 
-    ![](./media/web_terminal_initial.png)
+    ![The image shows the web terminal](./media/web_terminal_initial.png)

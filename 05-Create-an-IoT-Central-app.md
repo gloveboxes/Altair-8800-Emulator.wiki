@@ -14,7 +14,7 @@ Azure IoT Central follows the [eight attributes of successful IoT solutions](htt
 
 ## Create an Azure IoT Central app
 
-Use the following steps to create an Azure IoT Central application:
+Follow the steps below to create an Azure IoT Central application. You can refer to the [Create an IoT Central application](https://docs.microsoft.com/en-us/azure/iot-central/core/howto-create-iot-central-application) guide if you require more information.
 
 1. Open the [Azure IoT Central web portal](https://azure.microsoft.com/services/iot-central?azure-portal=true).
 

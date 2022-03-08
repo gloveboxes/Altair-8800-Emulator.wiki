@@ -31,7 +31,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
    Update the property by using the information from the following table:
 
-   ![](media/iot-central-template-customize.png)
+   ![The image shows how to customize the Climate monitor template](media/iot-central-template-customize.png)
 
     <!-- :::image type="content" source="../media/iot-central-template-customize.png" alt-text="Screenshot of the Altair on Azure Sphere pane for customizing a device template."::: -->
 
@@ -45,7 +45,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
 1. On the left pane, select **Views**, and then select the **Editing device and cloud data** tile.
 
-    ![](media/iot-central-view-properties-create.png)
+    ![The image shows how to select views](media/iot-central-view-properties-create.png)
 
     <!-- :::image type="content" source="../media/iot-central-view-properties-create.png" alt-text="Screenshot that shows the tile for editing device and cloud data."::: -->
 
@@ -53,7 +53,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 1. Select 3 column layout.
 1. Expand **Properties**.
 
-    ![](media/iot-central-template-properties-select-properties.png)
+    ![The image shows how to select properties](media/iot-central-template-properties-select-properties.png)
 
     <!-- :::image type="content" source="../media/iot-central-template-properties-select-properties.png" alt-text="Screenshot that shows the controls for expanding and viewing the Properties list."::: -->
 
@@ -103,7 +103,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
 1. On the left pane, select **Views**, and then select the **Visualizing the device** tile.
 
-    ![](media/iot-central-visualize-create.png)
+    ![The image shows how to select visualizing the device](media/iot-central-visualize-create.png)
 
     <!-- :::image type="content" source="../media/iot-central-visualize-create.png" alt-text="Screenshot that shows the tile for visualizing the device."::: -->
 
@@ -134,7 +134,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
 1. On the left pane, select **Views**, and then select the **Visualizing the device** tile.
 
-    ![](media/iot-central-visualize-create.png)
+    ![The image shows how to select visualizing the device](media/iot-central-visualize-create.png)
 
     <!-- :::image type="content" source="../media/iot-central-visualize-create.png" alt-text="Screenshot that shows the tile for visualizing the device."::: -->
 
@@ -167,7 +167,7 @@ Go to the *Altair8800* folder that you cloned to your computer, then select the 
 
 To publish the template to the Azure IoT Central application, select the **Publish** button.
 
-![](media/iot-central-template-publish.png)
+![The image shows how to select publish](media/iot-central-template-publish.png)
 
 <!-- :::image type="content" source="../media/iot-central-template-publish.png" alt-text="Screenshot of the pane for customizing an interface, with the Publish button."::: -->
 
@@ -177,7 +177,7 @@ To publish the template to the Azure IoT Central application, select the **Publi
 
 1. To explore the device views, select the various tabs.
 
-    ![](media/iot-central-device-tabs.png)
+    ![The image shows the IoT Central device tab](media/iot-central-device-tabs.png)
 
     <!-- :::image type="content" source="../media/iot-central-device-tabs.png" alt-text="Screenshot that highlights the available tabs for customizing your device properties."::: -->
 
