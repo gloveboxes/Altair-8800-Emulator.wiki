@@ -11,3 +11,13 @@ Connecting with the Open Weather Map is optional but recommended as the Altair c
 1. Repeat and subscribe to the Air Pollution API. Select the **Free** option, and select **Get API key**.
 1. Select **API Keys** from the Open Weather Map site.
 1. Copy the Open Weather Map API key somewhere safe as you will need this data when you start the Climate monitor.
+
+## Understand how Open Weather Map calculate air quality
+
+Open Weather Map air quality calculation is based on the Common Air Quality Index (CAQI). The Common Air Quality Index (CAQI) is an air quality index used in Europe since 2006.
+
+![The image shows how Open Weather Map calculate air quality index](./media/open_weather_map_air_quality_index.png)
+
+### Learn more about air quality indexes
+
+For more information, refer to [calculation of Air Quality index](https://en.wikipedia.org/wiki/Air_quality_index#CAQI).
