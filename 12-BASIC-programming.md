@@ -62,7 +62,7 @@ You can learn more about BASIC from the following BASIC applications included wi
 
 - **WEATHER.BAS** reads weather and pollution data from Open Weather Map and Air Visual, adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
 - **JSON.BAS** reads weather and pollution data and then publishes JSON data to Azure IoT Central.
-- **COUNT.BAS** demonstrates how to using the Intel 8080 IO Port 30 to sleep or delay an application for a specific period.
+- **COUNT.BAS** demonstrates how to use the Intel 8080 IO Port 30 to sleep or delay an application for a specific period.
 - **DISKRW.BAS** is a test application that opens and repeatedly reads and writes a text file.
 - **STARTREK.BAS** is a game.
 - **TICTAK.BAS:** A simple game of naughts and crosses.
@@ -70,7 +70,7 @@ You can learn more about BASIC from the following BASIC applications included wi
 
 ## Use Intel 8080 input and output ports
 
-The BASIC language has support for Intel 8080 CPU input and output ports instructions. The COUNT.BAS application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information on about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+The BASIC language has support for Intel 8080 CPU input and output ports instructions. The COUNT.BAS application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
 The following BASIC program is the listing of *COUNT.BAS*:
 
@@ -102,7 +102,7 @@ The following BASIC program is the listing of *COUNT.BAS*:
 
 ### Run the WEATHER.BAS application
 
-The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map and Air Visual. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data. For more information on about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map and Air Visual. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data.
 
 The following BASIC program is the listing of *WEATHER.BAS*:
 
@@ -189,9 +189,6 @@ The following BASIC program is the listing of *WEATHER.BAS*:
 6800 RETURN
 ```
 
-When you run this application, weather and pollution data is published to Azure IoT Central. You can view the data in the Azure IoT Central web portal, from the **Pollution** and **Weather** tabs for your device.
+When you run this application, weather and pollution data are published to Azure IoT Central. You can view the data in the Azure IoT Central web portal, from the **Pollution** and **Weather** tabs for your device.
 
 ![Screenshot that shows an I o T Central chart.](media/iot-central-device-tabs.png)
-
-
-

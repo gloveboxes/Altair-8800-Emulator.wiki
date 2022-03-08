@@ -14,7 +14,7 @@ The first version was single-tasking on 8-bit processors with support for up to 
 
 ## Programming the Altair emulator
 
-From CP/M, you can write MBASIC (Microsoft BASIC), C and assembler applications, you can edit with the WordStar text editor. The easiest way to edit files is using Visual Studio and copying the file to the Altair filesystem using the CP/M **copyx** command.
+From CP/M, you can write MBASIC (Microsoft BASIC), C, and assembler applications, you can edit with the WordStar text editor. The easiest way to edit files is using Visual Studio and copy the file to the Altair filesystem using the CP/M **copyx** command.
 
 ## Get started with CP/M
 
