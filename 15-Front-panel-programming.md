@@ -2,7 +2,7 @@
 
 The original Altair 8800 was programmed directly on the front panel. It was a painstaking, error-prone process to load and run a program. The Altair 8800 had a series of LEDs and switches for loading apps and determining the state of the machine.
 
-![](media/altair-8800-smithsonian-museum.png)
+![The image shows the original Altair 8800](media/altair-8800-smithsonian-museum.png)
 
 <!-- :::image type="content" source="../media/altair-8800-smithsonian-museum.png" alt-text="Picture of the Altair 8800." border = "false"::: -->
 [Altair 8800 image attribution - Smithsonian Museum](https://commons.wikimedia.org/wiki/File:Altair_8800,_Smithsonian_Museum.jpg)

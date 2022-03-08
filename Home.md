@@ -36,7 +36,7 @@ Navigate the wiki sidebar documentation in order starting from the [Introduction
 
 ## Altair history
 
-![](media/altair-8800-smithsonian-museum.png)
+![The image shows the Altair 8800](media/altair-8800-smithsonian-museum.png)
 
 [Altair 8800 image attribution - Smithsonian Museum](https://commons.wikimedia.org/wiki/File:Altair_8800,_Smithsonian_Museum.jpg)
 
@@ -71,7 +71,7 @@ The Intel 8080 CPU can address up to 256 input ports and 256 output ports; allow
 
 ## Example of i8080 ports used to integrate peripherals
 
-![](media/i8080_ports.png)
+![The image shows an example of Intel 8080 IO port usage](media/i8080_ports.png)
 
 ## Extended Altair emulator software-enabled ports
 

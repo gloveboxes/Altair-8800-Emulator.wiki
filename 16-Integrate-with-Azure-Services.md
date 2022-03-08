@@ -4,7 +4,7 @@
 
 The Altair emulator integrates with Azure IoT, Data, and AI services, along with Open Weather Map. Have some fun with some retro computing, running software from yesteryear, and learn new cloud Data and AI skills too.
 
-![](media/altair_with_azure_data_ai.png)
+![The image shows the architecture of the Azure Services](media/altair_with_azure_data_ai.png)
 
 ## Exporting data from IoT Central
 

@@ -6,7 +6,7 @@ In this unit, you'll get some overview information about Azure IoT Central that 
 
 [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a cloud-based Internet of Things (IoT) application platform. It provides an easy way to connect, monitor, and manage your IoT assets at scale. Azure IoT Central builds on Azure IoT Hub, Device Provisioning Service, Stream Analytics, and Time Series Insights.
 
-![](media/architecture.png)
+![The image shows the architecture of Azure IoT Central](media/architecture.png)
 
 <!-- :::image type="content" source="../media/architecture.png" alt-text="Diagram that shows the architecture of Azure IoT Central." border="false"::: -->
 
@@ -24,7 +24,7 @@ Follow the steps below to create an Azure IoT Central application. You can refer
 
 1. Expand the sidebar menu by selecting the **Menu** icon.
 
-    ![](media/menu.png)
+    ![The image shows how to expand the Azure IoT Central burger menu](media/menu.png)
     <!-- :::image type="content" source="../media/menu.png" alt-text="Screenshot that shows how to expand the sidebar menu."::: -->
 
 1. Go to **Build**, select **Custom app**, and then select **Create app**.
@@ -33,7 +33,7 @@ Follow the steps below to create an Azure IoT Central application. You can refer
 
 1. Select the pricing plan. For now, select **Free**. You can move to a standard plan with two free devices after seven days.
 
-    ![](media/new-application.png)
+    ![The image shows how to create an Azure IoT Central App](media/new-application.png)
 
     <!-- :::image type="content" source="../media/new-application.png" alt-text="Screenshot that shows selections for creating a custom app."::: -->
 
