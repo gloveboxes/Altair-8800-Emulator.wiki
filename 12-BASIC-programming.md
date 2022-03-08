@@ -193,4 +193,4 @@ The following BASIC program is the listing of *WEATHER.BAS*:
 
 When you run this application, weather and pollution data are published to Azure IoT Central. You can view the data in the Azure IoT Central web portal, from the **Pollution** and **Weather** tabs for your device.
 
-![Screenshot that shows an IoT Central chart.](media/iot-central-device-tabs.png)
+![This image shows an IoT Central chart.](media/iot-central-device-tabs.png)

@@ -2,7 +2,7 @@
 
 When you start the Altair emulator, it runs CP/M by default. From CP/M, you can program the Altair emulator by using Microsoft BASIC, BD Software C, the Intel Assembler and Linker, and the Microsoft MACRO-80 Assembler.
 
-> You can change the boot order so that the Altair emulator starts by running Altair BASIC. You set the boot order from the **Boot Config** section in the *CMakeList.txt* file and then rebuild the Docker image or native desktop Altair emulator application.
+> You can change the boot order so that the Altair emulator starts by running Altair BASIC. You set the boot order from the **Boot Config** section in the *CMakeList.txt* file and then rebuild the Docker image or native desktop Altair emulator application. Refer to [Compiling the Altair emulator](./200-Compiling-the-Altair-emulator.md)
 
 ## Introduction to CP/M
 
