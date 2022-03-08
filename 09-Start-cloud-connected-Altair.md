@@ -16,12 +16,14 @@ docker stop altair8800
 1. Using Visual Studio Code or a text editor of your choice, open the docker *altair.env* environment file.
 1. Update the values with your data.
 
+    > **IMPORTANT** If you don't use a service then either delete the associated entry from the altair.env file, or leave the key value blank.
+
     ```env
-    ID_SCOPE=<REPLACE_WITH_YOUR_IOT_CENTRAL_ID_SCOPE>
-    DEVICE_ID=<REPLACE_WITH_YOUR_DEVICE_ID>
-    DERIVED_KEY=<REPLACE_WITH_YOUR_DERIVED_DEVICE_KEY>
-    OPEN_WEATHER_MAP_API_KEY=<REPLACE_WITH_YOUR_OPEN_WEATHER_MAP_API_KEY>
-    AIR_VISUAL_API_KEY=<REPLACE_WITH_YOUR_AIR_VISUAL_API_KEY>
+    ID_SCOPE=<REPLACE_WITH_YOUR_IOT_CENTRAL_ID_SCOPE_OR_LEAVE_BLANK>
+    DEVICE_ID=<REPLACE_WITH_YOUR_DEVICE_ID_OR_LEAVE_BLANK>
+    DERIVED_KEY=<REPLACE_WITH_YOUR_DERIVED_DEVICE_KEY_OR_LEAVE_BLANK>
+    OPEN_WEATHER_MAP_API_KEY=<REPLACE_WITH_YOUR_OPEN_WEATHER_MAP_API_KEY_OR_LEAVE_BLANK>
+    AIR_VISUAL_API_KEY=<REPLACE_WITH_YOUR_AIR_VISUAL_API_KEY_OR_LEAVE_BLANK>
     ```
 
 1. **Save As** the file as **~/altair.env**. The commands below assume you have saved the Altair environment file to your computers home directory.
