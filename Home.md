@@ -92,10 +92,10 @@ The Altair emulator uses Intel 8080 IO ports to provide application time service
 | 30   | Query timer status. Enabled or expired (true or false) |
 | 42   | Returns the current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) |
 | 43   | Returns the current local time |
-| 44   | Returns random number seed between -32000 and 32000 |
+| 44   | Returns random number seeds between -32000 and 32000 |
 | 45   | Returns temperature (Note 1)
 | 46   | Returns pressure (Note 1)
-| 47   | Returns humidity (Note 1)
+| 47   | Returns relative humidity (Note 1)
 | 48   | Returns observation (Note 1)
 | 49   | Returns latitude (Note 2)
 | 50   | Returns longitude (Note 2)
@@ -115,17 +115,17 @@ The Altair emulator uses Intel 8080 IO ports to provide application time service
 
 **Notes.**
 
-1. Requires Open Weather Map API Key and an active internet connection.
-1. Requires active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
-1. Requires an active internet connection and a free or paid tier or Azure IoT Central or IoT Hub.
+1. Requires an Open Weather Map API Key, optionally, an Air Visual API Key, and an active internet connection.
+1. Requires an active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
+1. Requires an active internet connection and a free or paid tier or Azure IoT Central.
 
 ## Using Intel 8080 IO Port examples
 
-The following code snippets are examples of using Intel 8080 IO ports. The code examples included on the CP/M boot disk expand on these snippets.
+The following code snippets use the Intel 8080 IO ports. The code samples included on the CP/M boot disk expand on these snippets.
 
 ### Assembler access to Intel 8080 IO Ports
 
-The following assembler code demonstrates the use of a timer port. This is a snippet of the sleep.asm sample included on drive A: of th Altair emulator.
+The following assembly code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the sleep.asm sample included on drive A: of the Altair emulator.
 
 ```asm
       ORG 0100H   ;CP/M base of TPA (transient program area)
@@ -140,7 +140,7 @@ BACK: RET
 
 ### BSD C access to Intel 8080 IO Ports
 
-The following C code demonstrates the use of the timer input/output port 30. This is a code snippet from the hw.c sample included on drive A: of the Altair emulator.
+The following C code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the hw.c sample included on drive A: of the Altair emulator.
 
 ```c
 outp(30,1);      /* Enable delay for 1 second */
@@ -149,7 +149,7 @@ while(inp(30));  /* Wait for delay to expire */
 
 ### BASIC access to Intel 8080 IO Ports
 
-The following BASIC code demonstrates the use of the timer input/output port 30. This is a code snippet from the COUNT.BAS sample included on drive A: of the Altair emulator.
+The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the COUNT.BAS sample included on drive A: of the Altair emulator.
 
 ```basic
 900 REM This sleep subroutine sleeps or delays for 1 second
