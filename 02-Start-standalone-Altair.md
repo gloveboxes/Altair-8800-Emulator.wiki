@@ -6,7 +6,7 @@ If you prefer, you can compile the Altair code from the source code and run it a
 
 ## Install Docker
 
-You need to install Docker on your computer.
+Install Docker on your computer.
 
 - [Install Docker Desktop on Windows](https://docs.docker.com/desktop/windows/install/)
 - [Install Docker Desktop on Mac](https://docs.docker.com/desktop/mac/install/)
