@@ -13,7 +13,7 @@ You need to install Docker on your computer.
 
 - Install Docker on Linux and Raspberry Pi
 
-    Docker has a [script](https://docs.docker.com/engine/install/debian/) to install Docker on Debian, Ubuntu, and Raspberry Pi OS.
+    Docker has a [script](https://docs.docker.com/engine/install/debian/) to install Docker on Debian, Ubuntu, and Raspberry Pi OS. Run this script using the following command.
 
     ```bash
      curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
