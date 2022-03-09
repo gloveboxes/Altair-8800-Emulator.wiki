@@ -12,7 +12,7 @@ Refer to the [BDS C User's Guide](https://github.com/AzureSphereCloudEnabledAlta
 
 The CP/M disk image includes a simple *HW.C* (Hello, world) application. BDS C language has support for Intel 8080 CPU input and output ports instructions. The *HW.C* application displays the system tick count, UTC and local date and time, and then sleeps for 1 second. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
-Follow these steps to list, compile, and link the *HW.C* file:
+Follow these steps to list, compile, link, and run the *HW.C* file:
 
 1. List the *hw.c* file
 
