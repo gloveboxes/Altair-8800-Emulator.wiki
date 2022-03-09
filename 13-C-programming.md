@@ -10,7 +10,7 @@ Refer to the [BDS C User's Guide](https://github.com/AzureSphereCloudEnabledAlta
 
 ## Compile C applications
 
-The CP/M disk image includes a simple *HW.C* (Hello, world) application. Like the COUNT.BAS application, the *HW.C* application uses Intel 8080 input and output port instructions. BDS C language has support for Intel 8080 CPU input and output ports instructions. The *HW.C* application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+The CP/M disk image includes a simple *HW.C* (Hello, world) application. BDS C language has support for Intel 8080 CPU input and output ports instructions. The *HW.C* application displays the system tick count, UTC and local date and time, and then sleeps for 1 second. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
 Follow these steps to edit, compile, and link the *HW.C* file:
 
@@ -21,21 +21,54 @@ Follow these steps to edit, compile, and link the *HW.C* file:
     ```
 
     ```c
+    /* Copyright (c) Microsoft Corporation. All rights reserved.
+       Licensed under the MIT License. */
+    
+    /* C application to demonstarte use of Intel 8080 IO Ports */
+    
     main()
     {
-      unsigned c, l;
-
-      printf("Hello from the Altair 8800 emulator running on the Azure Sphere\n");
-
-      for (l = 0; l < 65535; l++){
-        for (c = 0; c < 65535; c++){
-
-          outp(30,1);      /* Enable delay for 1 second */
-          while(inp(30));  /* Wait for delay to expire */
-
-          printf("l:%u, c:%u\n", l, c);
+        unsigned c, l;
+        char buffer[50];
+    
+        printf("\nHello from the Altair 8800 emulator\n\n");
+    
+        for (c = 0; c < 65535; c++) 
+        {
+            printf("Count:%u\n", c);
+            printf("System tick count: %s\n", get_port_data(41, buffer, 50));
+            printf("UTC date and time: %s\n", get_port_data(42, buffer, 50));
+            printf("Local date and time: %s\n\n", get_port_data(43, buffer, 50));
+    
+            sleep(1); /* Sleep for 1 second */
         }
-      }
+    }
+    
+    /* Sleep for n seconds */
+    sleep(seconds)
+    char seconds;
+    {
+        outp(30, seconds); /* Enable sleep for N seconds */
+        while (inp(30)); /* Wait for sleep to expire */
+    }
+    
+    /* Get data from Intel 8080 IO port */
+    char *get_port_data(port_num, buffer, buffer_len)
+    int port_num;
+    char *buffer;
+    int buffer_len;
+    {
+        char ch;
+        int index;
+    
+        index = 0;
+    
+        while ((ch = inp(port_num)) && index < buffer_len) {
+            buffer[index++] = ch;
+        }
+        buffer[index] = 0x00;
+    
+        return buffer;
     }
     ```
 
@@ -82,7 +115,7 @@ Follow these steps to edit, compile, and link the *HW.C* file:
 
 ## The CopyX C application
 
-The COPYX.C application was initially written using the Word-Master text editor. When it was running sufficiently well, the application was further refined using Visual Studio Code, and then CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem.
+The COPYX.C application was initially written using the Word-Master text editor. When it was working sufficiently well, the application was further refined using Visual Studio Code, and then CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem.
 
 Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from the filesystem of your computer to the Altair's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
 
