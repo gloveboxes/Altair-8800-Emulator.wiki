@@ -1,10 +1,10 @@
 # Welcome to the cloud-enabled Altair 8800 emulator wiki
 
-Welcome to the Altair 8800 emulator repo. If you are interested in [retrocomputing](https://en.wikipedia.org/wiki/Retrocomputing), software development, computer fundamentals, and cloud services you've arrived at the right repo.
+Welcome to the Altair 8800 emulator repo. If you're interested in [retrocomputing](https://en.wikipedia.org/wiki/Retrocomputing), software development, computer fundamentals, and cloud services you've arrived at the right repo.
 
 The Altair 8800 kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
 
-The Altair 8800 emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
+The Altair 8800 emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi OS, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
 
 The project introduces computer fundamentals and software development with a climate sustainability theme. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development. All the source code is provided under an MIT License.
 
