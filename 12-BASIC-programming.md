@@ -62,6 +62,7 @@ You can learn more about BASIC from the following BASIC applications included wi
 - **WEATHER.BAS** reads weather and pollution data from Open Weather Map and adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
 - **JSON.BAS** reads weather and pollution data and then publishes JSON data to Azure IoT Central.
 - **COUNT.BAS** demonstrates how to use the Intel 8080 IO Port 30 to sleep or delay an application for a specific period.
+- **TIME.BAS** demonstrates how to use the time Intel 8080 IO ports including setting a sleep timer, access to the system tick counter, and local and UTC date and times.
 - **DISKRW.BAS** is a test application that opens and repeatedly reads and writes a text file.
 - **STARTREK.BAS** is a game.
 - **TICTAK.BAS:** A simple game of naughts and crosses.
