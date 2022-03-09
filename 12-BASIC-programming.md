@@ -18,11 +18,8 @@ Microsoft BASIC-80 is included on drive A.
 1. To start Microsoft BASIC, from the CP/M command prompt, enter:
 
     ```bash
-    mbasic B:TEST.BAS
+    mbasic
     ```
-
-    - After Microsoft BASIC starts, it opens or creates a file called *TEST.BAS* on drive B.
-    - Name all files using **CAPITAL LETTERS**.
 
 1. Enter your first program:
 
@@ -45,6 +42,8 @@ Microsoft BASIC-80 is included on drive A.
     ```basic
     save "B:TEST.BAS"
     ```
+
+    > Name all files using **CAPITAL LETTERS**.
 
 1. Load your program from disk:
 
