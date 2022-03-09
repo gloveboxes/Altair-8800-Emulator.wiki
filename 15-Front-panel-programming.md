@@ -36,6 +36,7 @@ To access the virtual front panel, you must be connected to the Altair emulator 
     1. Enter **d** to deposit the instruction at address 0x0000.
     1. Enter **0** to set the **low** order address for the Jmp instruction.
     1. Enter **dn** to increment the CPU instruction pointer to the next address location and deposit the high-order byte of the Jmp instruction.
+    1. Enter **0** to set the **high** order address for the Jmp instruction.
     1. Enter **dn** again to increment the CPU instruction pointer to the next address location and deposit the high-order byte of the Jmp instruction.
 
 1. To execute the instructions that you entered:
@@ -221,7 +222,11 @@ The trace command disassembles while executing the next 20 instructions from the
 
 ## Restarting CP/M
 
-Given you are playing around with memory it's quite possible that you will corrupt memory and CP/M code execute. A trick that you can use is to set the current CPU instruction pointer to address 0H and restart CP/M. This trick has limitations and depends on what memory you have been changing.
+Given you are playing around with memory it's quite possible that you will corrupt memory and CP/M code execute. There are two tricks to restarting CP/M.
+
+## Set the instruction pointer to 0x0000
+
+A trick that you can use is to set the current CPU instruction pointer to address 0x0000 and restart CP/M. This trick has limitations and depends on what memory you have been changing.
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
 1. Set the CPU instruction pointer to address 0H, type and then press Enter.
@@ -244,5 +249,38 @@ Given you are playing around with memory it's quite possible that you will corru
             Examine: Address bus: 0000000000000000 (0x0000), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
     ```
 
-1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer, in this case, 0H, and will reload CP/M.
+1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer, in this case, 0H, and will restart CP/M.
 
+## Instruct the disk loader to reload CP/M
+
+1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
+1. Set the CPU instruction pointer to address 0xFF00, type and then press Enter.
+
+    ```text
+    1111111100000000
+    ```
+
+    The CPU monitor will display the following text.
+
+    ```text
+    CPU MONITOR> 1111111100000000
+          Input: 11111111 00000000 (0xff00), NOP (1 byte instruction)
+    ```
+
+1. Flick the virtual EXAMINE switch by typing **E** followed by the Enter key. This will set the CPU current instruction pointer to 0xFF00. The CPU monitor will display the following text.
+
+    ```text
+    CPU MONITOR> e
+        Examine: Address bus: 1111111100000000 (0xff00), Data bus 00100001 (0x21), LXI H,D16
+    ```
+
+1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer, in this case, 0xFF00, and will reload CP/M.
+
+## Restart the Altair Docker image
+
+If the restart or reload options fail, then restart the Altair docker image.
+
+```bash
+docker stop altair8800
+docker start altair8800
+```
