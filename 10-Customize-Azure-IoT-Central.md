@@ -8,7 +8,7 @@ In this exercise, you will be customizing Azure IoT Central to display the data 
 
 1. On the left pane, select **Devices** select your device.
 
-    It might take a minute or two for your device to be displayed in the devices section of Azure IoT Central.
+    It might take a minute or two for the Altair emulator device to be displayed in the devices section of Azure IoT Central.
 
 ## Open the Azure IoT Central web portal
 
