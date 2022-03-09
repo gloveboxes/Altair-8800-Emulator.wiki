@@ -45,9 +45,9 @@ mkdir -p ~/CopyX
 
 ## Start the Altair Docker image
 
-There are two Altair Docker images. The first is for general use on 64-bit [Linux, macOS, Windows and Raspberry Pi operating systems](#linux-macos-windows-and-raspberry-pi-users). The second image is for a Raspberry Pi running [Raspberry Pi OS with a Pi Sense HAT](#raspberry-pi-with-pi-sense-hat-users). Be sure to run the Docker image that matches your system.
+There are two Altair Docker images. The first is for general use on 64-bit [Linux, macOS, Windows and Raspberry Pi operating systems](#general-linux-macos-windows-and-raspberry-pi-users). The second image is for a Raspberry Pi running [Raspberry Pi OS with a Pi Sense HAT](#raspberry-pi-with-pi-sense-hat-users). Be sure to run the Docker image that matches your system.
 
-### Linux, macOS, Windows, and Raspberry Pi users
+### General Linux, macOS, Windows, and Raspberry Pi users
 
 Run the following command to start the Altair emulator. This will map the CopyX folder into the Altair 8800 emulator container and map the ports for the web terminal.
 
