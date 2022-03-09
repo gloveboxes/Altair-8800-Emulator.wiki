@@ -31,44 +31,45 @@ The CP/M disk image includes two demo assembly applications, **DEMO.ASM** and **
             END
     ```
 
-1. Edit the *DEMO.ASM* file with Word-Master. From the CP/M command prompt, enter:
-
-    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It's recommended to edit files with Visual Studio Code and then copy the file to the Altair filesystem using the CP/M copyx command.
-
-    1. Edit the *DEMO.ASM* file with Word-Master:
-
-        ```bash
-        wm demo.asm
-        ```
-
-    1. Switch the web terminal to character input mode by selecting **Ctrl+L**.
-
-    1. Edit the *demo.asm* file. For example, change *Hello, World!* text to your name.
-
-    1. Save your updates to the *demo.asm* file:
-
-        1. Select the **Esc** key.
-        1. Select **E** to exit. Your file changes are saved to disk.
-
-    1. Switch the web terminal to line input mode by selecting **Ctrl+L**.
-
 1. Assemble the *DEMO.ASM* file:
 
-    ```bash
+    ```cpm
     asm demo
     ```
 
 1. Load and link the assembled code:
 
-    ```bash
+    ```cpm
     load demo
     ```
 
 1. Run the demo application:
 
-    ```bash
+    ```cpm
     demo
     ```
+
+## Edit the *DEMO.ASM* file with Word-Master
+
+The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It's recommended to edit files with Visual Studio Code and then copy the file to the Altair filesystem using the CP/M copyx command.
+
+1. Edit the *DEMO.ASM* file with Word-Master:
+
+    ```cpm
+    wm demo.asm
+    ```
+
+1. Switch the web terminal to character input mode by selecting **Ctrl+L**.
+
+1. Edit the *demo.asm* file. For example, change *Hello, World!* text to your name.
+
+1. Save your updates to the *demo.asm* file:
+
+    1. Select the **Esc** key.
+    1. Select **E** to exit. Your file changes are saved to disk.
+
+1. Switch the web terminal to line input mode by selecting **Ctrl+L**.
+1. Then assemble, load, and run the updated demo.asm application.
 
 ### The SLEEP.ASM example
 
