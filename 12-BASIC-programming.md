@@ -70,35 +70,59 @@ You can learn more about BASIC from the following BASIC applications included wi
 
 ## Use Intel 8080 input and output ports
 
-The BASIC language has support for Intel 8080 CPU input and output ports instructions. The COUNT.BAS application sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+The BASIC language has support for Intel 8080 CPU input and output ports instructions. The TIME.BAS application:
+- gets the system tick count from port 41
+- gets the UTC date and time from port 42
+- gets the local date and time from port 43
+- and sets a sleep period using output port 30, and then waits on input port 30 for the delay period to expire.
 
-The following BASIC program is the listing of *COUNT.BAS*:
+For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+
+The following BASIC program is the listing of *TIME.BAS*:
 
 ```basic
-100 SLEEP% = 1
-200 FOR I = 0 TO 999
-300 FOR J = 0 TO 999999!
-400 PRINT "Loop: ";I;" Counter: ";J
-500 GOSUB 900
-600 NEXT J
-700 NEXT I
-800 END
+10 WIDTH 100
+20 PRINT "===================================================="
+30 PRINT "TIME DEMOS"
+40 SECONDS% = 1
 
-900 REM SLEEP SUBROUTINE
-1000 OUT 30, SLEEP%
-1100 WAIT 30, 1, 1
-1200 RETURN
+50 WHILE 1
+60 PRINT "==============================================="
+
+70 PORT = 41 : GOSUB 160 : PRINT "System tick count: ";RSTRING$
+80 PORT = 42 : GOSUB 160 : PRINT "UTC date and time: ";RSTRING$
+90 PORT = 43 : GOSUB 160 : PRINT "Local date and time: ";RSTRING$
+
+130 GOSUB 230
+
+140 WEND
+150 END
+
+160 REM SUBROUTINE READS STRING DATA FROM PORT UNTIL NULL CHARACTER
+170 RSTRING$ = ""
+180 C=INP(PORT)
+190 IF C = 0 THEN RETURN
+200 RSTRING$ = RSTRING$ + CHR$(C)
+210 GOTO 180
+
+220 REM PAUSE FOR N NUMBER OF SECONDS
+230 PRINT "" : PRINT "Pause";SECONDS%;"seconds."
+240 OUT 30, SECONDS%
+250 WAIT 30, 1, 1
+260 RETURN
 ```
 
-### Run the COUNT.BAS application
+### Run the TIME.BAS application
 
 1. To start Microsoft BASIC, from the CP/M command prompt, enter:
 
     ```cpm
-    mbasic count
+    mbasic time
     ```
 
-    After Microsoft BASIC starts, it loads and runs the *COUNT.BAS* application and a counter will increment once per second.
+    Microsoft BASIC starts and runs the *TIME.BAS* application. The *TIME.BAS* application displays the system tick count, along with the local and UTC date and time.
+
+1. Stop the program by selecting **Ctrl+C**.
 
 ### Run the WEATHER.BAS application
 
