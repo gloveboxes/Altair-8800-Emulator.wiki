@@ -18,8 +18,8 @@ docker stop altair8800
 
     > **IMPORTANT**
     >
-    > - If you don't use a service then either delete the associated entry from the altair.env file or leave the key-value blank.
-    > - Don't include any speech marks in key values.
+    > - If you don't use a service then leave the key-value blank.
+    > - Don't include any speech marks in key-values.
 
     ```env
     ID_SCOPE=
