@@ -8,27 +8,25 @@ In this exercise, you will be customizing Azure IoT Central to display the data 
 
 1. On the left pane, select **Devices** select your device.
 
-    It might take a minute or two for the Altair emulator device to be displayed in the devices section of Azure IoT Central.
+    It might take a minute or two for the Altair emulator device to register in the devices section of Azure IoT Central.
 
 ## Open the Azure IoT Central web portal
 
 1. Go to [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true).
 
-## Import the Climate monitor template
+## Customize the Climate monitor template
 
-1. On the left pane, select **Device templates**
-1. Select **+ New**
-1. Select **IoT Device**
-1. Select **Next: Customize**
-1. Name the device template: **Climate Monitor**
-1. Select **Next: Review**
-1. Select **Create**
-1. Select **Import a model**
-Go to the *Altair8800* folder you cloned to your computer, then select the **IoTPlugAndPlay** folder.
-1. Select the climate-monitor-1.json file. This file describes the telemetry and properties of the Climate monitor application.
+The Altair emulator supports [IoT Plug and Play](https://docs.microsoft.com/azure/iot-develop/overview-iot-plug-and-play). When the Altair emulator connects to Azure IoT Central, the Climate Monitor Plug and Play model is loaded from the public repository of models. Default views are created for the Climate Monitor model. These default views are a great starting point, but they need customization along with some new views.
+
+The IoT Plug and Play model is declared in the *main.h* file.
+
+```c
+#define IOT_PLUG_AND_PLAY_MODEL_ID "dtmi:com:example:climatemonitor;1"
+```
 
 ## Customize the properties
 
+1. On the left pane, select **Device templates**
 1. On the left pane, select **Customize**, and then expand the **LED brightness** property.
 
    Update the property by using the information from the following table:
