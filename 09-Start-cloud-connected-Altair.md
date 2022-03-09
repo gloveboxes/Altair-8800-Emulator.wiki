@@ -36,10 +36,10 @@ There are two Altair Docker images. The first is for general use on 64-bit [Linu
 
 ### General Linux, macOS, Windows, and Raspberry Pi users
 
-Run the following command to start the Altair emulator Docker image. This command will load the environment file, map the CopyX folder into the Altair 8800 emulator container, and map the ports for the web terminal.
+Run the following command to start the Altair emulator Docker image. This command will load the environment file, map the CopyX folder into the Altair 8800 emulator container, and map the ports for the web terminal. Replace the Australia/Sydney time zone with your local time zone.
 
 ```bash
-docker run -d --env-file ~/altair.env -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
+docker run -e TZ=Australia/Sydney -d --env-file ~/altair.env -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
 ```
 
 ### Raspberry Pi with Pi Sense HAT users
@@ -58,10 +58,10 @@ From the command prompt, run the following command to enable I2C support for the
 sudo raspi-config nonint do_i2c 0
 ```
 
-From the command prompt, run the following command to download and run the Docker image with Pi Sense HAT support.
+From the command prompt, run the following command to download and run the Docker image with Pi Sense HAT support. Replace the Australia/Sydney time zone with your local time zone.
 
 ```bash
-docker run -d --env-file ~/altair.env --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
+docker run -e TZ=Australia/Sydney -d --env-file ~/altair.env --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
 ```
 
 ## Open the Web Terminal
