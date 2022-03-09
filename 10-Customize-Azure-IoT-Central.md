@@ -24,24 +24,7 @@ The IoT Plug and Play model is declared in the *main.h* file.
 #define IOT_PLUG_AND_PLAY_MODEL_ID "dtmi:com:example:climatemonitor;1"
 ```
 
-## Customize the properties
-
-1. On the left pane, select **Device templates**
-1. On the left pane, select **Customize**, and then expand the **LED brightness** property.
-
-   Update the property by using the information from the following table:
-
-   ![The image shows how to customize the Climate monitor template](media/iot-central-template-customize.png)
-
-    <!-- :::image type="content" source="../media/iot-central-template-customize.png" alt-text="Screenshot of the Altair on Azure Sphere pane for customizing a device template."::: -->
-
-    | Display&nbsp;name | Initial&nbsp;value | Min.&nbsp;value | Max.&nbsp;value | True&nbsp;name | False&nbsp;name |
-    | --- |--- | --- |--- | --- |--- |
-    | LED brightness | 2 | 0 | 15 | n/a | n/a |
-
-1. Select **Save**.
-
-## Add the Properties view
+## Add a summary properties view
 
 1. On the left pane, select **Views**, and then select the **Editing device and cloud data** tile.
 
@@ -162,6 +145,25 @@ The IoT Plug and Play model is declared in the *main.h* file.
 1. Select **Update**.
 1. Select **Save**.
 1. Select **Back**.
+
+## Customize the LED brightness property
+
+If you have a Raspberry Pi with a Pi Sense HAT then customize the LED Brightness property. You can use this property to set the brightness of the Pi Sense HAT 8x8 LED panel.
+
+1. On the left pane, select **Device templates**
+1. On the left pane, select **Customize**, and then expand the **LED brightness** property.
+
+   Update the property by using the information from the following table:
+
+   ![The image shows how to customize the Climate monitor template](media/iot-central-template-customize.png)
+
+    <!-- :::image type="content" source="../media/iot-central-template-customize.png" alt-text="Screenshot of the Altair on Azure Sphere pane for customizing a device template."::: -->
+
+    | Display&nbsp;name | Initial&nbsp;value | Min.&nbsp;value | Max.&nbsp;value | True&nbsp;name | False&nbsp;name |
+    | --- |--- | --- |--- | --- |--- |
+    | LED brightness | 2 | 0 | 15 | n/a | n/a |
+
+1. Select **Save**.
 
 ### Publish the template
 
