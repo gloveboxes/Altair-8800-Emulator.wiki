@@ -10,7 +10,7 @@ Connecting the Open Weather Map cloud service is optional, free, and recommended
 1. Subscribe to the Current Weather Data. Select the **Free** option, and select **Get API key**.
 1. Repeat and subscribe to the Air Pollution API. Select the **Free** option, and select **Get API key**.
 1. Select **API Keys** from the Open Weather Map site.
-1. Copy the Open Weather Map API key somewhere safe as you will need this data when you start the Climate monitor.
+1. Copy the Open Weather Map API key somewhere safe as you will need this data when you start the Altair in cloud-connected mode.
 
 ## Understand how Open Weather Map calculate air quality
 
