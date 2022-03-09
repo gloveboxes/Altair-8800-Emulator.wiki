@@ -22,7 +22,7 @@ For more information about CP/M, see the [CP/M reference manual](http://www.cpm.
 
 Here are some CP/M commands to get you started:
 
-- Changing drives. The Altair emulator mounts two drives, drive A: and drive B:. To change drives, from the Altair CP/M command prompt, type the drive name, then press the Enter key.
+- Changing drives. The Altair emulator mounts two drives, drive A: and drive B:. To change drives, from the Altair CP/M command prompt in the Web Terminal, type the drive name, then press the Enter key.
 
     ```cpm
     a:
