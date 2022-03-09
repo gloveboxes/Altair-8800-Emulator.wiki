@@ -182,10 +182,3 @@ To publish the template to the Azure IoT Central application, select the **Publi
     ![The image shows the IoT Central device tab](media/iot-central-device-tabs.png)
 
     <!-- :::image type="content" source="../media/iot-central-device-tabs.png" alt-text="Screenshot that highlights the available tabs for customizing your device properties."::: -->
-
-## Update the device properties
-
-1. Select the **Properties** tab.
-1. If you're running the emulator on a Raspberry Pi with the Pi Sense HAT then update the following value:
-
-    - LED brightness: **2**
