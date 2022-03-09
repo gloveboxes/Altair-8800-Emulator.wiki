@@ -52,7 +52,7 @@ If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  The
 - map the ports for the web terminal,
 - and enables Docker privileged mode required to access the Raspberry Pi hardware.
 
-#### Enable I2C support for the Pi Sense HAT
+From the command prompt, run the following command to enable I2C support for the Pi Sense HAT.
 
 ```bash
 sudo raspi-config nonint do_i2c 0
