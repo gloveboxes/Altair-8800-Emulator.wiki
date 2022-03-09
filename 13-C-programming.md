@@ -114,6 +114,7 @@ It's highly recommended to edit files with Visual Studio Code and then copy the 
     1. Select **E** to exit. Your file changes are saved to disk.
 
 1. Switch the web terminal to line input mode by selecting **Ctrl+L**.
+1. Then compile, link, and run the updated hw.c application.
 
 ## The CopyX application
 
