@@ -29,7 +29,8 @@ To access the virtual front panel, you must be connected to the Altair emulator 
     * **dn** = DEPOSIT NEXT
     * **s** = SINGLE STEP
 
-1. If you want to load the 3-byte [Intel 8080 Jmp](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/8080asm.pdf?azure-portal=true) at address 0x0100, use the following commands (type them and then select **Enter**):
+1. If you want to load the 3-byte [Intel 8080 Jmp](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/8080asm.pdf?azure-portal=true) at address 0x0100, use the following sequence of commands. Be sure to select **Enter** after you finish typing each instruction.
+
     1. Enter **100000000** (0x0100).
     1. Enter **e** to set the CPU current instruction pointer to address 0x0100.
     1. Enter **11000011**, the Intel 8080 opcode for Jmp.
