@@ -1,6 +1,6 @@
 # Connect Open Weather Map
 
-Connecting the Open Weather Map cloud service is optional but recommended so the Altair can stream weather and pollution information to Azure IoT Central.
+Connecting the Open Weather Map cloud service is optional, and free and recommended so the Altair can stream weather and pollution information to Azure IoT Central.
 
 ## Create an Open Weather Map API Key
 
