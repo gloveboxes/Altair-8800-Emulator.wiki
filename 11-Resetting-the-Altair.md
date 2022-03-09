@@ -10,14 +10,14 @@ You'll be glad to know it's very easy to clear the Altair memory and reload the 
 ## Boot CP/M
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
-1. Type **cpm**, followed by <kbd>Enter</kbd> to boot CP/M.
+1. Type **r** (for Altair RESET), followed by <kbd>Enter</kbd> to boot CP/M.
 
 ## Boot Altair BASIC
 
 By default the Altair emulator loads CP/M on startup. To load Altair BASIC, follow these instructions.
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
-1. Type **ab**, followed by <kbd>Enter</kbd> to boot Altair BASIC.
+1. Type **ab** (for Altair BASIC), followed by <kbd>Enter</kbd> to boot Altair BASIC.
 1. You will be prompted for the following information:
 
     * **MEMORY SIZE?**: Select the Enter key to accept the default.
