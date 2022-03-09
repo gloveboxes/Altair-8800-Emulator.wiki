@@ -12,7 +12,7 @@ Refer to the [BDS C User's Guide](https://github.com/AzureSphereCloudEnabledAlta
 
 The CP/M disk image includes a simple *HW.C* (Hello, world) application. BDS C language has support for Intel 8080 CPU input and output ports instructions. The *HW.C* application displays the system tick count, UTC and local date and time, and then sleeps for 1 second. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
-Follow these steps to edit, compile, and link the *HW.C* file:
+Follow these steps to list, compile, and link the *HW.C* file:
 
 1. List the *hw.c* file
 
@@ -23,27 +23,27 @@ Follow these steps to edit, compile, and link the *HW.C* file:
     ```c
     /* Copyright (c) Microsoft Corporation. All rights reserved.
        Licensed under the MIT License. */
-    
+
     /* C application to demonstarte use of Intel 8080 IO Ports */
-    
+
     main()
     {
         unsigned c, l;
         char buffer[50];
-    
+
         printf("\nHello from the Altair 8800 emulator\n\n");
-    
-        for (c = 0; c < 65535; c++) 
+
+        for (c = 0; c < 65535; c++)
         {
             printf("Count:%u\n", c);
             printf("System tick count: %s\n", get_port_data(41, buffer, 50));
             printf("UTC date and time: %s\n", get_port_data(42, buffer, 50));
             printf("Local date and time: %s\n\n", get_port_data(43, buffer, 50));
-    
+
             sleep(1); /* Sleep for 1 second */
         }
     }
-    
+
     /* Sleep for n seconds */
     sleep(seconds)
     char seconds;
@@ -51,7 +51,7 @@ Follow these steps to edit, compile, and link the *HW.C* file:
         outp(30, seconds); /* Enable sleep for N seconds */
         while (inp(30)); /* Wait for sleep to expire */
     }
-    
+
     /* Get data from Intel 8080 IO port */
     char *get_port_data(port_num, buffer, buffer_len)
     int port_num;
@@ -60,62 +60,64 @@ Follow these steps to edit, compile, and link the *HW.C* file:
     {
         char ch;
         int index;
-    
+
         index = 0;
-    
+
         while ((ch = inp(port_num)) && index < buffer_len) {
             buffer[index++] = ch;
         }
         buffer[index] = 0x00;
-    
+
         return buffer;
     }
     ```
 
-1. Edit the *hw.c* file
-
-    The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master. It's recommended to edit files with Visual Studio Code and then copy the file to the Altair filesystem using the CP/M copyx command.
-
-    1. Edit the *hw.c* file with Word-Master:
-
-        ```bash
-        wm hw.c
-        ```
-
-    1. Switch the web terminal to character input mode by selecting **Ctrl+L**.
-
-    1. Make your changes to the *hw.c* file.
-
-    1. Save your updates to the *hw.c* file:
-
-        1. Select the **Esc** key.
-        1. Select **E** to exit. Your file changes are saved to disk.
-
-    1. Switch the web terminal to line input mode by selecting **Ctrl+L**.
-
 1. Compile the *hw.c* file:
 
-    ```bash
+    ```cpm
     cc hw
     ```
 
 1. Link the *hw* application:
 
-    ```bash
+    ```cpm
     clink hw
     ```
 
 1. Run the *hw* application:
 
-    ```bash
+    ```cpm
     hw
     ```
 
 1. Stop the *hw* application by selecting **Ctrl+C**.
 
-## The CopyX C application
+## Editing hw.c
 
-The COPYX.C application was initially written using the Word-Master text editor. When it was working sufficiently well, the application was further refined using Visual Studio Code, and then CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem.
+The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master.
+
+It's highly recommended to edit files with Visual Studio Code and then copy the file to the Altair filesystem using the CP/M copyx command.
+
+1. Edit the *hw.c* file with Word-Master:
+
+    ```cpm
+    wm hw.c
+    ```
+
+1. Switch the web terminal to character input mode by selecting **Ctrl+L**.
+
+1. Make your changes to the *hw.c* file.
+
+1. Save your updates to the *hw.c* file:
+
+    1. Select the **Esc** key.
+    1. Select **E** to exit. Your file changes are saved to disk.
+
+1. Switch the web terminal to line input mode by selecting **Ctrl+L**.
+
+## The CopyX application
+
+The COPYX.C application was initially written using the Word-Master text editor. When it was working sufficiently well, the application was further refined using Visual Studio Code. CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem where it was compiled, linked, and tested.
 
 Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from the filesystem of your computer to the Altair's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
 
