@@ -26,5 +26,4 @@ By default the Altair emulator loads CP/M on startup. To load Altair BASIC, foll
 
     Altair BASIC responds with the amount of memory and version information.
 
-For more information about Altair BASIC, see the [Altair BASIC reference manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/MITS_Altair8800Basic4.1Reference_April1977.pdf).
-
+For more information about Altair BASIC, refer to [16-Altair-BASIC-programming](./16-Altair-BASIC-programming.md)
