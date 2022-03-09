@@ -8,7 +8,7 @@ The following text is an exert from the [Assembly language](https://en.wikipedia
 
 For more information, refer to the [Intel 8080 Assembly Language Programming Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/8080asm.pdf)
 
-## Compile assembler applications
+## Assemble assembly applications
 
 The CP/M disk image includes two demo assembly applications, **DEMO.ASM** and **SLEEP.ASM**. Follow these steps to edit, assemble, and load the demo file:
 
