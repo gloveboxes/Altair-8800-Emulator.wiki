@@ -64,9 +64,13 @@ If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  The
 - map the ports for the web terminal,
 - and enables Docker privileged mode required to access the Raspberry Pi Sense HAT.
 
+From the command prompt, run the following command to enable I2C support for the Pi Sense HAT.
+
 ```bash
 sudo raspi-config nonint do_i2c 0
 ```
+
+From the command prompt, run the following command to download and run the Docker image with Pi Sense HAT support.
 
 ```bash
 docker run -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
