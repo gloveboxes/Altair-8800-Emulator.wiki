@@ -91,8 +91,8 @@ The Altair emulator uses Intel 8080 IO ports to provide application time service
 |------|-------------|
 | 30   | Query timer status. Enabled or expired (true or false) |
 | 41   | Returns the current system tick count |
-| 42   | Returns the current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) |
-| 43   | Returns the current local time |
+| 42   | Returns the current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date and time |
+| 43   | Returns the current local date and time |
 | 44   | Returns random number seeds between -32000 and 32000 |
 | 45   | Returns temperature (Note 1)
 | 46   | Returns pressure (Note 1)
