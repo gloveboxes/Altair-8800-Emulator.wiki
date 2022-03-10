@@ -20,12 +20,14 @@ docker stop altair8800
     >
     > - If you don't use a service then leave the key-value blank.
     > - Don't include any speech marks in key-values.
+    > - Replace the Australia/Sydney time zone with your local time zone.
 
     ```env
     ID_SCOPE=
     DEVICE_ID=
     DERIVED_KEY=
     OPEN_WEATHER_MAP_API_KEY=
+    TZ=Australia/Sydney
     ```
 
 1. **Save As** the file as **~/altair.env**. The commands below assume you have saved the Altair environment file to your computer's home directory.
@@ -36,10 +38,10 @@ There are two Altair Docker images. The first is for general use on 64-bit [Linu
 
 ### General Linux, macOS, Windows, and Raspberry Pi users
 
-Run the following command to start the Altair emulator Docker image. This command will load the environment file, map the CopyX folder into the Altair 8800 emulator container, and map the ports for the web terminal. Replace the Australia/Sydney time zone with your local time zone.
+Run the following command to start the Altair emulator Docker image. This command will load the environment file, map the CopyX folder into the Altair 8800 emulator container, and map the ports for the web terminal.
 
 ```bash
-docker run -e TZ=Australia/Sydney -d --env-file ~/altair.env -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
+docker run -d --env-file ~/altair.env -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800:latest
 ```
 
 ### Raspberry Pi with Pi Sense HAT users
@@ -61,7 +63,7 @@ sudo raspi-config nonint do_i2c 0
 From the command prompt, run the following command to download and run the Docker image with Pi Sense HAT support. Replace the Australia/Sydney time zone with your local time zone.
 
 ```bash
-docker run -e TZ=Australia/Sydney -d --env-file ~/altair.env --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
+docker run -d --env-file ~/altair.env --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --name altair8800 --rm glovebox/altair8800-pisense:latest
 ```
 
 ## Open the Web Terminal
