@@ -66,16 +66,6 @@ az eventhubs eventhub create --name weather-hub --resource-group ClimateMonitor 
 az eventhubs eventhub authorization-rule create --eventhub-name weather-hub --name iot-central --namespace-name weather-eh-$APPEND --resource-group ClimateMonitor --rights Send
 ```
 
-### Get the Event Hub connection string
-
-1. Run the following command to get the Event Hub connection string
-
-    ```bash
-    az eventhubs eventhub authorization-rule keys list --resource-group ClimateMonitor --namespace-name weather-eh-$APPEND --eventhub-name weather-hub --name iot-central
-    ```
-
-1. Save the primary connection string somewhere safe.
-
 ## Create an Azure Storage account
 
 ```bash
@@ -103,4 +93,13 @@ There should be three resources listed
 - weather-asa
 - weather-eh
 - weatherstg
-- 
+
+## Get the Event Hub connection string
+
+1. From the command line, run the following command to get the Event Hub primary connection string.
+
+    ```bash
+    az eventhubs eventhub authorization-rule keys list --resource-group ClimateMonitor --namespace-name weather-eh-$APPEND --eventhub-name weather-hub --name iot-central --query primaryConnectionString
+    ```
+
+1. Save the weather-hub primary connection string somewhere safe as you'll need it when exporting data from IoT Central.

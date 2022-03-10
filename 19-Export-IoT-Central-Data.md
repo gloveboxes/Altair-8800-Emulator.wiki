@@ -28,7 +28,11 @@ Follow these steps to export data from Azure IoT Central.
 1. In the **Destinations** section on the data export form, select **create a new one**
 
 1. Name the destination **WeatherEH**
-1. Select Event Hubs from the **Destination type**.
-1. Select authorization type **Connection string**
-1. Paste the Event Hub RootManageSharedAccessKey connection string
-1. 
+1. Select **Event Hubs** from the Destination type.
+1. Select authorization type **Connection string**.
+1. Paste the weather-hub primary connection string
+1. Select **Create**.
+
+## Save the Data export
+
+1. Select **Save**.
