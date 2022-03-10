@@ -10,9 +10,9 @@ Follow these steps to export data from Azure IoT Central.
 
 1. Name the data export **Weather**.
 1. Select **+ Filter**.
-1. Select **Device Template** from the dropdown list.
+1. Select **Device Template** from the **name** dropdown list.
 1. Select the **Climate Monitor** from the device template dropdown list.
-1. Select **+ Message property filter.
+1. Select **+ Message property filter**.
 1. Name the filter **type**. Note, this must be lowercase.
 1. Select the **Equals** operator
 1. Set the value to **weather**. Again, this must be lowercase.
@@ -27,4 +27,8 @@ Follow these steps to export data from Azure IoT Central.
 
 1. In the **Destinations** section on the data export form, select **create a new one**
 
-
+1. Name the destination **WeatherEH**
+1. Select Event Hubs from the **Destination type**.
+1. Select authorization type **Connection string**
+1. Paste the Event Hub RootManageSharedAccessKey connection string
+1. 

@@ -1,46 +1,106 @@
-# Create an Event Hub
+# Create climate monitor Azure resources
 
-We need to create an event hub that will receive data from Azure IoT Central.
+We need to create the following resources:
 
-## Create the Event hub service
+1. Azure Event Hub that will receive data from Azure IoT Central.
+1. Azure Stream Analytics Service to process and normalize the data from IoT Central.
+1. Azure Storage to store the data.
 
-From the Azure management portal
+## Install the Azure CLI tools
 
-1. Select **create a resource**.
-1. Search **event hubs**.
-1. Select **event hubs**.
-1. Select **Create**.
-1. Select **Create new** Resource group.
-1. Name **Altair**
-1. Set **Namespace name**. Must be globally unique**.
-1. Select a local **Location**.
-1. Select **Standard** tier.
-1. Select **Review + create**
-1. Select **Create**
+If you haven't installed the Azure CLI tools then follow the [How to install the Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) guide to install the Azure CLI on your computer.
 
-## Create a weather hub
+## Login into your Azure subscription
 
-1. **Go to resource** of your newly created Event hub.
-1. Select **Event Hubs** from the Event Hubs sidebar menu.
-1. Select **+ Event Hub**.
-1. Name the hub **weather-eh**.
+From a command prompt, run the following command to login to your Azure account.
 
-## Copy Event hub connection string
+```bash
+az login
+```
 
-1. Select **Shared access policy** from the Event Hubs sidebar menu.
-1. Select **RootManagedAccessKey**
-1. Copy the **Connection string-primary key**.
+### Generate list of Azure locations
 
-## Enable data export
+List the Azure Locations to determine the location closest to you.ß
 
-Switch to the Azure IoT Central portal:
+```bash
+az account list-locations -o table
+```
 
-1. Select **Data export** from the sidebar menu.
-1. Select **Add an export**.
-1. Name the export **Weather**.
-1. From the **Destinations** section, select **create a new one**.
-1. Name the destination **Weather**.
-1. Paste the Event hub connection string into the **Connection string** textbox.
-1. Type **weather** into the **Event hub** textbox.
-1. Select **Save**.
-1. Confirm the **Export status** updates to **Healthy**.
+### Create a resource group
+
+The following command will create a resource group at location **westus**. Replace this location with your preferred location from the location list. A resource group is an administrative unit that keeps all related services together.
+
+```bash
+az group create --name ClimateMonitor --location <YOUR_PREFERRED_LOCATION>
+```
+
+## Create a namespace environment variable
+
+Several resources to be created must be globally unique. Create an evironment variable to be appended to resource names to make them unique. For example you could use the first part of your email address, a nickname, random numbers.
+
+From the command prompt, create an environment variable. This environment variable is used for creating Azure resources. The text you choose must be made up of **lowercase** letters or numbers only.
+
+```bash
+export APPEND=<email, nickname, random numbers>
+```
+
+## Create a weather Event Hub namespace
+
+From the command prompt, create an Event Hub namespace. Note, this command could take up to **five minutes** to complete.
+
+```bash
+az eventhubs namespace create --name weather-eh-$APPEND --resource-group ClimateMonitor
+```
+
+### Create a weather Event Hub
+
+Create an Event Hub in the Event Hub namespace you just created.
+
+```bash
+az eventhubs eventhub create --name weather-hub --resource-group ClimateMonitor --namespace-name weather-eh-$APPEND
+```
+
+### Create an weather Event hub access policy
+
+```bash
+az eventhubs eventhub authorization-rule create --eventhub-name weather-hub --name iot-central --namespace-name weather-eh-$APPEND --resource-group ClimateMonitor --rights Send
+```
+
+### Get the Event Hub connection string
+
+1. Run the following command to get the Event Hub connection string
+
+    ```bash
+    az eventhubs eventhub authorization-rule keys list --resource-group ClimateMonitor --namespace-name weather-eh-$APPEND --eventhub-name weather-hub --name iot-central
+    ```
+
+1. Save the primary connection string somewhere safe.
+
+## Create an Azure Storage account
+
+```bash
+az storage account create -n weatherstorage$APPEND -g ClimateMonitor --sku Standard_LRS
+```
+
+## Create an Azure Stream Analytics Job
+
+For more information, refer to the [Azure Stream Analytics documentation](https://docs.microsoft.com/azure/stream-analytics/)
+
+```bash
+az stream-analytics job create --resource-group ClimateMonitor --name weather-asa
+```
+
+## List the resources you created
+
+Run the following command, to display the services you created in the ClimateMonitor resource group.
+
+```bash
+az resource list --resource-group ClimateMonitor -o table
+```
+
+There should be three resources listed
+
+- weather-asa
+- weather-eh
+- weatherstg
+- 
