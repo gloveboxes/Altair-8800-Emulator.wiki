@@ -38,7 +38,7 @@ From the Azure management portal
 
     ```sql
     -- https://docs.microsoft.com/en-us/azure/stream-analytics/stream-analytics-parsing-json
-    
+
     WITH Telemetry AS (
         SELECT
             deviceId as DeviceId,
@@ -58,10 +58,11 @@ From the Azure management portal
             telemetry.longitude,
             TumblingWindow(minute, 5)
     )
-    
+
     SELECT * INTO [weather-storage] FROM Telemetry
     SELECT * INTO [weather-cosmosdb] FROM Telemetry
     ```
+
 1. Select **Save**
 1. Select **Overview**
 1. Select **Start**
