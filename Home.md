@@ -36,7 +36,12 @@ Navigate the wiki sidebar documentation starting with the [Introduction to the W
 
 ## Raspberry Pi with Pi Sense HAT
 
-![This animated gif shows the Pi Sense HAT in action](./media/raspberry_pi_sense_hat.gif)
+| Raspberry Pi Sense HAT  | Altair front panel map  |
+|---|---|
+| ![This animated gif shows the Pi Sense HAT in action](./media/raspberry_pi_sense_hat.gif)   | ![This animated gif shows the Pi Sense HAT in action](./media/raspberry_pi_sense_hat_map.png)  |
+
+
+
 
 
 ## Altair history
