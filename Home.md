@@ -40,7 +40,7 @@ The Altair emulator runs on a Raspberry Pi. If you pair a [Pi Sense HAT](https:/
 
 | Raspberry Pi Sense HAT  | Altair front panel map  |
 |--|--|
-| <img src=./media/raspberry_pi_sense_hat.gif>| <img src=./media/raspberry_pi_sense_hat_map.png> |
+| <img src=./media/raspberry_pi_sense_hat_map.png> |  <img src=./media/raspberry_pi_sense_hat.gif> |
 
 ## Altair history
 
