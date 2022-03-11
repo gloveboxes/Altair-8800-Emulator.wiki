@@ -34,6 +34,11 @@ This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://gi
 
 Navigate the wiki sidebar documentation starting with the [Introduction to the Web Terminal](./01-introduction-to-the-Web-Terminal) page.
 
+## Raspberry Pi with Pi Sense HAT
+
+![This animated gif shows the Pi Sense HAT in action](./media/raspberry_pi_sense_hat.gif)
+
+
 ## Altair history
 
 ![The image shows the Altair 8800](media/altair-8800-smithsonian-museum.png)
