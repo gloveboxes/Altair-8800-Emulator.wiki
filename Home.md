@@ -34,7 +34,7 @@ This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://gi
 
 Navigate the wiki sidebar documentation starting with the [Introduction to the Web Terminal](./01-introduction-to-the-Web-Terminal) page.
 
-## Raspberry Pi with Pi Sense HAT
+## Raspberry Pi with a Pi Sense HAT
 
 The Altair emulator runs on a Raspberry Pi. If you pair a [Pi Sense HAT](https://www.raspberrypi.com/products/sense-hat/) with a  Raspberry Pi, the Altair front panel address bus and data bus are displayed on the Pi Sense HAT 8x8 LED panel.
 
