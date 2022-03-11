@@ -36,7 +36,7 @@ Navigate the wiki sidebar documentation starting with the [Introduction to the W
 
 ## Raspberry Pi with Pi Sense HAT
 
-The Altair emulator runs on a Raspberry Pi. When a Raspberry Pi is paired with a Pi Sense HAT, the Altair front panel address bus and data bus is displayed on the Pi Sense HAT 8x8 LED panel.
+The Altair emulator runs on a Raspberry Pi. If you pair a [Pi Sense HAT](https://www.raspberrypi.com/products/sense-hat/) with a  Raspberry Pi, the Altair front panel address bus and data bus are displayed on the Pi Sense HAT 8x8 LED panel.
 
 | Raspberry Pi Sense HAT  | Altair front panel map  |
 |--|--|
