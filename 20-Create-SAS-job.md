@@ -79,6 +79,17 @@ From the Azure management portal
     ```
 
 1. Select **Save**
-1. Select **Overview**
-1. Select **Start**
-1. Select **Start**
+
+## Set Streaming units
+
+Minimize the cost of Stream Analytics and set the streaming units to 1.
+
+1. Select **Scale**.
+1. Set **Streaming units** to 1.
+1. Select **Save**.
+
+## Start the stream job
+
+1. Select **Overview**.
+1. Select **Start**.
+1. Select **Start** to confirm start the job now.
