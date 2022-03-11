@@ -1,4 +1,4 @@
-# Create an Azure Streaming Analytics Service
+# Create an Azure Streaming Analytics Job
 
 From the Azure management portal
 
