@@ -84,7 +84,7 @@ Open the Web Terminal to access the Altair emulator. Follow these steps.
 1. From your web browser open the following link [localhost:8081/terminal.html](http://localhost:8081/terminal.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname in the URL, eg [raspberrypi:8081/terminal.html](http://raspberrypi:8081/terminal.html)
 1. Press the Enter key and you will be greeted by the CP/M command prompt.
 
-    ![The image shows the web terminal](./media/web_terminal_initial.png)
+    ![The image shows the web terminal](./media/web_terminal.png)
 
 ## Stop the Altair emulator Docker container
 
