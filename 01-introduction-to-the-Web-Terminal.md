@@ -6,7 +6,7 @@ When you start the Altair emulator, by default the [CP/M operating system](#intr
 
 The following image is of the web terminal command prompt.
 
-![The following image is of the web terminal command prompt](media/web-terminal.png)
+![The following image is of the web terminal command prompt](media/web_terminal.png)
 
 ## Introduction to CP/M
 
