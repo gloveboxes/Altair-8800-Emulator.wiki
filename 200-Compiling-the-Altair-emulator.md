@@ -8,7 +8,6 @@ For Docker users go to the [Docker section](#Altair-and-Docker-users), otherwise
 
 1. Install Visual Studio Code.
 1. Install the required libraries.
-1. Install and configure Mosquitto MQTT broker.
 1. Clone the Altair emulator repository.
 1. Build the Altair emulator project.
 
@@ -26,7 +25,6 @@ The Altair project requires the following packages:
 1. [libuv](http://docs.libuv.org/en/v1.x/design.html) event loop library.
 1. SSL Development.
 1. [OSSP uuid](http://www.ossp.org/pkg/lib/uuid/)
-1. [Mosquitto](https://mosquitto.org/) MQTT broker.
 1. C compiler and debugging tools.
 
 ## Windows Subsystem for Linux users

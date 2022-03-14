@@ -100,13 +100,13 @@ If you followed the [Software set up](./02-Software-set-up#Altair-and-Docker-use
 #### Prebuilt pulled image
 
 ```bash
-docker run -it -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm glovebox/altair8800:latest
+docker run -it -p 8081:8081 -p 8082:8082 --env-file altair.env --name altair8800 --rm glovebox/altair8800:latest
 ```
 
 Raspberry Pi with Pi Sense HAT
 
 ```bash
-docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --name glovebox/altair8800 --rm altair8800:latest
+docker run -it --privileged -p 8081:8081 -p 8082:8082 --env-file altair.env --name glovebox/altair8800 --rm altair8800:latest
 ```
 
 #### Built from source docker image
@@ -114,13 +114,13 @@ docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --na
 1. Start the Altair docker image in interactive mode to test everything starts correctly.
 
     ```bash
-    docker run -it -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm altair8800:latest
+    docker run -it -p 8081:8081 -p 8082:8082 --env-file altair.env --name altair8800 --rm altair8800:latest
     ```
 
     For example.
 
     ```bash
-    docker run -it -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm altair8800:latest
+    docker run -it -p 8081:8081 -p 8082:8082 --env-file altair.env --name altair8800 --rm altair8800:latest
     ```
 
 1. Check the Docker interactive terminal output for any error messages.
@@ -134,7 +134,7 @@ docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --na
 1. Start the Altair docker image as a background/daemon container.
 
     ```bash
-    docker run -d -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800  altair8800:latest
+    docker run -d -p 8081:8081 -p 8082:8082 --env-file altair.env --name altair8800  altair8800:latest
     ```
 
 1. For Raspberry Pi Docker users with a Raspberry Pi Sense Hat
@@ -142,13 +142,13 @@ docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --na
     To access the underlying hardware on a Raspberry Pi you need to run the Docker container in privileged mode.
 
     ```bash
-    docker run -it --privileged -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 --rm altair8800:latest
+    docker run -it --privileged -p 8081:8081 -p 8082:8082 --env-file altair.env --name altair8800 --rm altair8800:latest
     ```
 
 1. Map in the CopyX folder
 
     ```bash
-    docker run -d --restart always -v $(pwd)/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8080:8080 --env-file altair.env --name altair8800 glovebox/altair8800:latest
+    docker run -d --restart always -v $(pwd)/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8082:8082 --env-file altair.env --name altair8800 glovebox/altair8800:latest
     ```
 
 1. Skip to the [Start the Altair Web Terminal](#Start-the-Altair-Web-Terminal) section.
@@ -200,7 +200,7 @@ tbc...
 1. Open the Altair Web Terminal.
 
     1. Open your web browser.
-    1. Navigate to http://localhost:8081/app.html. The Web terminal page will look similar to the following image.
+    1. Navigate to http://localhost:8081/terminal.html. The Web terminal page will look similar to the following image.
 
     ![The image shows the Altair web terminal](media/web_terminal.png)
 
