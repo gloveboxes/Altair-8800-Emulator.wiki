@@ -60,6 +60,7 @@ You could save and load applications from a paper tape reader connected to the A
 
 Starting from the bottom left and moving up and then to the right.
 
+- **POSIX Compatible OS:**. The Altair 8800 emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems, including Linux, macOS, [Windows WSL 2](https://docs.microsoft.com/windows/wsl), and Raspberry Pi OS.
 - **WebSocket & Azure IoT C:** These communication libraries connect the Altair emulator to the web terminal and cloud services. The Altair terminal IO messages are routed over [WebSockets](https://en.wikipedia.org/wiki/WebSocket), and the Azure IoT C SDK connects the Altair to Azure IoT Central.
 - **libuv library:** The Altair coordinates activities on the main thread using the [uvlib](http://docs.libuv.org/en/v1.x/index.html) library event loop services.
 - **EdgeDevX:** This library simplifies access to Azure IoT services, provides event-timer services, along with several useful utilities.
