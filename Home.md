@@ -88,40 +88,90 @@ The Altair emulator uses Intel 8080 IO ports to provide application time service
 
 ### Output ports
 
-| Port | Description |
-|------|-------------|
-| 30   | Set timer period |
-| 31   | Publish JSON to IoT Hub/Central (Max 256 characters) (Note 3) |
-| 32   | Publish weather and pollution data to IoT Hub/Central (Note 3) |
+The following tables shows output port numbers and port data values. Typically, calling an output port will load data to be read via an input port.
+
+#### Utility ports
+
+| Port | Data  | Loads |
+|------|-------|:---------|
+| 30   | 0-255 | Set timer period in seconds |
+| 33   | ASCII | CopyX filename |
+| 41   | 0     | System tick count |
+| 42   | 0     | Current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date and time |
+| 43   | 0     | Current local date and time |
+| 44   | 0     | Random number seed between -32000 and 32000 |
+
+#### Weather ports
+
+| Port | Data | Loads |
+|------|------|:---------|
+| 34   | 0    | "Celsius" |
+| 34   | 1    | "Millibar" |
+| 34   | 2    | "Humidity %" |
+| 34   | 3    | "Wind km/h" |
+| 34   | 4    | "Wind degrees" |
+| 34   | 5    | "Observation" |
+| 35   | 0    | Temperature (Note 1) |
+| 35   | 1    | Pressure (Note 1) |
+| 35   | 2    | Relative humidity (Note 1) |
+| 35   | 3    | Wind speed (Note 1) |
+| 35   | 4    | Wind direction (Note 1) |
+| 35   | 5    | Weather observation (Note 1) |
+
+#### Location ports
+
+| Port | Data | Loads |
+|------|------|:---------|
+| 36   | 0    | "Latitude" |
+| 36   | 1    | "Longitude" |
+| 36   | 2    | "Longitude" |
+| 36   | 3    | "City" |
+| 37   | 0    | Latitude (Note 2) |
+| 37   | 1    | Longitude (Note 2) |
+| 37   | 2    | Country name (Note 2) |
+| 37   | 3    | City name (Note 2) |
+
+#### Pollution ports
+
+| Port | Data | Loads |
+|------|------|:---------|
+| 38   | 0    | "AQI(CAQI)" |
+| 38   | 1    | "CO" |
+| 38   | 2    | "NO" |
+| 38   | 3    | "NO2" |
+| 38   | 4    | "O3" |
+| 38   | 5    | "SO2" |
+| 38   | 6    | "NH3" |
+| 38   | 7    | "PM2.5" |
+| 38   | 8    | "PM1.0" |
+| 39   | 0    | Air quality index (Note 1) |
+| 39   | 1    | Carbon monoxide level (Note 1) |
+| 39   | 2    | Nitrogen monoxide level (Note 1) |
+| 39   | 3    | Nitrogen dioxide level (Note 1) |
+| 39   | 4    | Ozone level (Note 1) |
+| 39   | 5    | Sulphur dioxide level (Note 1) |
+| 39   | 6    | Ammonia level (Note 1) |
+| 39   | 7    | Particulate matter 2.5 level (Note 1) |
+| 39   | 8    | Particulate matter 1.0 level (Note 1) |
+
+#### Publish to Azure IoT ports
+
+| Port | Data  | Loads |
+|------|-------|:---------|
+| 31   | ASCII | Publish JSON to IoT Hub/Central (Max 256 characters) (Note 3) |
+| 32   | 0 | Publish weather and pollution data to IoT Hub/Central (Note 3) |
 
 ### Input ports
+
+Typically, input ports will read data loaded by an output port.
 
 | Port | Description |
 |------|-------------|
 | 30   | Query timer status. Enabled or expired (true or false) |
-| 41   | Returns the current system tick count |
-| 42   | Returns the current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date and time |
-| 43   | Returns the current local date and time |
-| 44   | Returns random number seeds between -32000 and 32000 |
-| 45   | Returns temperature (Note 1)
-| 46   | Returns pressure (Note 1)
-| 47   | Returns relative humidity (Note 1)
-| 48   | Returns observation (Note 1)
-| 49   | Returns latitude (Note 2)
-| 50   | Returns longitude (Note 2)
-| 53   | Returns wind speed (Note 1)
-| 54   | Returns wind direction (Note 1)
-| 55   | Returns country name (Note 2)
-| 57   | Returns city name (Note 2)
-| 60   | Returns air quality index (Note 1)
-| 61   | Returns carbon monoxide level (Note 1)
-| 62   | Returns nitrogen monoxide level (Note 1)
-| 63   | Returns nitrogen dioxide level (Note 1)
-| 64   | Returns ozone level (Note 1)
-| 65   | Returns sulphur dioxide level (Note 1)
-| 66   | Returns ammonia level (Note 1)
-| 67   | Returns particulate matter 2.5 level (Note 1)
-| 68   | Returns particulate matter 1.0 level (Note 1)
+| 31   | Query publish json pending status. Enabled or expired (true or false) |
+| 32   | Query publish weather pending status. Enabled or expired (true or false) |
+| 33   | Read CopyX file stream |
+| 200  | Read loaded byte stream |
 
 **Notes.**
 
