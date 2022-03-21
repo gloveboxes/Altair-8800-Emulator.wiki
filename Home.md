@@ -220,3 +220,23 @@ The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer
 1100 WAIT 30, 1, 1
 1200 RETURN
 ```
+
+The following BASIC code demonstrates the use of Intel 8080 output port 35 to load the current temperature, and input port to read the temperature. This is a snippet of the WEATHER.BAS sample included on drive A: of the Altair emulator.
+
+```BASIC
+500 PORT = 34 : REM Set the output port number
+510 PDATA = 0 : REM Set the port data value to 0 for temperature
+520 GOSUB 4800 : REM Loads the temperature and then reads the temperature string
+530 PRINT RSTRING$
+540 END
+
+4800 REM SUBROUTINE READS STRING DATA FROM PORT UNTIL NULL CHARACTER
+4900 OUT PORT, PDATA
+5000 RSTRING$ = ""
+5100 C=INP(200) : REM Read the temperature character by character until NULL returned
+5200 IF C = 0 THEN RETURN
+5300 RSTRING$ = RSTRING$ + CHR$(C)
+5400 GOTO 5100
+
+
+```
