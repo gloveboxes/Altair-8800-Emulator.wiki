@@ -96,7 +96,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 #### Utility ports
 
-| Port | Data  | Loads |
+| Port | Port data  | Loads |
 |------|-------|:---------|
 | 30   | 0-255 | Set timer period in seconds |
 | 33   | ASCII | CopyX filename |
@@ -107,7 +107,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 #### Weather ports
 
-| Port | Data | Loads |
+| Port | Port data | Loads |
 |------|------|:---------|
 | 34   | 0    | "Celsius" |
 | 34   | 1    | "Millibar" |
@@ -124,7 +124,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 #### Location ports
 
-| Port | Data | Loads |
+| Port | Port data | Loads |
 |------|------|:---------|
 | 36   | 0    | "Latitude" |
 | 36   | 1    | "Longitude" |
@@ -137,7 +137,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 #### Pollution ports
 
-| Port | Data | Loads |
+| Port | Port data | Loads |
 |------|------|:---------|
 | 38   | 0    | "AQI(CAQI)" |
 | 38   | 1    | "CO" |
@@ -160,7 +160,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 #### Publish to Azure IoT ports
 
-| Port | Data  | Loads |
+| Port | Port data  | Loads |
 |------|-------|:---------|
 | 31   | ASCII | Publish JSON to IoT Hub/Central (Max 256 characters) (Note 3) |
 | 32   | 0 | Publish weather and pollution data to IoT Hub/Central (Note 3) |
