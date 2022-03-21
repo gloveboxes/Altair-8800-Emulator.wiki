@@ -86,8 +86,9 @@ The Intel 8080 CPU can address up to 256 input ports and 256 output ports; allow
 
 The Altair emulator uses Intel 8080 IO ports to provide time services, true random numbers, and access to cloud services.
 
-- Intel 8080 IO ports can be accessed from BASIC, C, Assembly programming languages, and directly using Intel opcodes. See [Using Intel 8080 Input Output ports](#using-intel-8080-input-output-ports).
-- The Intel 8080 software-enabled IO ports are defined in the *io_ports.c* file.
+- You can access Intel 8080 IO ports from BASIC, C, Assembly programming languages, and directly using Intel 8080 opcodes. See [Using Intel 8080 Input Output ports](#using-intel-8080-input-output-ports).
+- The Intel 8080 software-enabled IO ports are implemented in the *io_ports.c* file.
+- You can extend the Altair 8800 by adding additional IO port functions, for example, integrating machine learning capabilities.
 
 ### Output ports
 
