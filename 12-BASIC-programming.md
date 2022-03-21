@@ -2,7 +2,7 @@
 
 Bill Gates and Paul Allen wrote [Altair BASIC](https://en.wikipedia.org/wiki/Altair_BASIC?azure-portal=true). It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs by using a high-level programming language.
 
-For more information on Microsoft BASIC, see the [Microsoft BASIC-80 reference manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Microsoft_BASIC-80.pdf?azure-portal=true).
+For more information on Microsoft BASIC, see the [Microsoft BASIC-80 reference manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/AA-P226A-TV_BASIC-80_Reference_Manual_VT180_V5.21_1981.pdf?azure-portal=true).
 
 In the following exercise, you'll learn how to start Altair BASIC and write your first Altair BASIC application.
 
