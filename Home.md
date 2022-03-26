@@ -165,6 +165,14 @@ The following tables shows output port numbers and port data values. Typically, 
 | 31   | ASCII | Publish JSON to IoT Hub/Central (Max 256 characters) (Note 3) |
 | 32   | 0 | Publish weather and pollution data to IoT Hub/Central (Note 3) |
 
+#### Azure Sphere specific ports
+
+| Port | Port data  | Loads |
+|------|-------|:---------|
+| 60   | 1 or 0 | Turn Red LED on or off | 
+| 61   | 1 or 0 | Turn Green LED on or off |
+| 62   | 1 or 0 | Turn Blue LED on or off |
+
 ### Input ports
 
 Typically, input ports will read data loaded by an output port.
