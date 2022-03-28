@@ -73,7 +73,7 @@ The following steps use the Word-Master text editor to edit a file. Refer to [Ge
 
 ### The SLEEP.ASM example
 
-The SLEEP.ASM example uses Intel 8080 input and output port instructions. The *SLEEP.ASM* application sets a sleep period of 2 seconds using output port 30, and then waits on input port 30 for the delay period to expire. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
+The SLEEP.ASM example uses Intel 8080 input and output port instructions. The *SLEEP.ASM* application sets a sleep period of 2 seconds using output port 30, waits on input port 30 for the delay period to expire, and then publishes weather data to Azure IoT Central. For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
 1. List the *SLEEP.ASM* file
 
