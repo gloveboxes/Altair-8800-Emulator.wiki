@@ -6,7 +6,10 @@ The following text is an exert from the [Assembly language](https://en.wikipedia
 
 ## Intel 8080 Assembly Language Programming Manual
 
-For more information, refer to the [Intel 8080 Assembly Language Programming Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/8080asm.pdf)
+For more information, refer to:
+
+- [Intel 8080 Assembly Language Programming Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/8080asm.pdf)
+- [CP/M Assembler](http://www.gaby.de/cpm/manuals/archive/cpm22htm/ch3.htm)
 
 ## Assemble assembly applications
 
