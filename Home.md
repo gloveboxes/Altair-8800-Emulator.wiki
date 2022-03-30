@@ -182,8 +182,9 @@ Typically, input ports will read data loaded by an output port.
 | 30   | Query timer status. Enabled or expired (true or false) |
 | 31   | Query publish json pending status. Enabled or expired (true or false) |
 | 32   | Query publish weather pending status. Enabled or expired (true or false) |
-| 33   | Read CopyX file stream |
+| 33   | CopyX end-of-file (true or false) |
 | 200  | Read loaded byte stream |
+| 201  | Read CopyX file stream |
 
 **Notes.**
 
