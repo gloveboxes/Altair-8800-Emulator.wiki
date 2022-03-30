@@ -16,6 +16,10 @@ CP/M originally stood for Control Program/Monitor. Later, CP/M became known as C
 
 The first version was single-tasking on 8-bit processors with support for up to 64 kilobytes of memory. Later versions of CP/M added multiple-user variations and were migrated to 16-bit processors.
 
+## Digital Research CP/M Operating System Manual
+
+You will find a wealth of information about CP/M, including compilers, assemblers, debuggers and more in the [Digital Research CP/M Operating System Manual](http://www.gaby.de/cpm/manuals/archive/cpm22htm/)
+
 ## Programming the Altair emulator
 
 From CP/M, you can program the Altair emulator using Microsoft BASIC, BD Software C, the Intel Assembler and Linker, and the Microsoft MACRO-80 Assembler.
