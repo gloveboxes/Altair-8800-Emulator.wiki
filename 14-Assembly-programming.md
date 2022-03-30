@@ -10,6 +10,7 @@ For more information, refer to:
 
 - [Intel 8080 Assembly Language Programming Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/8080asm.pdf)
 - [CP/M Assembler](http://www.gaby.de/cpm/manuals/archive/cpm22htm/ch3.htm)
+- [CP/M Dynamic Debugging Tool](http://www.gaby.de/cpm/manuals/archive/cpm22htm/ch4.htm)
 - [CP/M 2 System Interface](http://www.gaby.de/cpm/manuals/archive/cpm22htm/ch5.htm)
 
 ## Assemble assembly applications
