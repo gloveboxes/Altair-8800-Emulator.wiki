@@ -172,6 +172,8 @@ The following tables shows output port numbers and port data values. Typically, 
 | 60   | 1 or 0 | Turn Red LED on or off | 
 | 61   | 1 or 0 | Turn Green LED on or off |
 | 62   | 1 or 0 | Turn Blue LED on or off |
+| 63   | 0      | Loads onboard temperature |
+| 64   | 0      | Loads onboard pressure |
 
 ### Input ports
 
