@@ -55,6 +55,16 @@ Run the following command to start the Altair emulator. This will map the CopyX 
 docker run -e TZ=Australia/Sydney -d -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
 ```
 
+### Disable Raspberry Pi WiFi power management
+
+If you are running the Altair emulator on a Raspberry Pi it is recommended to disable WiFi Power management to improve network stability.
+
+```bash
+sudo iwconfig wlan0 power off
+```
+
+To disable power management on reboot, refer to [preventing the WiFi module from going to sleep](https://www.heelpbook.net/2021/raspberry-pi-4-preventing-wifi-module-to-go-to-sleep-mode/).
+
 ### Raspberry Pi with Pi Sense HAT users
 
 If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  These commands will:
