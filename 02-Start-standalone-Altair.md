@@ -57,7 +57,7 @@ docker run -e TZ=Australia/Sydney -d -v ~/CopyX:/Altair8800/AltairHL_emulator/Co
 
 ### Disable Raspberry Pi WiFi power management
 
-If you are running the Altair emulator on a Raspberry Pi it is recommended to disable WiFi Power management to improve network stability.
+If you are running the Altair emulator on a Raspberry Pi, then disable WiFi Power management to improve network stability.
 
 ```bash
 sudo iwconfig wlan0 power off
