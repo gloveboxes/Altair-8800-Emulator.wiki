@@ -2,7 +2,7 @@
 
 The easiest way to run the Altair 8800 emulator is with Docker. You need to install Docker on your Linux, macOS, Windows, or Raspberry Pi computer.
 
-If you prefer, you can compile the Altair code from the source code and run it as a native application on your computer. For more information, refer to [Compiling the Altair emulator](./30-Compiling-the-Altair-emulator.md).
+If you prefer, you can compile the Altair code from the source code and run it as a native application on your computer. For more information, refer to [Compiling the Altair emulator](30-Compiling-the-Altair-emulator).
 
 ## Install Docker
 
