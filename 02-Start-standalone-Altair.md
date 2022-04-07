@@ -33,16 +33,6 @@ Install Docker on your computer.
 
 The Docker Altair image runs on 64 bit Linux, macOS, Windows, and Raspberry Pi OS. Better still, if you have a Raspberry Pi and a Pi Sense HAT the Altair 8800 front panel address and data bus LEDs will be displayed on the Pi Sense HAT 8x8 LED panel. The address and data bus LEDs give you a visual indication of the state of the Intel 8080 CPU.
 
-## Create a CopyX folder
-
-The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. Word-Master was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembly, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program. For more information about the CopyX app, refer to [Copying files to the Altair emulator](#copying-files-to-the-altair-emulator).
-
-Create a CopyX folder on the computer you plan to run the Altair emulator Docker image. From a command prompt, run the following command.
-
-```bash
-mkdir -p ~/CopyX
-```
-
 ## Start the Altair Docker image
 
 There are two Altair Docker images. The first is for general use on 64-bit [Linux, macOS, Windows and Raspberry Pi operating systems](#general-linux-macos-windows-and-raspberry-pi-users). The second image is for a Raspberry Pi running [Raspberry Pi OS with a Pi Sense HAT](#raspberry-pi-with-pi-sense-hat-users). Be sure to run the Docker image that matches your system.
@@ -52,10 +42,10 @@ There are two Altair Docker images. The first is for general use on 64-bit [Linu
 Run the following command to start the Altair emulator. This will map the CopyX folder into the Altair 8800 emulator container and map the ports for the web terminal. Replace the Australia/Sydney time zone with your local time zone.
 
 ```bash
-docker run -e TZ=Australia/Sydney -d -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
+docker run -e TZ=Australia/Sydney -d -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
 ```
 
-### Disable Raspberry Pi WiFi power management
+<!-- ### Disable Raspberry Pi WiFi power management
 
 If you are running the Altair emulator on a Raspberry Pi, then disable WiFi Power management to improve network stability.
 
@@ -63,7 +53,7 @@ If you are running the Altair emulator on a Raspberry Pi, then disable WiFi Powe
 sudo iwconfig wlan0 power off
 ```
 
-To disable power management on reboot, refer to [preventing the WiFi module from going to sleep](https://www.heelpbook.net/2021/raspberry-pi-4-preventing-wifi-module-to-go-to-sleep-mode/).
+To disable power management on reboot, refer to [preventing the WiFi module from going to sleep](https://www.heelpbook.net/2021/raspberry-pi-4-preventing-wifi-module-to-go-to-sleep-mode/). -->
 
 ### Raspberry Pi with Pi Sense HAT users
 
@@ -83,16 +73,17 @@ sudo raspi-config nonint do_i2c 0
 From the command prompt, run the following command to download and run the Docker image with Pi Sense HAT support. Replace the Australia/Sydney time zone with your local time zone.
 
 ```bash
-docker run -e TZ=Australia/Sydney -d --privileged -v ~/CopyX:/Altair8800/AltairHL_emulator/CopyX -p 8081:8081 -p 8082:8082 --name altair8800 --rm glovebox/altair8800-pisense:latest
+docker run -e TZ=Australia/Sydney -d --privileged -p 8082:8082 --name altair8800 --rm glovebox/altair8800-pisense:latest
 ```
 
 ## Open the Web Terminal
 
 Open the Web Terminal to access the Altair emulator. Follow these steps.
 
-1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal) and the CP/M operating system.
-1. From your web browser open the following link [localhost:8081/terminal.html](http://localhost:8081/terminal.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname in the URL, eg [raspberrypi:8081/terminal.html](http://raspberrypi:8081/terminal.html)
-1. Press the Enter key and you will be greeted by the CP/M command prompt.
+1. Familiarize yourself with the [Web Terminal](01-introduction-to-the-Web-Terminal.md) and the CP/M operating system.
+1. From your web browser open the following link [http://aterminal.z8.web.core.windows.net/](http://aterminal.z8.web.core.windows.net/) to start the Web Terminal.
+1. Enter the Altair hostname or IP Address in the textbox and select **Connect**. If you are running the Altair on your local computer, then the hostname will be **localhost**. Otherwise enter the hostname of IP address of the system running the Altair emulator.
+1. Once connected, you will be greeted by the CP/M command prompt.
 
     ![The image shows the web terminal](./media/web_terminal.png)
 
@@ -123,13 +114,3 @@ Use the following command to delete the Altair Docker container.
 ```bash
 docker container rm altair8800
 ```
-
-## Copying files to the Altair emulator
-
-1. Create a file in the ~/CopyX folder and save the file. The filename **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for filenames. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem. The CP/M filesystem limits filenames to eight characters, followed by a three-character extension, for example, FILENAME.TXT.
-
-1. From the Altair web terminal command prompt run the following CP/M command.
-
-    ```cpm
-    a:copyx YOUR_FILE_NAME
-    ```
