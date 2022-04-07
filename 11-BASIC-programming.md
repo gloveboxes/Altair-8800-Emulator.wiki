@@ -71,6 +71,7 @@ You can learn more about BASIC from the following BASIC applications included wi
 ## Use Intel 8080 input and output ports
 
 The BASIC language has support for Intel 8080 CPU input and output ports instructions. The TIME.BAS application:
+
 - gets the system tick count from port 41
 - gets the UTC date and time from port 42
 - gets the local date and time from port 43
