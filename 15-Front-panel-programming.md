@@ -219,5 +219,4 @@ The trace command disassembles while executing the next 20 instructions from the
     Trace: Address bus: 1110011100110000 (0xe730), Data bus 11110100 (0xf4)
     ```
 
-1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer. Depending on what you have been changing in memory, you may need to [restart CP/M](./11-Restarting-the-operating-system).
-
+1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer. Depending on what you have been changing in memory, you may need to [reboot CP/M](10-Rebooting-the-Altair).
