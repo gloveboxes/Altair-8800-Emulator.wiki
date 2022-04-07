@@ -66,7 +66,7 @@ To load and run one of them:
 
 1. Run the application by using the following command:
 
-   ```text
+   ```basic
    run
    ```
 
