@@ -17,7 +17,7 @@ Programming the Altair emulator with the virtual front panel is best experienced
 
 To access the virtual front panel, you must be connected to the Altair emulator via the web terminal.
 
-> In the following procedure, you're directly setting memory addresses. You'll might overwrite something important and crash the Altair emulator. If this happens, just [reset the Altair](./11-Resetting-the-Altair) and experiment again.
+> In the following procedure, you're directly setting memory addresses. You'll might overwrite something important and crash the Altair emulator. If this happens, just [reboot the Altair](10-Rebooting-the-Altair) and experiment again.
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
 1. You can enter binary strings to represent the switches on a real Altair front panel. For example, if you type **0000000011110000** and then select the **Enter** key, you set 12 switches off and 4 switches on.
