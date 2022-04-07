@@ -8,7 +8,7 @@ You can copy files to the Altair filesystem from a web server. The easiest way t
 
 Follow these steps to copy files to the Altair filesystem.
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/download).
+1. Install [Visual Studio Code](https://code.visualstudio.com/).
 1. Install the [Visual Code Live Server (Five Server) extension](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
 1. Create a **CopyX** folder on your computer. This folder will contain the files to be copied to the Altair emulator filesystem.
 1. Open the **CopyX** folder with Visual Studio Code
