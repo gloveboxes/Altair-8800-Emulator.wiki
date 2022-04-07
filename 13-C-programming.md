@@ -94,7 +94,7 @@ Follow these steps to list, compile, link, and run the *HW.C* file:
 
 ## Editing hw.c with Word-Master
 
-The following steps use the Word-Master text editor to edit a file. It's highly recommended to [edit files with Visual Studio Code](12-Editing-files) and then copy the file to the Altair filesystem using the CP/M copyx command.
+The following steps use the [Word-Master text editor](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Word-Master_Manual.pdf) to edit a file. It's highly recommended to [edit files with Visual Studio Code](12-Editing-files) and then copy the file to the Altair filesystem using the CP/M CopyX command.
 
 1. Edit the *hw.c* file with Word-Master:
 
