@@ -1,15 +1,15 @@
 # Altair BASIC programming
 
-Altair BASIC was the first high-level programing language for the Altair 8800. For more information about Altair BASIC, see the [Altair BASIC reference manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/MITS_Altair8800Basic4.1Reference_April1977.pdf).
+Bill Gates and Paul Allen wrote [Altair BASIC](https://en.wikipedia.org/wiki/Altair_BASIC?azure-portal=true). It was Microsoft's first product. At the time, Altair BASIC was a huge step forward because it allowed people to write programs by using a high-level programming language. For more information about Altair BASIC, see the [Altair BASIC reference manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/MITS_Altair8800Basic4.1Reference_April1977.pdf).
 
-By default Altair emulator boots CP/M. CP/M is more flexible and you can save files. Warning, you can't save files from Altair BASIC.
+By default Altair emulator boots CP/M. CP/M is more flexible and you can save files. That said, it's fun to fire up software from yesteryear, just keep in mind that you can't save Altair BASIC applications.
 
 ## Boot Altair BASIC
 
 To load Altair BASIC, follow these instructions.
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
-1. Type **ab**, followed by <kbd>Enter</kbd> to boot Altair BASIC.
+1. Type **basic**, followed by <kbd>Enter</kbd> to boot Altair BASIC.
 1. You will be prompted for the following information:
 
     * **MEMORY SIZE?**: Select the Enter key to accept the default.
@@ -40,9 +40,9 @@ To load Altair BASIC, follow these instructions.
 
 As you work with Altair BASIC, you'll likely use these commands often:
 
-* `list`
-* `new`
-* `load`
+- `list`
+- `new`
+- `loadx`
 
 Also remember that you can use the **Ctrl+C** keyboard shortcut to stop a program.
 
