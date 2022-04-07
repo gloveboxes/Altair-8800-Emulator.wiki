@@ -92,11 +92,9 @@ Follow these steps to list, compile, link, and run the *HW.C* file:
 
 1. Stop the *hw* application by selecting **Ctrl+C**.
 
-## Editing hw.c
+## Editing hw.c with Word-Master
 
-The following steps use the Word-Master text editor to edit a file. Refer to [Get started with the Word-Master text editor](#get-started-with-the-Word-Master-text-editor) for more information on using Word-Master.
-
-It's highly recommended to edit files with Visual Studio Code and then copy the file to the Altair filesystem using the CP/M copyx command.
+The following steps use the Word-Master text editor to edit a file. It's highly recommended to [edit files with Visual Studio Code](12-Editing-files) and then copy the file to the Altair filesystem using the CP/M copyx command.
 
 1. Edit the *hw.c* file with Word-Master:
 
