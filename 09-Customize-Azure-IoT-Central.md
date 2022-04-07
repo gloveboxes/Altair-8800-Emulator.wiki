@@ -10,10 +10,6 @@ In this exercise, you will be customizing Azure IoT Central to display the data 
 
     It might take a minute or two for the Altair emulator device to register in the devices section of Azure IoT Central.
 
-## Open the Azure IoT Central web portal
-
-1. Go to [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true).
-
 ## Customize the Climate monitor template
 
 The Altair emulator supports [IoT Plug and Play](https://docs.microsoft.com/azure/iot-develop/overview-iot-plug-and-play). When the Altair emulator connects to Azure IoT Central, the Climate Monitor Plug and Play model is loaded from the public repository of models. Default views are created for the Climate Monitor model. These default views are a great starting point, but they need customization along with some new views.
