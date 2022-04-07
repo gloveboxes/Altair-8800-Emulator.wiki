@@ -72,7 +72,8 @@ docker run -d --env-file ~/altair.env --privileged -p 8081:8081 -p 8082:8082 --n
 Open the Web Terminal to access the Altair emulator. Follow these steps.
 
 1. Familiarize yourself with the [Web Terminal](./01-introduction-to-the-Web-Terminal) and the CP/M operating system.
-1. From your web browser open the following link [localhost:8081/terminal.html](http://localhost:8081/terminal.html). Note, if you are running the Altair emulator on a remote device such as a Raspberry Pi, then open the web terminal specifying the device hostname in the URL, eg [raspberrypi:8081/terminal.html](http://raspberrypi:8081/terminal.html)
-1. Press the Enter key and you will be greeted by the CP/M command prompt.
+1. From your web browser open the following link [http://aterminal.z8.web.core.windows.net/](http://aterminal.z8.web.core.windows.net/) to start the Web Terminal.
+1. Enter the Altair hostname or IP Address in the textbox and select **Connect**. If you are running the Altair on your local computer, then the hostname will be **localhost**. Otherwise enter the hostname of IP address of the system running the Altair emulator.
+1. Once connected, you will be greeted by the CP/M command prompt.
 
     ![The image shows the web terminal](./media/web_terminal.png)
