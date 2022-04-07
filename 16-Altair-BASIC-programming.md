@@ -40,10 +40,10 @@ To load Altair BASIC, follow these instructions.
 
 As you work with Altair BASIC, you'll likely use these commands often:
 
-- **loadx** Loads a sample application into MBASIC memory
-- **list** Lists/displays application code
-- **run** Runs the loaded application
-- **new** Clears/deletes the current application from MBASIC memory
+* **loadx** : Loads a sample application into MBASIC memory
+* **list** : Lists/displays application code
+* **run** : Runs the loaded application
+* **new** : Clears/deletes the current application from MBASIC memory
 
 Also remember that you can use the **Ctrl+C** keyboard shortcut to stop a program.
 
