@@ -6,14 +6,16 @@ In the following exercise, you'll learn how to write your first Microsoft BASIC 
 
 ## Connect to the web terminal
 
-1. Switch back to the web terminal in your web browser.
-1. The Altair emulator might have started running before you connected to the web terminal. If so, press the <kbd>Enter</kbd> key and the CP/M `>` prompt will appear in the web terminal.
+
+
 
 ## Get started with Microsoft BASIC-80
 
 Microsoft BASIC-80 is included on drive A.
 
-1. To start Microsoft BASIC, from the CP/M command prompt, enter:
+1. Switch back to the web terminal in your web browser.
+
+1. From the CP/M command prompt, run the following command to start Microsoft BASIC.
 
     ```bash
     mbasic
@@ -38,7 +40,7 @@ Microsoft BASIC-80 is included on drive A.
 1. Save your program to disk:
 
     ```basic
-    save "B:TEST.BAS"
+    save "TEST.BAS"
     ```
 
     > Name all files using **CAPITAL LETTERS**.
@@ -46,13 +48,19 @@ Microsoft BASIC-80 is included on drive A.
 1. Load your program from disk:
 
     ```basic
-    load "B:TEST.BAS"
+    load "TEST.BAS"
     ```
 
 1. Quit BASIC:
 
     ```basic
     system
+    ```
+
+1. Run the following command to start your BASIC application from the CP/M command prompt.
+
+    ```cpm
+    mbasic test
     ```
 
 You can learn more about BASIC from the following BASIC applications included with the Altair emulator:
