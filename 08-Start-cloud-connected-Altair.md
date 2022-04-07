@@ -1,6 +1,6 @@
 # Configure and start the cloud-connected Altair docker image
 
-The following steps assume you have followed the [Start standalone Altair](./02-Start-standalone-Altair.md) guide and you are currently running the Altair Docker image in standalone mode.
+The following steps assume you have followed the [Start standalone Altair](./02-Start-standalone-Altair) guide and you are currently running the Altair Docker image in standalone mode.
 
 ## Stop the Altair docker container
 
