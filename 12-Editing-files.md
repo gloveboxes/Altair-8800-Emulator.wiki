@@ -1,22 +1,88 @@
 # Edit files
 
-The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. Word-Master was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembly, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program. For more information about the CopyX app, refer to [Copying files to the Altair emulator](#copying-files-to-the-altair-emulator).
-
+The Altair emulator includes the [MicroPro Word-Master](https://wiki.polaire.nl/lib/exe/fetch.php?media=micropro_wordmaster.pdf) text editor for editing documents and source code. Word-Master was advanced for its day, but by today's standards, not the most user-friendly. It's easier to edit files including Assembly, C, and BASIC code on your computer using [Visual Studio Code](https://code.visualstudio.com/), and then copy the file to the Altair filesystem using the CP/M CopyX program.
 
 ## Copying files to the Altair emulator
 
-1. Create a file in the ~/CopyX folder and save the file. The filename **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for filenames. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem. The CP/M filesystem limits filenames to eight characters, followed by a three-character extension, for example, FILENAME.TXT.
+You can copy files to the Altair filesystem from a web server. The easiest way to serve files is with Visual Studio Code and the [Visual Code Live Server (Five Server) extension](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer). The beauty of using Visual Studio Code is you can both edit files and web share the files with the Altair emulator.
 
-1. From the Altair web terminal command prompt run the following CP/M command.
+Follow these steps to copy files to the Altair filesystem.
 
-    ```cpm
-    a:copyx YOUR_FILE_NAME
+1. Install [Visual Studio Code](https://code.visualstudio.com/download).
+1. Install the [Visual Code Live Server (Five Server) extension](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
+1. Create a **CopyX** folder on your computer. This folder will contain the files to be copied to the Altair emulator filesystem.
+1. Open the **CopyX** folder with Visual Studio Code
+1. From Visual Studio Code, create a file named **HELLO.BAS** in the **CopyX** folder.
+    > Note. The filename **MUST** be all **CAPITAL LETTERS**. The Altair CP/M filesystem uses all CAPITAL LETTERS for filenames. If you don't name the file with capital letters the file will not be found or copied to the Altair filesystem. The CP/M filesystem limits filenames to eight characters, followed by a three-character extension, for example, FILENAME.TXT.
+1. Copy the following code (including the ending blank line) to HELLO.BAS. Note that BASIC applications need to end with a blank line.
+
+    ```basic
+    10 print "Hello, world!"
+
     ```
 
+1. Save the **HELLO.BAS** file.
+1. Start the Live Server extension. Select **Go Live** from the Visual Studio taskbar.
+
+    ![The image shows where the Live Share option in on the VS Code taskbar](./media/select-live-share.png)
+
+    The HTTP server starts and lists the local and network addresses for the web server. The following is an example of the addresses listed when you start Live Share.
+
+    ```text
+    Five Server running at:
+    > Local:    http://localhost:5555
+    > Network:  http://192.168.1.209:5555
+    > Network:  http://10.211.55.2:5555
+    > Network:  http://10.37.129.2:5555
+    ```
+
+    If you are running the Altair emulator on your desktop computer, then use the **Local** address. If you are running the Altair emulator on a remote computer, then use the **Network** address that corresponds to your network subnet. Your network subnet will likely start with **192.168.1**.
+
+## Configure the Altair emulator CopyXUrl web server URL
+
+Follow these steps to configure the Altair emulator CopyX web server URL.
+
+1. Stop the Altair Docker container. From a terminal window, run the following command.
+
+    ```bash
+    docker stop altair8800
+    ```
+
+1. Open the **~/altair.env** file. Use your preferred text editor, on a Raspberry Pi, use **nano** to edit the file.
+1. Update the **COPYX_URL** key with the IP Address of your Live Share web server. For example:
+
+    ```env
+    ID_SCOPE=
+    DEVICE_ID=
+    DERIVED_KEY=
+    OPEN_WEATHER_MAP_API_KEY=
+    COPYX_URL=http://192.168.1.209:5555
+    TZ=Australia/Sydney
+    ```
+1. Save the **~/altair.env** file.
+1. Start the Altair Docker container.
+1. From the Altair web terminal, connect to the Altair.
+1. From the CP/M command prompt, run the following command:
+
+    ```cpm
+    copyx HELLO.BAS
+    ```
+
+1. From the CP/M command prompt, run the following command to list the contents of the file.
+
+    ```cpm
+    type HELLO.BAS
+    ```
+
+1. From the CP/M command prompt, run the *HELLO.BAS* application.
+
+    ```cpm
+    mbasic hello
+    ```
 
 ## Get started with the Word-Master text editor
 
-It is recommended to use Visual Studio Code and the CP/M **copyx** program to edit files then copy them to the Altair filesystem. But for real retrocomputing diehards, the CP/M disk image includes the Word-Master text editor. To use Word-Master, you must switch the web terminal to character input mode.
+It is recommended to use Visual Studio Code and the CP/M **copyx** program to edit files and then copy them to the Altair filesystem. But for real retrocomputing diehards, the CP/M disk image includes the Word-Master text editor. To use Word-Master, you must switch the web terminal to character input mode.
 
 To switch between line input mode and character input mode, select **Ctrl+L**. When you're finished with Word-Master, switch back to line input mode. Line input mode is a more efficient way for the web terminal to communicate with the Altair emulator.
 
@@ -63,7 +129,7 @@ Cursor Down             ^X   CURSOR DOWN LINE
 
 The COPYX.C application was initially written using the Word-Master text editor. When it was working sufficiently well, the application was further refined using Visual Studio Code. CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem where it was compiled, linked, and tested.
 
-Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from the filesystem of your computer to the Altair's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
+Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from the filesystem of your computer to the Altair emulator's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
 
 ```c
 #include <stdio.h>

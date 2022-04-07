@@ -27,6 +27,7 @@ docker stop altair8800
     DEVICE_ID=
     DERIVED_KEY=
     OPEN_WEATHER_MAP_API_KEY=
+    COPYX_URL=
     TZ=Australia/Sydney
     ```
 
