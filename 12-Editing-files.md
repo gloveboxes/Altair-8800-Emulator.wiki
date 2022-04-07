@@ -58,3 +58,65 @@ Cursor Right            ^D   CURSOR RIGHT CHAR
 Cursor Up               ^E   CURSOR UP LINE
 Cursor Down             ^X   CURSOR DOWN LINE
 ```
+
+## The CopyX application
+
+The COPYX.C application was initially written using the Word-Master text editor. When it was working sufficiently well, the application was further refined using Visual Studio Code. CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem where it was compiled, linked, and tested.
+
+Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from the filesystem of your computer to the Altair's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
+
+```c
+#include <stdio.h>
+
+FILE *fp_output;
+
+main(argc, argv) char **argv;
+{
+    if (argc != 2) {
+        printf("Usage: copyx filename\n");
+        exit();
+    }
+
+    int filename_len;
+    filename_len = strlen(argv[1]);
+
+    /* Filename length max 8 + . + 3 char extension FILENAME.TXT */
+    if (filename_len > 12) {
+        printf("Invalid filename. Too long!\n");
+        exit();
+    }
+
+    if ((fp_output = fopen(argv[1], "w")) == NULL) {
+        printf("Failed to open %s\n", argv[1]);
+        exit();
+    }
+
+    /* Sets the filename to be copied with i8080 port 33 */
+    set_filename(argv[1], filename_len);
+
+    /* copies file byte stream from i8080 port 33 */
+    copy_file();
+
+    fclose(fp_output);
+}
+
+/* Sets the filename to be copied with i8080 port 33 */
+int set_filename(filename, len)
+char *filename; int len;
+{
+    int c;
+    for (c = 0; c < len; c++) {
+        outp(33, filename[c]);
+    }
+    outp(33, 0);
+}
+
+/* copies file byte stream from i8080 port 33 */
+void copy_file()
+{
+    char ch;
+    while ((ch = inp(33)) != 0) {
+        fputc(ch, fp_output);
+    }
+}
+```
