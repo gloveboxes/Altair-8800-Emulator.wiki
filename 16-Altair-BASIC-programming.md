@@ -72,7 +72,7 @@ To load and run one of them:
 
 1. The application starts, and you're prompted to go first:
 
-   ```basic
+   ```text
    *** WELCOME TO TIC-TAC-TOE ***
    > YOU ARE X's <
    DO YOU WANT TO GO FIRST?
