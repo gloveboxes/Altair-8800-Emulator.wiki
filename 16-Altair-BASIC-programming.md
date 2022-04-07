@@ -42,7 +42,9 @@ As you work with Altair BASIC, you'll likely use these commands often:
 
 ```basic
 list
+
 new
+
 loadx
 ```
 
