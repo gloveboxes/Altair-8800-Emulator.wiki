@@ -1,23 +1,24 @@
-# Restart CP/M or Altair Basic
+# Rebooting the Altair 8800
 
-There are two reasons why you might want to restart the Altair operating system.
+There are several reasons why you might want to reboot the Altair operating system.
 
-1. It's possible that you will *crash* the Altair operating system if hack or corrupt memory addresses in RAM. You might corrupt memory programming in Assembly or with the virtual front panel.
-1. You may also want to boot Altair BASIC and try the original BASIC that Bill Gates and Paul Allan wrote.
+1. It's possible that you will *crash* the Altair operating system if hack or corrupt RAM. You might corrupt memory programming in Assembly or with the virtual front panel.
+1. You might have tried to access a drive letter that is not available and the only way to recover is to reboot the Altair.
+1. You want to boot Altair BASIC and run the original Altair BASIC written by Bill Gates and Paul Allan.
 
-You'll be glad to know it's very easy to clear the Altair memory and reload the operating system.
+You'll be glad to know it's very easy to reboot the Altair.
 
-## Boot CP/M
+## Reboot CP/M
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
 1. Type **r** (for Altair RESET), followed by <kbd>Enter</kbd> to boot CP/M.
 
-## Boot Altair BASIC
+## Reboot Altair BASIC
 
 By default the Altair emulator loads CP/M on startup. To load Altair BASIC, follow these instructions.
 
 1. From the web terminal, select **Ctrl+M** to enter the CPU monitor.
-1. Type **ab** (for Altair BASIC), followed by <kbd>Enter</kbd> to boot Altair BASIC.
+1. Type **basic** (for Altair BASIC), followed by <kbd>Enter</kbd> to boot Altair BASIC.
 1. You will be prompted for the following information:
 
     * **MEMORY SIZE?**: Select the Enter key to accept the default.
