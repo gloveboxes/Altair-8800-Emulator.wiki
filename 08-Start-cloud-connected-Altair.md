@@ -39,7 +39,7 @@ There are two Altair Docker images. The first is for general use on 64-bit [Linu
 
 ### General Linux, macOS, Windows, and Raspberry Pi users
 
-Run the following command to start the Altair emulator Docker image. This command will load the environment file, map the CopyX folder into the Altair 8800 emulator container, and map the ports for the web terminal.
+Run the following command to start the Altair emulator Docker image. This command will load the environment file and map the ports for the web terminal.
 
 ```bash
 docker run -d --env-file ~/altair.env -p 8081:8081 -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
@@ -51,7 +51,6 @@ If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  The
 
 - enable I2C hardware access,
 - load the environment file,
-- map the CopyX folder into the Altair 8800 emulator container,
 - map the ports for the web terminal,
 - and enables Docker privileged mode required to access the Raspberry Pi hardware.
 
