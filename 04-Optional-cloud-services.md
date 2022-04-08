@@ -2,7 +2,7 @@
 
 For the best experience, use the following cloud services.
 
-- [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a cloud-based Internet of Things (IoT) application platform. You can chart data, analyze data, create rules, and export data.
+- [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a cloud-based Internet of Things (IoT) application platform. You can report, analyze and export data.
 - [Open Weather Map](https://openweathermap.org/) provides planet-scale weather and pollution data services. Open Weather Map provides free access to weather and pollution data.
 
 ## Cloud service access keys
