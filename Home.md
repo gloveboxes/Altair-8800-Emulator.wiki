@@ -128,12 +128,12 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data | Loads |
 |------|------|:---------|
-| 34   | 0    | "Celsius" |
-| 34   | 1    | "Millibar" |
-| 34   | 2    | "Humidity %" |
-| 34   | 3    | "Wind km/h" |
-| 34   | 4    | "Wind degrees" |
-| 34   | 5    | "Observation" |
+| 34   | 0    | "Celsius" string literal |
+| 34   | 1    | "Millibar" string literal |
+| 34   | 2    | "Humidity %" string literal |
+| 34   | 3    | "Wind km/h" string literal |
+| 34   | 4    | "Wind degrees" string literal |
+| 34   | 5    | "Observation" string literal |
 | 35   | 0    | Temperature (Note 1) |
 | 35   | 1    | Pressure (Note 1) |
 | 35   | 2    | Relative humidity (Note 1) |
@@ -145,10 +145,10 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data | Loads |
 |------|------|:---------|
-| 36   | 0    | "Latitude" |
-| 36   | 1    | "Longitude" |
-| 36   | 2    | "Longitude" |
-| 36   | 3    | "City" |
+| 36   | 0    | "Latitude" string literal |
+| 36   | 1    | "Longitude" string literal |
+| 36   | 2    | "Longitude" string literal |
+| 36   | 3    | "City" string literal |
 | 37   | 0    | Latitude (Note 2) |
 | 37   | 1    | Longitude (Note 2) |
 | 37   | 2    | Country name (Note 2) |
@@ -158,15 +158,15 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data | Loads |
 |------|------|:---------|
-| 38   | 0    | "AQI(CAQI)" |
-| 38   | 1    | "CO" |
-| 38   | 2    | "NO" |
-| 38   | 3    | "NO2" |
-| 38   | 4    | "O3" |
-| 38   | 5    | "SO2" |
-| 38   | 6    | "NH3" |
-| 38   | 7    | "PM2.5" |
-| 38   | 8    | "PM1.0" |
+| 38   | 0    | "AQI(CAQI)" string literal |
+| 38   | 1    | "CO" string literal |
+| 38   | 2    | "NO" string literal |
+| 38   | 3    | "NO2" string literal |
+| 38   | 4    | "O3" string literal |
+| 38   | 5    | "SO2" string literal |
+| 38   | 6    | "NH3" string literal |
+| 38   | 7    | "PM2.5" string literal |
+| 38   | 8    | "PM1.0" string literal |
 | 39   | 0    | Air quality index (Note 1) |
 | 39   | 1    | Carbon monoxide level (Note 1) |
 | 39   | 2    | Nitrogen monoxide level (Note 1) |
