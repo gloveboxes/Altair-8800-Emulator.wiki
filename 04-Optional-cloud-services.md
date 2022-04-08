@@ -5,7 +5,7 @@ The Altair emulator is integrated with the following cloud services:
 1. Azure IoT Central
 1. Open Weather Map
 
-For the best experience, it's recommended to use the following cloud services.
+For the best experience, use the following cloud services.
 
 - [Azure IoT Central](https://azure.microsoft.com/services/iot-central?azure-portal=true) is a cloud-based Internet of Things (IoT) application platform. You can chart data, analyze data, create rules, and export data.
 - [Open Weather Map](https://openweathermap.org/) provides planet-scale weather and pollution data services. Open Weather Map provides free access to weather and pollution data.
