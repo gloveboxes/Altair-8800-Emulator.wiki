@@ -50,9 +50,7 @@ docker run -d --env-file ~/altair.env -p 8081:8081 -p 8082:8082 --name altair880
 If you have a Raspberry Pi with a Pi Sense HAT, run the following commands.  These commands will:
 
 - enable I2C hardware access,
-- load the environment file,
-- map the ports for the web terminal,
-- and enables Docker privileged mode required to access the Raspberry Pi hardware.
+- start the Altair Docker image.
 
 From the command prompt, run the following command to enable I2C support for the Pi Sense HAT.
 
