@@ -20,7 +20,6 @@ The following image shows output from the Azure Anomaly Detection Cognitive Serv
 
 <!-- ![](media/altair_with_azure_data_ai.png) -->
 
-
 ## Documentation and source code
 
 Navigate the wiki sidebar documentation starting with the [Introduction to the Web Terminal](./01-introduction-to-the-Web-Terminal) page. All the source code is provided under an MIT License, and contributions are very welcome.
@@ -210,7 +209,7 @@ Typically, input ports will read data loaded by an output port.
 **Notes.**
 
 1. Requires an Open Weather Map API Key, and an active internet connection.
-1. Requires an active internet connection to call the https://get.geojs.io/v1/ip/geo.json web service.
+1. Requires an active internet connection to call the [geojs.io](https://get.geojs.io/v1/ip/geo.json) web service.
 1. Requires an active internet connection and a free or paid tier or Azure IoT Central.
 
 ## Using Intel 8080 Input Output ports
@@ -268,6 +267,4 @@ The following BASIC code demonstrates the use of Intel 8080 output port 35 to lo
 5200 IF C = 0 THEN RETURN
 5300 RSTRING$ = RSTRING$ + CHR$(C)
 5400 GOTO 5100
-
-
 ```
