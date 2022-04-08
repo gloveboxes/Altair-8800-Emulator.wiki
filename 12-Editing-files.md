@@ -132,6 +132,7 @@ The COPYX.C application was initially written using the Word-Master text editor.
 Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
 
 ```c
+
 #include <stdio.h>
 
 FILE *fp_output;
@@ -181,8 +182,14 @@ char *filename; int len;
 void copy_file()
 {
     char ch;
-    while ((ch = inp(33)) != 0) {
-        fputc(ch, fp_output);
+
+    /* Wait for the HTTP GET request to complete and file is loaded */
+    /* End of file flag goes low when file is ready to copy */
+    while((ch = inp(33)) == 1){}
+
+    /* While not end of file read in next byte */
+    while ((ch = inp(33)) == 0) {
+       fputc(inp(201), fp_output);
     }
 }
 ```
