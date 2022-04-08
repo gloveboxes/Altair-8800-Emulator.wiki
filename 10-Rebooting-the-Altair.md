@@ -2,7 +2,7 @@
 
 There are several reasons why you might want to reboot the Altair operating system.
 
-1. It's possible that you will *crash* the Altair operating system if hack or corrupt RAM. You might corrupt memory programming in Assembly or with the virtual front panel.
+1. It's possible that you will *crash* the Altair operating system if hack the current CPU instruction pointer or corrupt RAM. You might corrupt memory programming in Assembly or with the virtual front panel.
 1. You might have tried to access a drive letter that is not available and the only way to recover is to reboot the Altair.
 1. You want to boot Altair BASIC and run the original Altair BASIC written by Bill Gates and Paul Allan.
 
