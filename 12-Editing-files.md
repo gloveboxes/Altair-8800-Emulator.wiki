@@ -129,7 +129,7 @@ Cursor Down             ^X   CURSOR DOWN LINE
 
 The COPYX.C application was initially written using the Word-Master text editor. When it was working sufficiently well, the application was further refined using Visual Studio Code. CopyX was used to copy the update COPYX.C file back to the Altair emulator filesystem where it was compiled, linked, and tested.
 
-Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions to copy a file from the filesystem of your computer to the Altair emulator's filesystem. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
+Like the HW.C application, the CopyX application uses Intel 8080 IO Port instructions. The Intel 8080 output port 33 is used to set the filename to be copied, input port 33 is used to copy the file, byte by byte, to the Altair filesystem.
 
 ```c
 #include <stdio.h>
