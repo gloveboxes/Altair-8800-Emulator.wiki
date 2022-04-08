@@ -4,7 +4,7 @@ Welcome to the Altair 8800 emulator repo. If you're interested in [retrocomputin
 
 The Altair 8800 kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
 
-The Altair 8800 emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi OS, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), and macOS on Apple Silicon and Intel.
+The Altair 8800 emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi OS, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), macOS on Apple Silicon and Intel, and [Azure Sphere](https://azure.microsoft.com/services/azure-sphere/).
 
 The project introduces computer fundamentals, software development, and AI with a climate sustainability theme. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development. All the source code is provided under an MIT License, and contributions are very welcome.
 
