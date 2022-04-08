@@ -1,6 +1,6 @@
 # Welcome to the cloud-enabled Altair 8800 emulator wiki
 
-Welcome to the Altair 8800 emulator repo. If you're interested in [retrocomputing](https://en.wikipedia.org/wiki/Retrocomputing), software development, computer fundamentals, and cloud services you've arrived at the right repo.
+Welcome to the Altair 8800 emulator repo. If you're interested in [retrocomputing](https://en.wikipedia.org/wiki/Retrocomputing), software development, computer fundamentals, AI, and cloud services you've arrived at the right repo.
 
 The Altair 8800 kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
 
