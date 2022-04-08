@@ -19,7 +19,7 @@ Microsoft BASIC-80 is included on drive A.
 1. Enter your first program:
 
     ```basic
-    10 for i = 1 to 1000
+    10 for i = 1 to 1000000
     20 print i
     30 next i
     ```
