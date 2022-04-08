@@ -4,11 +4,6 @@ Bill Gates and Paul Allen wrote [Altair BASIC](https://en.wikipedia.org/wiki/Alt
 
 In the following exercise, you'll learn how to write your first Microsoft BASIC application.
 
-## Connect to the web terminal
-
-
-
-
 ## Get started with Microsoft BASIC-80
 
 Microsoft BASIC-80 is included on drive A.
