@@ -39,7 +39,7 @@ The easiest way to run the Altair emulator is on your desktop computer. The Alta
 
 The more interesting way to run the Altair emulator is on a device, the Altair emulator has been tested on the following devices:
 
-1. [Raspberry Pi](https://www.raspberrypi.org/), models, Zero 1 & 2, 2B, 3, and 4 running Raspberry Pi OS.
+1. [Raspberry Pi](https://www.raspberrypi.org/), models, Zero 1 & 2, 2B, 3B, 3B, and 4 running Raspberry Pi OS.
 1. [Azure Sphere Avnet and Seeed Developer Kits](https://azure.microsoft.com/services/azure-sphere/) running embedded Linux.
 
 #### Raspberry Pi with the optional Pi Sense HAT
