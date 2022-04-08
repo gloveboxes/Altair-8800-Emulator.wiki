@@ -2,45 +2,59 @@
 
 Welcome to the Altair 8800 emulator repo. If you're interested in [retrocomputing](https://en.wikipedia.org/wiki/Retrocomputing), software development, computer fundamentals, AI, and cloud services you've arrived at the right repo.
 
-The Altair 8800 kick-started the personal computer revolution. You can learn more about the Altair on the [Altair 8800 Wikipedia page](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true).
-
-The Altair 8800 emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including Raspberry Pi OS, Desktop Linux, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install), macOS on Apple Silicon and Intel, and [Azure Sphere](https://azure.microsoft.com/services/azure-sphere/).
+The [Altair 8800](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true) kick-started the personal computer revolution. Microsoft's first product was [Altair BASIC](https://en.wikipedia.org/wiki/Altair_BASIC?azure-portal=true) written for the Altair 8800 by Bill Gates and Paul Allen. At the time, Altair BASIC was a huge step forward as it allowed people to write programs using a high-level programming language.
 
 The project introduces computer fundamentals, software development, and AI with a climate sustainability theme. The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development. All the source code is provided under an MIT License, and contributions are very welcome.
 
+What will you learn:
+
+- Low-level machine and Assembly programming.
+- High-level software development with BASIC and C.
+- CPU architectures, and how to extend the Intel 8080 IO ports to integrate with cloud services.
+
 Optionally, the project integrates free weather and pollution cloud services from [Open Weather Map](http://openweathermap.org), along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
-
-What will you learn about:
-
-- Safe low-level machine and assembly programming.
-- Software development in BASIC and C.
-- Programming the Altair 8800 emulator with the virtual front panel.
-- How to extend the Intel 8080 input/output ports to integrate with cloud services.
-- Weather and pollution cloud services
-- Azure services, including IoT, Stream Analytics, Anomaly detection.
 
 <!-- ![](media/altair_with_azure_data_ai.png) -->
 
 This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800) as featured on the Register "[Microsoft adds cloud enablement to 1970s Altair 8800 tech](https://www.theregister.com/2021/07/16/altair_redux/)".
 
-## Skills required
-
-1. If you are planning on running the Altair emulator on a Raspberry Pi it is assumed you can:
-    - Create a Raspberry Pi boot disk and start your Raspberry Pi.
-    - Start an SSH session from your desktop computer to the Raspberry Pi.
-1. You have some basic software development knowledge.
-
 ## Documentation
 
 Navigate the wiki sidebar documentation starting with the [Introduction to the Web Terminal](./01-introduction-to-the-Web-Terminal) page.
 
-## Raspberry Pi with a Pi Sense HAT
+## Supported platforms
 
-The Altair emulator also runs on a Raspberry Pi. If you pair a [Pi Sense HAT](https://www.raspberrypi.com/products/sense-hat/) with a  Raspberry Pi, the Altair front panel address bus and data bus are displayed on the Pi Sense HAT 8x8 LED panel.
+The Altair emulator has been tested on the following desktop operating systems and devices.
+
+### Supported desktop operating systems
+
+The Altair 8800 emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including, Linux, Windows ([Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install)), macOS on Apple Silicon and Intel.
+
+### Supported devices
+
+The Altair emulator has been tested on the following devices:
+
+1. [Raspberry Pi](https://www.raspberrypi.org/), models, Zero 1 & 2, 2B, 3, and 4 running Raspberry Pi OS.
+1. [Azure Sphere Avnet and Seeed Developer Kits](https://azure.microsoft.com/services/azure-sphere/) running embedded Linux.
+
+#### Raspberry Pi with the optional Pi Sense HAT
+
+If you are planning on running the Altair emulator on a Raspberry Pi it is assumed you can:
+
+- Create a Raspberry Pi boot disk and start your Raspberry Pi.
+- Start an SSH session from your desktop computer to the Raspberry Pi.
+
+If you pair a [Pi Sense HAT](https://www.raspberrypi.com/products/sense-hat/) with a  Raspberry Pi, the Altair address bus and data bus are displayed on the 8x8 LED panel.
 
 | Raspberry Pi Sense HAT  | Altair front panel  |
 |--|--|
 | <img src=./media/raspberry_pi_sense_hat_map.png> |  <img src=./media/raspberry_pi_sense_hat.gif> |
+
+#### Azure Sphere with optional Altair front kit
+
+The Altair emulator is supported on Azure Sphere. Pictured below is an Avnet Azure Sphere device paired with the optional [Altair front panel kit](https://github.com/AzureSphereCloudEnabledAltair8800/AzureSphereAltair8800.Hardware) and the [Mikroe Altair Retro Click](https://www.mikroe.com/blog/8800-retro-click).
+
+![The gif shows the Altair on Azure Sphere with the Altair front panel](media/altair_on_sphere.gif)
 
 ## Altair history
 
@@ -169,7 +183,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data  | Loads |
 |------|-------|:---------|
-| 60   | 1 or 0 | Turn Red LED on or off | 
+| 60   | 1 or 0 | Turn Red LED on or off |
 | 61   | 1 or 0 | Turn Green LED on or off |
 | 62   | 1 or 0 | Turn Blue LED on or off |
 | 63   | 0      | Loads onboard temperature |
