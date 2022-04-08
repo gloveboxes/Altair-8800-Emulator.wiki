@@ -55,7 +55,7 @@ If you pair a Raspberry Pi with a [Pi Sense HAT](https://www.raspberrypi.com/pro
 |--|--|
 | <img src=./media/raspberry_pi_sense_hat_map.png> |  <img src=./media/raspberry_pi_sense_hat.gif> |
 
-#### Azure Sphere with optional Altair front kit
+#### Azure Sphere with optional Altair front panel kit
 
 The Altair emulator is supported on Azure Sphere devices from Avnet and Seeed Studio. If an Azure Sphere device is paired with the [Altair front panel kit](https://github.com/AzureSphereCloudEnabledAltair8800/AzureSphereAltair8800.Hardware) or the [Mikroe Altair Retro Click](https://www.mikroe.com/blog/8800-retro-click), the Altair address and data bus activity is displayed.
 
