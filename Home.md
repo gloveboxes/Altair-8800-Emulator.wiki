@@ -12,9 +12,7 @@ The Altair project can run standalone and is a fantastic safe way to explore mac
 - High-level software development with BASIC and C.
 - CPU architectures, and how to extend the Intel 8080 IO ports to integrate with cloud services. -->
 
-Optionally, the project integrates free weather and pollution cloud services from [Open Weather Map](http://openweathermap.org), along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
-
-The following images show output from IoT Central and the Azure Anomaly Detection API. Both of the reports were generated from data published by the Altair emulator using data sourced from Open Weather Map.
+Optionally, the project integrates free weather and pollution cloud services from [Open Weather Map](http://openweathermap.org), along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/). The following reports were generated from data published by the Altair emulator using data sourced from Open Weather Map.
 
 | IoT Central Sydney pollution report | Azure Anomaly Detection report|
 |------|-----|
