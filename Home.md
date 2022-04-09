@@ -52,7 +52,7 @@ If you pair a Raspberry Pi with a [Pi Sense HAT](https://www.raspberrypi.com/pro
 
 | Raspberry Pi Sense HAT  | Altair front panel  |
 |--|--|
-| <img src=./media/raspberry_pi_sense_hat_map.png> |  <img src=./media/raspberry_pi_sense_hat.gif> |
+| ![The image shows the address and data bus LEDs](./media/raspberry_pi_sense_hat_map.png)| ![The gif shows the address and data bus LEDs in action](./media/raspberry_pi_sense_hat.gif) |
 
 #### Azure Sphere with optional Altair front panel kit
 
