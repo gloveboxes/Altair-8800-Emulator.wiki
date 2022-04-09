@@ -43,24 +43,17 @@ The more interesting way to run the Altair emulator is on a device, the Altair e
 
 #### Raspberry Pi with the optional Pi Sense HAT
 
-<!-- If you are planning on running the Altair emulator on a Raspberry Pi it is assumed you can:
-
-- Create a Raspberry Pi boot disk and start your Raspberry Pi.
-- Start an SSH session from your desktop computer to the Raspberry Pi. -->
-
 If you pair a Raspberry Pi with a [Pi Sense HAT](https://www.raspberrypi.com/products/sense-hat/), the Altair address and data bus activity is displayed on the 8x8 LED panel.
 
-<!-- | ![The image shows the address and data bus LEDs](./media/raspberry_pi_sense_hat_map.png) | ![The gif shows the address and data bus LEDs in action](./media/raspberry_pi_sense_hat.gif) | -->
+| Raspberry Pi with Pi Sense HAT  | Raspberry Pi Sense HAT |
+|--|--|
+| ![The image shows the address and data bus LEDs](./media/raspberry_pi_sense_hat_map.png) | ![The gif shows the address and data bus LEDs in action](./media/raspberry_pi_sense_hat.gif) |
 
 #### Azure Sphere with optional Altair front panel kit
 
 The Altair emulator is supported on Azure Sphere devices from Avnet and Seeed Studio. If an Azure Sphere device is paired with the [Altair front panel kit](https://github.com/AzureSphereCloudEnabledAltair8800/AzureSphereAltair8800.Hardware) or the [Mikroe Altair Retro Click](https://www.mikroe.com/blog/8800-retro-click), the Altair address and data bus activity is displayed.
 
-| Raspberry Pi with Pi Sense HAT  | Avnet with MikroE Retro Click  |
-|--|--|
-| ![The gif shows the address and data bus LEDs in action](./media/raspberry_pi_sense_hat.gif) | |
-
-| Avnet Azure Sphere with the Altair front panel | |
+| Azure Sphere with the Altair front panel kit | MikroE Retro Click |
 |--|--|
 | ![The gif shows the Altair on Azure Sphere with the Altair front panel](media/altair_on_sphere.gif) | ![The gif shows the address and data bus LEDs in action](./media/avnet_retro_click.gif) |
 
