@@ -58,11 +58,11 @@ The Altair emulator is supported on Azure Sphere devices from Avnet and Seeed St
 
 | Raspberry Pi with Pi Sense HAT  | Avnet with MikroE Retro Click  |
 |--|--|
-| ![The gif shows the address and data bus LEDs in action](./media/raspberry_pi_sense_hat.gif) | ![The gif shows the address and data bus LEDs in action](./media/avnet_retro_click.gif) |
+| ![The gif shows the address and data bus LEDs in action](./media/raspberry_pi_sense_hat.gif) | |
 
-| Avnet Azure Sphere with the Altair front panel |
-|--|
-| ![The gif shows the Altair on Azure Sphere with the Altair front panel](media/altair_on_sphere.gif) |
+| Avnet Azure Sphere with the Altair front panel | |
+|--|--|
+| ![The gif shows the Altair on Azure Sphere with the Altair front panel](media/altair_on_sphere.gif) | ![The gif shows the address and data bus LEDs in action](./media/avnet_retro_click.gif) |
 
 ## Altair history
 
