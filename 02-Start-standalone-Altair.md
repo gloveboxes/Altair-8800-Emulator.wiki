@@ -88,6 +88,8 @@ Open the Web Terminal to access the Altair emulator. Follow these steps.
 
     When connected, press the Enter key, and the [CP/M](#introduction-to-cpm) **A>** command prompt will be displayed. CP/M is ready for your first command. For information on rebooting CP/M or loading Altair Basic, refer to [rebooting the Altair](10-Rebooting-the-Altair).
 
+    ![The following image is of the web terminal connected to the Altair emulator](media/web_terminal_connected.png)
+
 <!-- 1. Enter the Altair hostname or IP Address in the textbox and select **Connect**. If you are running the Altair on your local computer, then the hostname will be **localhost**. Otherwise enter the hostname of IP address of the system running the Altair emulator.
 1. Once connected, you will be greeted by the CP/M command prompt.
 
