@@ -82,10 +82,16 @@ Open the Web Terminal to access the Altair emulator. Follow these steps.
 
 1. Familiarize yourself with the [Web Terminal](01-introduction-to-the-Web-Terminal) and the CP/M operating system.
 1. To start the web terminal, from your web browser open the following link [http://aterminal.z8.web.core.windows.net/](http://aterminal.z8.web.core.windows.net/).
-1. Enter the Altair hostname or IP Address in the textbox and select **Connect**. If you are running the Altair on your local computer, then the hostname will be **localhost**. Otherwise enter the hostname of IP address of the system running the Altair emulator.
+1. To connect to the Altair emulator, enter the IP address or hostname of the computer or device running the Altair emulator. If you are running the Altair emulator on your local computer, then connect to address **localhost**. Then select **Connect**.
+
+    ![The following image is of the web terminal command prompt](media/web_terminal.png)
+
+    When connected, press the Enter key, and the [CP/M](#introduction-to-cpm) **A>** command prompt will be displayed. CP/M is ready for your first command. For information on rebooting CP/M or loading Altair Basic, refer to [rebooting the Altair](10-Rebooting-the-Altair).
+
+<!-- 1. Enter the Altair hostname or IP Address in the textbox and select **Connect**. If you are running the Altair on your local computer, then the hostname will be **localhost**. Otherwise enter the hostname of IP address of the system running the Altair emulator.
 1. Once connected, you will be greeted by the CP/M command prompt.
 
-    ![The image shows the web terminal](./media/web_terminal.png)
+    ![The image shows the web terminal](./media/web_terminal.png) -->
 
 ## Stop the Altair emulator Docker container
 
