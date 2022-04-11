@@ -22,8 +22,6 @@ From CP/M, you can program the Altair emulator using Microsoft BASIC, BD Softwar
 
 ## Get started with CP/M
 
-For more information about CP/M, see the [CP/M reference manual](http://www.cpm.z80.de/manuals/cpm22-m.pdf?azure-portal=true).
-
 Here are some CP/M commands to get you started:
 
 - Changing drives. The Altair emulator mounts two drives, drive A and drive B. To change drives, from the Altair CP/M command prompt in the Web Terminal, type the drive name, then press the Enter key.
@@ -53,7 +51,7 @@ Here are some CP/M commands to get you started:
 - Copy Microsoft BASIC `mbasic.com` from drive A to drive B.
 
     ```cpm
-    pip b:=a:mbasic.com
+    pip newhw.com=hw.com
     ```
 
 - List the contents of a file.
