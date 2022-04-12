@@ -28,7 +28,7 @@ This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://gi
 
 ## Supported platforms
 
-The Altair emulator has been tested on the following desktop operating systems and devices.
+The Altair emulator runs on desktop and device operating systems. The source code is the same, but on devices there are some extended experiences. The Altair emulator has been tested on the following desktop operating systems and devices.
 
 ### Supported desktop operating systems
 
