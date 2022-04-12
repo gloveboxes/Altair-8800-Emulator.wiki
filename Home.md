@@ -32,11 +32,11 @@ The Altair emulator has been tested on the following desktop operating systems a
 
 ### Supported desktop operating systems
 
-The easiest way to run the Altair emulator is on your desktop computer. The Altair emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including, Linux, Windows with [WSL 2](https://docs.microsoft.com/en-us/windows/wsl/install), macOS on Apple Silicon and Intel.
+The **easiest** way to run the Altair emulator is on your desktop computer. The Altair emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including, Linux, Windows with [WSL 2](https://docs.microsoft.com/en-us/windows/wsl/install), macOS on Apple Silicon and Intel.
 
 ### Supported devices
 
-The more interesting way to run the Altair emulator is on a device, the Altair emulator has been tested on the following devices:
+The more **interesting** way to run the Altair emulator is on a device, the Altair emulator has been tested on the following devices:
 
 1. [Raspberry Pi](https://www.raspberrypi.org/), models, Zero 1 & 2, 2B, 3B, 3B, and 4 running Raspberry Pi OS.
 1. [Azure Sphere Avnet and Seeed Developer Kits](https://azure.microsoft.com/services/azure-sphere/) running embedded Linux.
