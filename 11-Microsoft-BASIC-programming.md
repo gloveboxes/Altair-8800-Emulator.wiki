@@ -60,14 +60,25 @@ Microsoft BASIC-80 is included on drive A.
 
 You can learn more about BASIC from the following BASIC applications included with the Altair emulator:
 
-- **WEATHER.BAS** reads weather and pollution data from Open Weather Map and adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
-- **JSON.BAS** reads weather and pollution data and then publishes JSON data to Azure IoT Central.
+
 - **COUNT.BAS** demonstrates how to use the Intel 8080 IO Port 30 to sleep or delay an application for a specific period.
-- **TIME.BAS** demonstrates how to use the time Intel 8080 IO ports including setting a sleep timer, access to the system tick counter, and local and UTC date and times.
 - **DISKRW.BAS** is a test application that opens and repeatedly reads and writes a text file.
+- **JSON.BAS** reads weather and pollution data and then publishes JSON data to Azure IoT Central.
+- **LOOPY.BAS** is a test application that generates a lot of messages.
 - **STARTREK.BAS** is a game.
 - **TICTAK.BAS:** A simple game of naughts and crosses.
-- **LOOPY.BAS** is a test application that generates a lot of messages.
+- **TIME.BAS** demonstrates how to use the time Intel 8080 IO ports including setting a sleep timer, access to the system tick counter, and local and UTC date and times.
+- **WEATHER.BAS** reads weather and pollution data from Open Weather Map and adds random [jitter](https://en.wikipedia.org/wiki/Jitter) to the temperature data at random intervals. The jittered temperature is used for anomaly detection. The weather and pollution data is then streamed to Azure IoT Central at regular intervals.
+
+## Setting text colors
+
+Text color can be controlled using 4-bit VT220 control characters. For more information, refer to [List of ANSI color escape sequences](https://stackoverflow.com/questions/4842424/list-of-ansi-color-escape-sequences).
+
+The standards implementing terminal colors began with limited (4-bit) options. The table below lists the RGB values of the background and foreground colors used for these by a variety of terminal emulators:
+
+![The image shows 4-bit color chart](media/4-bit-color-chart.png)
+
+
 
 ## Use Intel 8080 input and output ports
 
