@@ -7,7 +7,7 @@ The Altair supports single user sessions. The session enabled version of the Alt
 ```bash
 az container create \
     --resource-group YOUR_RESOURCE_GROUP \
-    --name YOUR_CONATINER_NAME \
+    --name YOUR_CONTAINER_NAME \
     --image glovebox/altair8800-cloud:latest \
     --restart-policy Always \
     --dns-name-label YOUR_DNS_LABEL \
@@ -16,4 +16,10 @@ az container create \
     --protocol TCP \
     --cpu 1 \
     --memory 1
+```
+
+## View container instance log
+
+```bash
+az container logs --resource-group YOUR_RESOURCE_GROUP --name YOUR_CONTAINER_NAME
 ```
