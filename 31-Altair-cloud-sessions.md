@@ -1,6 +1,6 @@
 # Altair cloud sessions
 
-The Altair supports single user sessions. The session enabled version of the Altair holds a connection for at least 30 minutes. If after 30 minutes, another user connects, your session will be closed. A new session reset the filesystem, memory, and the CPU.
+The Altair supports single user sessions. The session enabled version of the Altair holds a connection for at least 30 minutes. If after 30 minutes, if another user connects, your session will be closed and you will lose your changes. A new session resets the filesystem, memory, and the CPU.
 
 ## Creating Altair container instance
 
