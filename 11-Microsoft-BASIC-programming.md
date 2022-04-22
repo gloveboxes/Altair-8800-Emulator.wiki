@@ -78,8 +78,6 @@ The standards implementing terminal colors began with limited (4-bit) options. T
 
 ![The image shows 4-bit color chart](media/4-bit-color-chart.png)
 
-
-
 ## Use Intel 8080 input and output ports
 
 The BASIC language has support for Intel 8080 CPU input and output ports instructions. The TIME.BAS application:
