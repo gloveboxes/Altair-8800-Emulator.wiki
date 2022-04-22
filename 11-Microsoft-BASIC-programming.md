@@ -91,7 +91,7 @@ The BASIC language has support for Intel 8080 CPU input and output ports instruc
 
 For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
-The following BASIC program is the listing of *TIME.BAS*:
+The following BASIC program is the listing of *TIME.BAS* using color escape codes.
 
 ```basic
 10 WIDTH 100
@@ -102,9 +102,9 @@ The following BASIC program is the listing of *TIME.BAS*:
 50 WHILE 1
 60 PRINT "==============================================="
 
-70 PORT = 41 : GOSUB 160 : PRINT "System tick count: ";RSTRING$
-80 PORT = 42 : GOSUB 160 : PRINT "UTC date and time: ";RSTRING$
-90 PORT = 43 : GOSUB 160 : PRINT "Local date and time: ";RSTRING$
+70 PORT = 41 : GOSUB 160 : PRINT chr$(27) + "[91;22;24m" + "System tick count: ";RSTRING$;chr$(27) + "[0m"
+80 PORT = 42 : GOSUB 160 : PRINT chr$(27) + "[92;22;24m" + "UTC date and time: ";RSTRING;chr$(27) + "[0m"
+90 PORT = 43 : GOSUB 160 : PRINT chr$(27) + "[94;22;24m" + "Local date and time: ";RSTRING$; chr$(27) + "[0m"
 
 130 GOSUB 230
 
@@ -113,7 +113,8 @@ The following BASIC program is the listing of *TIME.BAS*:
 
 160 REM SUBROUTINE READS STRING DATA FROM PORT UNTIL NULL CHARACTER
 170 RSTRING$ = ""
-180 C=INP(PORT)
+175 OUT PORT, 0
+180 C=INP(200)
 190 IF C = 0 THEN RETURN
 200 RSTRING$ = RSTRING$ + CHR$(C)
 210 GOTO 180
@@ -139,95 +140,152 @@ The following BASIC program is the listing of *TIME.BAS*:
 
 ### Run the WEATHER.BAS application
 
-The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data. The weather app also adds some random jitter to the temperature on a random basis. The jitter is added to the temperature for use with the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+The WEATHER.BAS application reads weather and pollution data provided by Open Weather Map. Like the COUNT.BAS application, WEATHER.BAS uses Intel 8080 IO Ports to access the data.
 
 ![This image displays output from the BASIC WEATHER application](./media/weather_basic_app.png)
 
 The following BASIC program is the listing of *WEATHER.BAS*:
 
 ```basic
-10 WIDTH 150
-100 PRINT "===================================================="
-200 PRINT "OPEN WEATHER MAP IOT APP WITH JITTER"
-
-300 SECONDS% = 20
-400 PRINT "SEND WEATHER DATA TO IOT CENTRAL EVERY";SECONDS%;"SECONDS"
-500 PRINT "TEMPERATURE JITTERED RANDOMLY FOR ANOMALY DETECTION"
-600 REM GET RANDOM NUMBER SEED FROM PLATFORM
-
-700 PORT = 44 : GOSUB 5900 : RANDOMIZE VAL(RSTRING$)
-800 RJITKEY% = RND * 25: I = 0
-900 RCOUNT% = 0
-
-1000 WHILE 1
-1100 PRINT "============================================================================================================================"
-1200 PORT = 43 : GOSUB 5900 : TIME$ = RSTRING$
-
-1210 PRINT "Reading", "Jitter", "Time"
-1230 PRINT RCOUNT%, RJITKEY%, TIME$
-1300 IF RCOUNT% MOD 51 = RJITKEY% THEN RJITKEY% = RND * 50 : RJITVAL% = (RND * 100) : RCOUNT% = 0 ELSE RJITVAL% = 0 : RCOUNT% = RCOUNT% + 1
-
-1400 REM GET TIME AS STRING
-
-1700 PRINT ""
-
-1800 REM GET TEMPERATURE AS A STRING
-1900 PORT = 45 : GOSUB 5900 : TEMPERATURE$ = STR$(VAL(RSTRING$) + RJITVAL%)
-2000 IF RJITVAL% = 0 THEN TITLE$ = "Celisius" ELSE TITLE$ = "JITTER"
-
-2200 PORT = 46 : GOSUB 5900 : PRESSURE$ = RSTRING$
-2500 PORT = 47 : GOSUB 5900 : HUMIDITY$ = RSTRING$
-2800 PORT = 48 : GOSUB 5900 : DESCRIPTION$ = RSTRING$
-3100 PORT = 53 : GOSUB 5900 : WINDSPEED$ = RSTRING$
-3400 PORT = 54 : GOSUB 5900 : WINDDIRECTION$ = RSTRING$
-
-3530 PRINT TITLE$, "Millibar", "Humidity %", "Wind km/h", "Wind degrees", "Description"
-3535 PRINT TEMPERATURE$, PRESSURE$, HUMIDITY$, WINDSPEED$, WINDDIRECTION$, DESCRIPTION$
-
-3550 PRINT ""
-3700 PORT = 60 : GOSUB 5900:  AQI$ = RSTRING$
-3800 PORT = 61 : GOSUB 5900 : CO$ = RSTRING$
-3810 PORT = 62 : GOSUB 5900 : NO$ = RSTRING$
-3820 PORT = 63 : GOSUB 5900 : NO2$ = RSTRING$
-3830 PORT = 64 : GOSUB 5900 : O3$ = RSTRING$
-3840 PORT = 65 : GOSUB 5900 : SO2$ = RSTRING$
-3850 PORT = 66 : GOSUB 5900 : NH3$ = RSTRING$
-3860 PORT = 67 : GOSUB 5900 : PM25$ = RSTRING$
-3870 PORT = 68 : GOSUB 5900 : PM10$ = RSTRING$
-
-3880 PRINT "AQI", "CO", "NO", "NO2", "O3", "SO2", "NH3", "PM2.5", "PM1.0"
-3885 PRINT AQI$, CO$, NO$, NO2$, O3$, SO2$, NH3$, PM25$, PM10$
-
-4200 PRINT ""
-4300 PORT = 57 : GOSUB 5900 : CITY$ = RSTRING$
-4500 PORT = 55 : GOSUB 5900 : COUNTRY$ = RSTRING$
-4800 PORT = 49 : GOSUB 5900 : LATITUDE$ = RSTRING$
-5100 PORT = 50 : GOSUB 5900 : LONGITUDE$ = RSTRING$
-
-5220 PRINT "Latitude", "Longitide", "Place"
-5230 PRINT LATITUDE$, LONGITUDE$, CITY$ + ", " + COUNTRY$
-
-5300 REM PUBLISH TO IOT CENTRAL WITH JITTER
-5400 OUT 32, RJITVAL%
-
-5600 GOSUB 6500
-
-5700 WEND
-5800 END
-
-5900 REM SUBROUTINE READS STRING DATA FROM PORT UNTIL NULL CHARACTER
-6000 RSTRING$ = ""
-6100 C=INP(PORT)
-6200 IF C = 0 THEN RETURN
-6300 RSTRING$ = RSTRING$ + CHR$(C)
-6400 GOTO 6100
-
-6500 PRINT "" : PRINT "Pause";SECONDS%;"seconds."
-6600 OUT 30, SECONDS%
-6700 IF INP(30) = 1 THEN GOTO 6700
-6800 RETURN
+100 WIDTH 150
+200 PRINT "===================================================="
+300 PRINT "OPEN WEATHER MAP IOT APP"
+400 SECONDS% = 10
+500 WEATHERKEY = 34
+600 WEATHERVALUE = 35
+700 WEATHERITEMS = 6
+800 LOCATIONKEY = 36
+900 LOCATIONVALUE = 37
+1000 LOCATIONITEMS = 4
+1100 POLLUTIONKEY = 38
+1200 POLLUTIONVALUE = 39
+1300 POLLUTIONITEMS = 9
+1400 PRINT "PUBLISH WEATHER DATA TO IOT CENTRAL EVERY";SECONDS%;"SECONDS"
+1500 RCOUNT% = 0
+1600 READING# = 0
+1700 WHILE 1
+1800 READING# = READING# + 1
+1900 PRINT "============================================================================================================================"
+2000 PORT = 43 : GOSUB 4300 : TIME$ = RSTRING$
+2100 PRINT "Reading", "Time"
+2200 PRINT READING#,  TIME$
+2300 ITEMKEY = WEATHERKEY : ITEMVALUE = WEATHERVALUE : ITEMS = WEATHERITEMS : GOSUB 3300
+2400 PRINT
+2500 ITEMKEY = POLLUTIONKEY : ITEMVALUE = POLLUTIONVALUE : ITEMS = POLLUTIONITEMS : GOSUB 3300
+2600 PRINT
+2700 ITEMKEY = LOCATIONKEY : ITEMVALUE = LOCATIONVALUE : ITEMS = LOCATIONITEMS : GOSUB 3300
+2800 PRINT
+2900 GOSUB 5400 : REM PUBLISH WEATHER DATA
+3000 GOSUB 5000 : REM SLEEP
+3100 WEND
+3200 END
+3300 REM PRINT ITEM KEY VALUE PAIRS
+3400 PRINT
+3500 FOR I = 1 TO ITEMS
+3600 PORT = ITEMKEY : PDATA = I - 1 : GOSUB 4300 : PRINT RSTRING$, 
+3700 NEXT I
+3800 PRINT
+3900 FOR I = 1 TO ITEMS
+4000 PORT = ITEMVALUE : PDATA = I - 1 : GOSUB 4300 : PRINT RSTRING$, 
+4100 NEXT I
+4200 RETURN
+4300 REM SUBROUTINE READS STRING DATA FROM PORT UNTIL NULL CHARACTER
+4400 OUT PORT, PDATA
+4500 RSTRING$ = ""
+4600 C=INP(200)
+4700 IF C = 0 THEN RETURN
+4800 RSTRING$ = RSTRING$ + CHR$(C)
+4900 GOTO 4600
+5000 PRINT "" : PRINT CHR$(27) + "[31;22;24m" + "Sleep for"; SECONDS% ; "seconds." + CHR$(27) + "[0m"
+5100 OUT 30, SECONDS%
+5200 IF INP(30) = 1 THEN GOTO 5200
+5300 RETURN
+5400 REM PUBLISH WEATHER DATA
+5500 REM WAIT FOR PUBLISH WEATHER PENDING TO GO FALSE
+5600 WAIT 32, 1, 1
+5700 REM PUBLISH TO IOT CENTRAL WITH JITTER
+5800 OUT 32, 0
+5900 RETURN
 ```
 
 When you run this application, weather and pollution data are published to Azure IoT Central. You can view the data in the Azure IoT Central web portal, from the **Pollution** and **Weather** tabs for your device.
 
 ![This image shows an IoT Central chart.](media/iot-central-device-tabs.png)
+
+## Generating anomaly weather data
+
+The anomaly app publishes weather data sourced from Open Weather Map to Azure IoT Central. The anomaly app adds random jitter values to the temperature. The jitter values are added to the temperature so you can see the effect of anomalies when using the [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/).
+
+![The image shows the anomaly basic app running](media/anomaly_app.png)
+
+```basic
+100 WIDTH 150
+200 PRINT "===================================================="
+300 PRINT "OPEN WEATHER MAP IOT APP"
+400 DELAY% = 10
+500 WEATHERPORT = 35
+600 LOCATIONPORT = 37
+700 POLLUTIONPORT = 39
+800 DEF FNNEXTJITTER(ROW#, DELAY%) = ROW# + 1 + (INT(RND * 60) * 180 / DELAY% )
+900 DEF FNJITTERTEMPERATURE(TEMPERATURE$) = VAL(TEMPERATURE$) + 30 - INT(RND * 20) : REM Return temperature plus random value
+1000 REM GET RANDOM NUMBER SEED FROM PLATFORM
+1100 PORT = 44 : GOSUB 4700 : RANDOMIZE VAL(RSTRING$)
+1200 PRINT "SEND WEATHER DATA TO IOT CENTRAL EVERY";DELAY%;"SECONDS"
+1300 RCOUNT# = 0
+1400 NEXTJITTER# = FNNEXTJITTER(RCOUNT#, DELAY%)
+1500 WHILE 1
+1600 RCOUNT# = RCOUNT# + 1
+1700 PRINT "===================================================="
+1800 PRINT CHR$(27) + "[33;22;24m" + "Reading:"; RCOUNT#; "| Next jitter:";NEXTJITTER#; "| BASIC free memory:"; FRE(0); CHR$(27) + "[0m"
+1900 REM GET TIME AS STRING
+2000 PORT = 43 : GOSUB 4700 : PRINT "Time (local): ";RSTRING$
+2100 PORT = WEATHERPORT : PDATA = 0 : GOSUB 4700 : TEMPERATURE$ = RSTRING$
+2200 PORT = WEATHERPORT : PDATA = 1 : GOSUB 4700 : PRESSURE$ = RSTRING$
+2300 PORT = WEATHERPORT : PDATA = 2 : GOSUB 4700 : HUMIDITY$ = RSTRING$
+2400 PORT = POLLUTIONPORT : PDATA = 0 : GOSUB 4700 : AIRQUALITYINDEX$ = RSTRING$
+2500 PORT = LOCATIONPORT : PDATA = 0 : GOSUB 4700 : LATITUDE$ = RSTRING$
+2600 PORT = LOCATIONPORT : PDATA = 1 : GOSUB 4700 : LONGITUDE$ = RSTRING$
+2700 IF RCOUNT# = NEXTJITTER# THEN TEMPERATURE$ = STR$(FNJITTERTEMPERATURE(TEMPERATURE$)) : NEXTJITTER# = FNNEXTJITTER(RCOUNT#, DELAY%)
+2800 PRINT : PRINT "Celsius", "Millibars", "Humidity %", "AQI (CAQI)", "Latitude", "Longitude"
+2900 PRINT TEMPERATURE$, PRESSURE$, HUMIDITY$, AIRQUALITYINDEX$, LATITUDE$, LONGITUDE$
+3000 PRINT
+3100 GOSUB 3700 : REM Generate JSON
+3200 GOSUB 5900 : REM Publish JSON
+3300 PRINT: PRINT CHR$(27) + "[31;22;24m" + "Sleep for";DELAY%;"seconds." + CHR$(27) + "[0m"
+3400 GOSUB 5400
+3500 WEND
+3600 END
+3700 REM BUILD JSON STRING
+3800 RJSON$ = "{"
+3900 RJSON$ = RJSON$ + CHR$(34) + "temperature" + CHR$(34) + ":" + TEMPERATURE$ + ","
+4000 RJSON$ = RJSON$ + CHR$(34) + "pressure" + CHR$(34) + ":" +  PRESSURE$ + ","
+4100 RJSON$ = RJSON$ + CHR$(34) + "humidity" + CHR$(34) + ":" +  HUMIDITY$ + ","
+4200 RJSON$ = RJSON$ + CHR$(34) + "latitude" + CHR$(34) + ":" +  LATITUDE$ + ","
+4300 RJSON$ = RJSON$ + CHR$(34) + "longitude" + CHR$(34) + ":" +  LONGITUDE$ + ","
+4400 RJSON$ = RJSON$ + CHR$(34) + "aqi" + CHR$(34) + ":" +  AIRQUALITYINDEX$
+4500 RJSON$ = RJSON$ + "}"
+4600 RETURN
+4700 REM SUBROUTINE READS STRING DATA FROM PORT UNTIL NULL CHARACTER
+4800 OUT PORT, PDATA
+4900 RSTRING$ = ""
+5000 C=INP(200)
+5100 IF C = 0 THEN RETURN
+5200 RSTRING$ = RSTRING$ + CHR$(C)
+5300 GOTO 5000
+5400 REM SUBROUTINE DELAYS PROGRAM EXECUTION BY DELAY% SECONDS
+5500 OUT 30, DELAY%
+5600 IF INP(30) = 1 THEN GOTO 5600
+5700 WAIT 31, 1, 1 : REM WAIT FOR PUBLISH JSON PENDING TO GO FALSE
+5800 RETURN
+5900 REM SUBROUTINE PUBLISHES JSON TO AZURE IOT
+6000 LENGTH% = LEN(RJSON$)
+6100 IF LENGTH% = 0 THEN RETURN
+6200 IF LENGTH% > 256 THEN RETURN
+6300 PRINT CHR$(27) + "[94;22;24m" + "PUBLISHING JSON TO AZURE IOT" + CHR$(27) + "[0m"
+6400 PRINT RJSON$
+6500 FOR DATAINDEX% = 1 TO LENGTH%
+6600 OUT 31, ASC(MID$(RJSON$, DATAINDEX%, 1))
+6700 NEXT DATAINDEX%
+6800 OUT 31, 0 : REM TERMINATING NULL CAUSE PUBLISH TO AZURE IOT
+6900 RETURN
+```
