@@ -65,3 +65,6 @@ Here are some CP/M commands to get you started:
     ```cpm
     ren hello.c=hw.c
     ```
+
+## Get started with retro gaming
+
