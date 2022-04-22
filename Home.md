@@ -30,9 +30,9 @@ This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://gi
 
 The **easiest** way to try the Altair emulator is from your web browser. Select the [Altair 8800 emulator](http://aterminal.z8.web.core.windows.net/?altair=altair.australiaeast.azurecontainer.io) link. This will open the Altair web-terminal, select **Connect**, and you'll have 30 minutes to experiment. The web-terminal connects to an instance of the emulator running in an [Azure Container Instance](https://azure.microsoft.com/services/container-instances/).
 
-![The image shows a retro game running in the web terminal](media/retro-game.png)
-
 Then learn about [CPM](01-introduction-to-the-Web-Terminal), software development with [BASIC](11-Microsoft-BASIC-programming), [C](13-C-programming), and [Assembly](14-Assembly-programming), or take a break, and fire up a [retro game](01-introduction-to-the-Web-Terminal#get-started-with-retro-gaming).
+
+![The image shows a retro game running in the web terminal](media/retro-game.png)
 
 ## Running your own Altair
 
