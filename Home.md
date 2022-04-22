@@ -26,13 +26,21 @@ Navigate the wiki sidebar documentation starting with the [Introduction to the W
 
 This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://github.com/AzureSphereCloudEnabledAltair8800/AzureSphereAltair8800_V2) as featured on the Register "[Microsoft adds cloud enablement to 1970s Altair 8800 tech](https://www.theregister.com/2021/07/16/altair_redux/)".
 
-## Supported platforms
+## Test drive retro software development and gaming
+
+The **easiest** way to try the Altair emulator is from your web browser. Select the [Altair 8800 emulator](http://aterminal.z8.web.core.windows.net/?altair=altair.australiaeast.azurecontainer.io) link. This will open the Altair web-terminal, select **Connect**, and you'll have 30 minutes to experiment. The web-terminal connects to an instance of the emulator running in an [Azure Container Instance](https://azure.microsoft.com/services/container-instances/).
+
+![The image shows a retro game running in the web terminal](media/retro-game.png)
+
+Then learn about [CPM](01-introduction-to-the-Web-Terminal), software development with [BASIC](11-Microsoft-BASIC-programming), [C](13-C-programming), and [Assembly](14-Assembly-programming), or take a break, and fire up a [retro game](01-introduction-to-the-Web-Terminal#get-started-with-retro-gaming).
+
+## Running your own Altair
 
 The Altair emulator runs on desktop and device operating systems. The source code is the same, but on devices there are some extended experiences. The Altair emulator has been tested on the following desktop operating systems and devices.
 
-### Supported desktop operating systems
+### Support desktop operating systems
 
-The **easiest** way to run the Altair emulator is on your desktop computer. The Altair emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including, Linux, Windows with [WSL 2](https://docs.microsoft.com/en-us/windows/wsl/install), macOS on Apple Silicon and Intel.
+The Altair emulator runs on [POSIX](https://en.wikipedia.org/wiki/POSIX) compatible operating systems including, Linux, Windows with [WSL 2](https://docs.microsoft.com/en-us/windows/wsl/install), macOS on Apple Silicon and Intel.
 
 ### Supported devices
 
