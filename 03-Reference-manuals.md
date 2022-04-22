@@ -12,6 +12,6 @@ The following is a list of the relevant manuals to get started programing on the
 1. [Intel 8080 Assembly Language Programming Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/8080asm.pdf)
 1. [Intel 8080 Microcomputer Systems User's Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/98-153B_Intel_8080_Microcomputer_Systems_Users_Manual_197509.pdf)
 1. [MicroPro Word-Master Operators Guide](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Word-Master_Manual.pdf)
-1. [Microsoft BASIC-80 Reference Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Microsoft_BASIC-80.pdf)
+1. [Microsoft BASIC-80 Reference Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/BASIC-80_MBASIC_Reference_Manual_text.pdf)
 1. [Microsoft Link-80 Loader Reference Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Microsoft_L80_Linker.pdf)
 1. [Microsoft Macro-80 Assembler Reference Manual](https://github.com/AzureSphereCloudEnabledAltair8800/Altair8800.manuals/blob/master/Microsoft_M80_Assembler.pdf)
