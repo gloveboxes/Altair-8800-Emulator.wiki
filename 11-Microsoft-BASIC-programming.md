@@ -91,7 +91,7 @@ The BASIC language has support for Intel 8080 CPU input and output ports instruc
 
 For more information about Intel 8080 IO port mappings, refer to [Intel 8080 input and output ports](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/wiki#intel-8080-input-and-output-ports).
 
-The following BASIC program is the listing of *TIME.BAS* using color escape codes.
+The following BASIC program is the listing of *TIME.BAS*. The Time app uses color escape codes to control text colors.
 
 ```basic
 10 WIDTH 100
