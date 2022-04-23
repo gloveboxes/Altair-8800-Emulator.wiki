@@ -23,7 +23,7 @@ Complete the following steps:
 
 The Altair project requires the following packages:
 
-1. [libuv](http://docs.libuv.org/en/v1.x/design.html) event loop library.
+1. [libevent](https://man7.org/linux/man-pages/man3/event.3.html) event loop library.
 1. SSL Development.
 1. [OSSP uuid](http://www.ossp.org/pkg/lib/uuid/)
 1. C compiler and debugging tools.
@@ -36,7 +36,7 @@ Follow these steps to install the required packages.
 1. Run the following command to install the required packages
 
     ```bash
-    sudo apt-get install -y libuv1.dev cmake build-essential gdb curl libcurl4-openssl-dev libssl-dev uuid-dev ca-certificates git libi2c-dev
+    sudo apt-get install -y libevent-dev cmake build-essential gdb curl libcurl4-openssl-dev libssl-dev uuid-dev ca-certificates git libi2c-dev
     ```
 
 ## Linux desktop users
@@ -47,7 +47,7 @@ Follow these steps to install the required packages.
 1. Run the following command to install the required packages
 
     ```bash
-    sudo apt-get install -y libuv1.dev cmake build-essential gdb curl libcurl4-openssl-dev libssl-dev uuid-dev ca-certificates git libi2c-dev
+    sudo apt-get install -y libevent-dev cmake build-essential gdb curl libcurl4-openssl-dev libssl-dev uuid-dev ca-certificates git libi2c-dev
     ```
 
 ### macOS users
@@ -70,7 +70,7 @@ Follow these steps to install the required packages.
 1. Run the following command to install the required packages.
 
     ```bash
-    brew install libuv openssl ossp-uuid
+    brew install libevent openssl ossp-uuid
     ```
 
 ## Raspberry Pi users
@@ -90,7 +90,7 @@ The easiest way to install Raspberry Pi OS is to use the latest version of the [
 1. From the SSH session, run the following command to install the required packages
 
     ```bash
-    sudo apt-get install -y libuv1.dev cmake build-essential gdb curl libcurl4-openssl-dev libssl-dev uuid-dev ca-certificates git libi2c-dev
+    sudo apt-get install -y libevent-dev cmake build-essential gdb curl libcurl4-openssl-dev libssl-dev uuid-dev ca-certificates git libi2c-dev
     ```
 
 ### Raspberry Pi Sense HAT support
@@ -143,7 +143,7 @@ Test that you can build the Altair 8800 project.
     cd AltairHL_emulator && \
     mkdir -p build && \
     cmake -B build && \
-    cmake --build build --config release --target all && \
+    cmake --build build --config release --target all -j 4 && \
     cd ..
     ```
 
