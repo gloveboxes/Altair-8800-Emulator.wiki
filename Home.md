@@ -228,7 +228,7 @@ The following code snippets use the Intel 8080 IO ports. The code samples includ
 
 ### Assembler access to Intel 8080 IO Ports
 
-The following assembly code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the sleep.asm sample included on drive A: of the Altair emulator.
+The following assembly code demonstrates the use of the Intel 8080 IO port 30 timer. The code sets a 2 second delay, and then waits for the timer to expire. This is a snippet of the sleep.asm sample included on drive A: of the Altair emulator.
 
 ```asm
       ORG 0100H   ;CP/M base of TPA (transient program area)
@@ -243,7 +243,7 @@ BACK: RET
 
 ### BSD C access to Intel 8080 IO Ports
 
-The following C code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the hw.c sample included on drive A: of the Altair emulator.
+The following C code demonstrates the use of the Intel 8080 IO port 30 timer. The code sets a 1 second delay, and then waits for the timer to expire. This is a snippet of the hw.c sample included on drive A: of the Altair emulator.
 
 ```c
 outp(30,1);      /* Enable delay for 1 second */
@@ -252,7 +252,7 @@ while(inp(30));  /* Wait for delay to expire */
 
 ### BASIC access to Intel 8080 IO Ports
 
-The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer. This is a snippet of the COUNT.BAS sample included on drive A: of the Altair emulator.
+The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer. The code sets a 1 second delay, and then waits for the timer to expire. This is a snippet of the COUNT.BAS sample included on drive A: of the Altair emulator.
 
 ```basic
 900 REM This sleep subroutine sleeps or delays for 1 second
