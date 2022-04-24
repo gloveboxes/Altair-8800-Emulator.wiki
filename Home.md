@@ -131,7 +131,7 @@ The following tables shows output port numbers and port data values. Typically, 
 | 41   | 0     | System tick count |
 | 42   | 0     | Current [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) date and time |
 | 43   | 0     | Current local date and time |
-| 44   | 0     | Random number seed between -32000 and 32000 |
+| 44   | 0     | Generates a random number between -32000 and 32000 |
 
 #### Weather ports
 
