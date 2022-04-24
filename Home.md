@@ -28,7 +28,7 @@ This project is based on the [Azure Sphere Cloud-Enabled Altair 8800](https://gi
 
 ## Test drive retro software development and gaming
 
-The **easiest** way to try the Altair emulator is from your web browser. Select the [Altair 8800 emulator](http://aterminal.z8.web.core.windows.net/?altair=altair.australiaeast.azurecontainer.io) link. The Altair web terminal will open, select **Connect** to start a 30-minute session. The web terminal connects to an instance of the emulator running in an [Azure Container Instance](https://azure.microsoft.com/services/container-instances/).
+The **easiest** way to try the Altair emulator is from your web browser. Select the following link, [Altair 8800 emulator](http://aterminal.z8.web.core.windows.net/?altair=altair.australiaeast.azurecontainer.io), and open in a new browser tab. The Altair web terminal will open, select **Connect** to start a 30-minute session. The web terminal connects to an instance of the emulator running in an [Azure Container Instance](https://azure.microsoft.com/services/container-instances/).
 
 Then learn about [CPM](01-introduction-to-the-Web-Terminal), software development with [BASIC](11-Microsoft-BASIC-programming), [C](13-C-programming), and [Assembly](14-Assembly-programming) using climate data sourced from [Open Weather Map](https://openweathermap.org/). Or take a break, and fire up a [retro game](01-introduction-to-the-Web-Terminal#get-started-with-retro-gaming).
 
