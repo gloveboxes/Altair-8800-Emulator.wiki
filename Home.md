@@ -36,7 +36,7 @@ Then learn about [CPM](01-introduction-to-the-Web-Terminal), software developmen
 
 The following limitations apply to test-drive:
 
-1. You'll lose any changes you make when you disconnect or close the web terminal.
+1. You'll lose any changes you make when you disconnect or close the test-drive web terminal.
 1. Only one person at a time can connect to the test-drive emulator. If you can't connect, then try again in 30-minutes.
 
 ## Running your own Altair
