@@ -42,7 +42,7 @@ There are two Altair Docker images. The first is for general use on 64-bit [Linu
 Run the following command to start the Altair emulator Docker image. This command will load the environment file and map the ports for the web terminal.
 
 ```bash
-docker run -d --env-file ~/altair.env -p 8081:8081 -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
+docker run -d --env-file ~/altair.env -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
 ```
 
 ### Raspberry Pi with Pi Sense HAT users
