@@ -132,7 +132,46 @@ Run the following commands to clone the Altair8800 emulator repo to your compute
     cd Altair8800 && git submodule update --init --recursive
     ```
 
-### Build the Altair 8800 emulator
+## Build the Altair 8800 emulator from Visual Studio Code
+
+### Install Visual Studio Code
+
+1. Install [Visual Studio Code](https://code.visualstudio.com&azure-portal=true).
+
+You need to pass the IoT Central and derived device key to your application.
+
+1. Open a Terminal command prompt.
+    If you are using Windows Subsystem for Linux then open a WSL command prompt.
+1. Go to the *Altair8800/AltairHL_emulator* folder
+1. Run the following command to open the folder with VS Code.
+
+    ```bash
+    code .
+    ```
+
+1. Install the following Visual Studio Code extensions:
+    - If using WSL, then install the [Visual Studio Code Remote-WSL extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl&azure-portal=true).
+    - [Visual Studio Code CodeLLDB extension](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb)
+    - [CMake Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
+    - [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+
+1. Open the .vscode/launch.json file in VS Code.
+1. Update the [args] json property for the build configuration.
+1. Add the following information.
+
+    - DPS or IoT Central ID Scope.
+    - Device ID.
+    - Derived device key.
+    - Network interface, eg wlan0, eth0.
+    - CopyX HTTP Server URL.
+
+    **"args": ["-s", "<YOUR_SCOPE_ID>", "-d", "<YOUR_DEVICE_ID>", "-k", "<YOUR_DERIVED_DEVICE_KEY>", "-n", "<YOUR_NETWORK_INTERFACE>", "-o", "<YOUR_OPEN_WEATHER_MAP_API_KEY>", "-u", "<COPYX_URL>" ],**
+
+1. Save the launch.json file.
+1. Select the **GCC** or **Clang** Kit.
+1. Press <kbd>F5</kbd> to compile and launch the Altair emulator.
+
+## Build the Altair 8800 emulator from the command line
 
 Test that you can build the Altair 8800 project.
 
@@ -149,31 +188,35 @@ Test that you can build the Altair 8800 project.
 
 1. Check the build completion message to confirm a successful build. The build completion message will be similar to `[100%] Built target serializer`. If the build process fails, check that you installed all the required packages.
 
-1. Close the command prompt.
+### Run the Altair emulator from the command line
 
-## Altair and Docker users
+1. From a terminal window, go to the *Altair8800/AltairHL_emulator* folder that you cloned to your computer.
+1. Before you start the emulator, you need the following information.
 
-Ensure you have Docker installed on your computer or device. For more information on installing docker then review the [Install Docker Engine](https://docs.docker.com/engine/install/) documentation.
+    1. ID_SCOPE: Azure IoT Central ID Scope
+    1. DEVICE_ID: Azure IoT Central Device ID
+    1. DERIVED_KEY: Azure IoT Central Device Derived Key
+    1. OPEN_WEATHER_MAP_API_KEY: Open Weather Map API Key
+    1. NETWORK_INTERFACE: Network interface name. eg wlan0, eth0
+    1. COPYX_URL: CopyX HTTP Server URL
 
-### Docker convenience scripts
-
-Docker have [convenience scripts](https://docs.docker.com/engine/install/debian/) for install Docker on Debian/Ubuntu/Raspberry Pi OS.
-
-```bash
- curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
- ```
-
-### Manage Docker as a non-root user
-
-Review the [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) document.
-
-1. Grant the current user Docker rights
+1. To start the emulator, run the following command.
 
     ```bash
-    sudo usermod -aG docker $USER
+    ./build/Altair_emulator -s ID_SCOPE -d DEVICE_ID -k DERIVED_KEY -o OPEN_WEATHER_MAP_API_KEY -n NETWORK_INTERFACE -u COPYX_URL
     ```
 
-1. Reboot the system.
+    To start the emulator and configure *copyx* to use the Retro Games repo, run the following command.
+
+    ```bash
+    ./build/Altair_emulator -s ID_SCOPE -d DEVICE_ID -k DERIVED_KEY -o OPEN_WEATHER_MAP_API_KEY -n NETWORK_INTERFACE -u https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main
+    ```
+
+    To run the emulator as a background task.
+
+    ```bash
+    nohup ./build/Altair_emulator -s ID_SCOPE -d DEVICE_ID -k DERIVED_KEY -o OPEN_WEATHER_MAP_API_KEY -n NETWORK_INTERFACE -u https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main &
+    ```
 
 ### Build the Altair 8800 docker image
 
@@ -195,12 +238,6 @@ docker pull glovebox/altair8800-pisense
 
 From a Terminal window, run the following commands.
 
-Install the git client
-
-```bash
-sudo apt install git
-```
-
 1. Clone the repo
 
     ```bash
@@ -210,17 +247,52 @@ sudo apt install git
 1. Go to the Altair repo folder on your computer.
 
     ```bash
-    cd Altair8800
+    cd Altair8800/Docker
     ```
 
-1. Raspberry Pi users. Run the following command if you have a Pi Sense Hat attached to your Raspberry Pi.
+1. Raspberry Pi Sense HAT user. Enable the Pi Sense HAT.
 
    ```bash
-   sed -i 's/#<REMOVE_THIS_COMMENT_TO_ENABLE_PI_SENSE_HAT>//g' Docker/dockerfile
+   sed -i 's/#<REMOVE_THIS_COMMENT_TO_ENABLE_PI_SENSE_HAT>//g' dockerfile
    ```
 
-1. Build the docker image
+1. If running the emulator as a shared service, then enable cloud service.
+
+   ```bash
+   sed -i 's/#<REMOVE_THIS_COMMENT_TO_ENABLE_CLOUD>//g' dockerfile
+   ```
+
+## Build docker images
+
+First clear the Docker Buildx cache
+
+```bash
+docker buildx prune -a
+```
+
+### Altair on ARM64 and AMD64
+
+```bash
+docker buildx build . --platform linux/arm64,linux/amd64 --tag YOUR_DOCKER_ID/altair8800:latest --push
+```
+
+### Altair on ARM64 with Pi Sense HAT
+
+```bash
+docker buildx build . --platform linux/arm64 --tag YOUR_DOCKER_ID/altair8800-pisense:latest --push
+```
+
+### Altair as a shared service
+
+```bash
+docker buildx build . --platform linux/arm64,linux/amd64 --tag YOUR_DOCKER_ID/altair8800-cloud:latest --push
+```
+
+## Trouble shooting Raspberry Pi issues
+
+1. Ensure strong WiFi connection
+1. Disabling the WiFi power management can improve stability
 
     ```bash
-    docker build --pull --rm -f "Docker/dockerfile" -t altair8800:latest "Docker"
+    sudo iw wlan0 set power_save off
     ```
