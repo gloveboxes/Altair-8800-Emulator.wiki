@@ -39,21 +39,15 @@ There are two Altair Docker images. The first is for general use on 64-bit [Linu
 
 ### General Linux, macOS, Windows, and Raspberry Pi users
 
-Run the following command to start the Altair emulator. This will map the CopyX folder into the Altair 8800 emulator container and map the ports for the web terminal. Replace the Australia/Sydney time zone with your local time zone.
+Run the following command to start the Altair emulator. This command will:
+
+1. Map the CopyX HTTP Server to the GitHub repo of retro games
+1. Map the ports for the web terminal.
+1. Set the Docker container time zone. Replace the Australia/Sydney time zone with your local time zone.
 
 ```bash
-docker run -e TZ=Australia/Sydney -d -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
+docker run -e TZ=Australia/Sydney -e COPYX_URL=https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main -d -p 8082:8082 --name altair8800 --rm glovebox/altair8800:latest
 ```
-
-<!-- ### Disable Raspberry Pi WiFi power management
-
-If you are running the Altair emulator on a Raspberry Pi, then disable WiFi Power management to improve network stability.
-
-```bash
-sudo iwconfig wlan0 power off
-```
-
-To disable power management on reboot, refer to [preventing the WiFi module from going to sleep](https://www.heelpbook.net/2021/raspberry-pi-4-preventing-wifi-module-to-go-to-sleep-mode/). -->
 
 ### Raspberry Pi with Pi Sense HAT users
 
@@ -70,10 +64,15 @@ From the command prompt, run the following command to enable I2C support for the
 sudo raspi-config nonint do_i2c 0
 ```
 
-From the command prompt, run the following command to download and run the Docker image with Pi Sense HAT support. Replace the Australia/Sydney time zone with your local time zone.
+Run the following command to start the Altair emulator. This command will:
+
+1. Map the CopyX HTTP Server to the GitHub repo of retro games
+1. Map the ports for the web terminal.
+1. Set the Docker container time zone. Replace the Australia/Sydney time zone with your local time zone.
+1. Starts the Docker container in privileged mode so the emulator can control the Pi Sense HAT panel LEDs.
 
 ```bash
-docker run -e TZ=Australia/Sydney -d --privileged -p 8082:8082 --name altair8800 --rm glovebox/altair8800-pisense:latest
+docker run -e TZ=Australia/Sydney -e COPYX_URL=https://raw.githubusercontent.com/AzureSphereCloudEnabledAltair8800/RetroGames/main -d --privileged -p 8082:8082 --name altair8800 --rm glovebox/altair8800-pisense:latest
 ```
 
 ## Open the Web Terminal

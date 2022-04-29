@@ -68,3 +68,24 @@ Here are some CP/M commands to get you started:
 
 ## Get started with retro gaming
 
+## How to copy a retro game to the CP/M filesystem
+
+If you configured the Altair emulator COPYX_URL to use the [Retro Games](https://github.com/AzureSphereCloudEnabledAltair8800/RetroGames) repo, then you can copy games to the Altair emulator.
+
+![](media/retro-games-snippet.png)
+
+The following is an example of copying the `love.bas` game to the CP/M filesystem using the CP/M `copyx` command.
+
+```cpm
+copyx love.bas
+```
+
+Note, a lot of the games depend on **MENU.BAS**, so be sure to copy MENU.BAS to the emulator.
+
+```cpm
+copyx menu.bas
+```
+
+### Acknowledgements
+
+This list of games was made possible by the dedicated work of [CP/M Games](http://www.retroarchive.org/cpm/games/games.htm) and [Vintage BASIC](http://www.vintage-basic.net/games.html).
