@@ -20,7 +20,7 @@ az login
 
 ### Generate list of Azure locations
 
-List the Azure Locations to determine the location closest to you.ß
+List the Azure Locations to determine the location closest to you.
 
 ```bash
 az account list-locations -o table
@@ -31,20 +31,20 @@ az account list-locations -o table
 The following command will create a resource group at location **westus**. Replace this location with your preferred location from the location list. A resource group is an administrative unit that keeps all related services together.
 
 ```bash
-az group create --name ClimateMonitor --location <YOUR_PREFERRED_LOCATION>
+az group create --name ClimateMonitor --location westus
 ```
 
-## Create a namespace environment variable
+<!-- ## Create a namespace environment variable
 
-Several resources to be created must be globally unique. Create an evironment variable to be appended to resource names to make them unique. For example you could use the first part of your email address, a nickname, random numbers.
+Several resources to be created must be globally unique. Create an environment variable to be appended to resource names to make them unique. For example you could use the first part of your email address, a nickname, random numbers.
 
 From the command prompt, create an environment variable. This environment variable is used for creating Azure resources. The text you choose must be made up of **lowercase** letters or numbers only.
 
 ```bash
 export APPEND=<email, nickname, random numbers>
-```
+``` -->
 
-## Create a weather Event Hub namespace
+<!-- ## Create a weather Event Hub namespace
 
 From the command prompt, create an Event Hub namespace. Note, this command could take up to **five minutes** to complete.
 
@@ -64,15 +64,38 @@ az eventhubs eventhub create --name weather-hub --resource-group ClimateMonitor 
 
 ```bash
 az eventhubs eventhub authorization-rule create --eventhub-name weather-hub --name iot-central --namespace-name weather-eh-$APPEND --resource-group ClimateMonitor --rights Send
-```
+``` -->
 
 ## Create an Azure Storage account
 
+Climate data from the Altair emulator will be stored in an Azure Storage Account for analysis.
+
+### Create an Azure Storage account environment variable
+
+An Azure Storage Account must have a globally unique name. Append lower case characters to the end of **weatherstorage**. For example, a unique Azure Storage Account name could be **weatherstoragedng**.
+
+Run the following command to create a Azure Storage account environment variable.
+
 ```bash
-az storage account create -n weatherstorage$APPEND -g ClimateMonitor --sku Standard_LRS
+export ACCOUNT_NAME=weatherstorage<append_initials_or_nickname>
 ```
 
-## Create an Azure Stream Analytics Job
+### Create the Azure Storage Account
+
+```bash
+az storage account create -n $ACCOUNT_NAME -g ClimateMonitor --sku Standard_LRS
+```
+
+## Get the Azure Storage Account connection string
+
+```bash
+az storage account show-connection-string -n $ACCOUNT_NAME -g ClimateMonitor 
+```
+
+Save the Azure Storage Account connection string somewhere safe as you'll need it when exporting data from IoT Central.
+
+
+<!-- ## Create an Azure Stream Analytics Job
 
 For more information, refer to the [Azure Stream Analytics documentation](https://docs.microsoft.com/azure/stream-analytics/)
 
@@ -102,4 +125,4 @@ There should be three resources listed
     az eventhubs eventhub authorization-rule keys list --resource-group ClimateMonitor --namespace-name weather-eh-$APPEND --eventhub-name weather-hub --name iot-central --query primaryConnectionString
     ```
 
-1. Save the weather-hub primary connection string somewhere safe as you'll need it when exporting data from IoT Central.
+1. Save the weather-hub primary connection string somewhere safe as you'll need it when exporting data from IoT Central. -->
