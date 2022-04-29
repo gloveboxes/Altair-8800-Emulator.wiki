@@ -178,3 +178,18 @@ To publish the template to the Azure IoT Central application, select the **Publi
     ![The image shows the IoT Central device tab](media/iot-central-device-tabs.png)
 
     <!-- :::image type="content" source="../media/iot-central-device-tabs.png" alt-text="Screenshot that highlights the available tabs for customizing your device properties."::: -->
+
+## Explore climate data from IoT Central
+
+You can explore and analyze data from Azure IoT Central. 
+
+1. On the left pane, select **Data explorer**.
+1. Select the **+ New Query**.
+1. Select the Climate monitor **Device group**.
+1. Select the temperature **Telemetry**.
+1. Select **Group by** Device ID.
+1. Select **Analyze**.
+1. Select the data time frame you would like to explore.
+1. Select data time frame you would like to zoom into.
+
+![This image shows the data explorer visualization](media/iot-central-data-explorer.png)
