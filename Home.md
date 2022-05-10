@@ -210,7 +210,7 @@ Typically, input ports will read data loaded by an output port.
 
 | Port | Description |
 |------|-------------|
-| 30   | Query milliseconds timer status. Enabled or expired (true or false) |
+| 29   | Query milliseconds timer status. Enabled or expired (true or false) |
 | 30   | Query seconds timer status. Enabled or expired (true or false) |
 | 31   | Query publish json pending status. Enabled or expired (true or false) |
 | 32   | Query publish weather pending status. Enabled or expired (true or false) |
