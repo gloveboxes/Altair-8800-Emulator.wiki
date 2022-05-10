@@ -126,6 +126,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data  | Loads |
 |------|-------|:---------|
+| 29   | 0-255 | Set timer period in milliseconds |
 | 30   | 0-255 | Set timer period in seconds |
 | 33   | ASCII | CopyX filename |
 | 41   | 0     | System tick count |
@@ -209,7 +210,8 @@ Typically, input ports will read data loaded by an output port.
 
 | Port | Description |
 |------|-------------|
-| 30   | Query timer status. Enabled or expired (true or false) |
+| 30   | Query milliseconds timer status. Enabled or expired (true or false) |
+| 30   | Query seconds timer status. Enabled or expired (true or false) |
 | 31   | Query publish json pending status. Enabled or expired (true or false) |
 | 32   | Query publish weather pending status. Enabled or expired (true or false) |
 | 33   | CopyX end-of-file (true or false) |
