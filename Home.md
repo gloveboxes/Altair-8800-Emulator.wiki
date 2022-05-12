@@ -204,6 +204,18 @@ The following tables shows output port numbers and port data values. Typically, 
 | 63   | 0      | Loads onboard temperature |
 | 63   | 1      | Loads onboard pressure |
 
+
+#### Display 8x8 LED panel ports
+
+| Port | Port data  | Loads |
+|------|-------|:---------|
+| 80   | 0, 1, 2 | 0 = Bus mode, 1 = Font mode, 2 = Bitmap mode 
+| 81   | 0, 1, 2 | 8x8 LED Panel RGB color. 0 = Red, 1 = Green, 2 = Blue |
+| 82   | 0..255 | Set 8x8 LED Panel Red palette |
+| 83   | 0..255 | Set 8x8 LED Panel Green palette |
+| 84   | 0..255 | Set 8x8 LED Panel Blue palette |
+| 85   | 0..255 | Display ASCII character |
+
 ### Input ports
 
 Typically, input ports will read data loaded by an output port.
