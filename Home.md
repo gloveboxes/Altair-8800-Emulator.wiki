@@ -268,12 +268,16 @@ while(inp(30));  /* Wait for delay to expire */
 
 The following BASIC code demonstrates the use of the Intel 8080 IO port 30 timer. The code sets a 1 second delay, and then waits for the timer to expire. This is a snippet of the **COUNT.BAS** sample included on drive A: of the Altair emulator.
 
+#### Delay IO ports
+
 ```basic
 900 REM This sleep subroutine sleeps or delays for 1 second
 1000 OUT 30, 1
 1100 WAIT 30, 1, 1
 1200 RETURN
 ```
+
+#### Weather IO ports
 
 The following BASIC code demonstrates the use of Intel 8080 output port 35 to load the current temperature, and input port to read the temperature. This is a snippet of the **WEATHER.BAS** sample included on drive A: of the Altair emulator.
 
@@ -291,4 +295,41 @@ The following BASIC code demonstrates the use of Intel 8080 output port 35 to lo
 5200 IF C = 0 THEN RETURN
 5300 RSTRING$ = RSTRING$ + CHR$(C)
 5400 GOTO 5100
+```
+
+#### Font support
+
+The following example shows how to use the Intel 8080 IO ports to display characters on the Pi Sense HAT or Retro Click 8x8 LED panels. To understand IO ports, refer to the [io_ports.c](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/blob/main/AltairHL_emulator/io_ports.c) source code. This example is included on drive A: in a file named **FONT.BAS**.
+
+```basic
+100 REM 8x8 LED Panel Demo
+200 OUT 80,1 : REM Flip the 8x8 LED panel to FONT mode
+300 FOR J = 1 TO 10
+400 FOR I = 33 TO 122
+500 OUT 81, I MOD 3 : REM Cycle font color
+600 OUT 85, I : REM Display character on the 8x8 LED panel
+700 PRINT CHR$(I)
+800 OUT 29, 250 : WAIT 29, 1, 1 : REM Pause for 250 milliseconds
+900 NEXT I
+1000 NEXT J
+1100 OUT 80,0
+```
+
+#### Azure Sphere Blinky
+
+The following example shows how to use the Intel 8080 IO ports to blink LEDs on an Azure Sphere. To understand IO ports, refer to the [io_ports.c](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/blob/main/AltairHL_emulator/io_ports.c) source code.
+
+```basic
+5 OUT 80, 1 : REM switch display to font mode
+10 WHILE 1=1 : REM Loop forever
+20 OUT 60, 1 : REM switch on the red LED
+30 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+40 OUT 61, 1 : REM switch on the green LED
+50 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+60 OUT 62, 1 : REM switch on the blue LED
+70 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+80 OUT 60, 0 : OUT 61, 0 : OUT 62, 0 : REM Turn off all LEDs
+85 OUT 29, 250 : WAIT 29, 1, 1 : REM delay 250 milliseconds
+90 WEND
+100 OUT 80, 0 : REM switch display to bus mode
 ```

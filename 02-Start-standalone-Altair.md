@@ -31,7 +31,14 @@ Install Docker on your computer.
 
 ## Start the Altair emulator Docker container
 
-The Docker Altair image runs on 64 bit Linux, macOS, Windows, and Raspberry Pi OS. Better still, if you have a Raspberry Pi and a Pi Sense HAT the Altair 8800 front panel address and data bus LEDs will be displayed on the Pi Sense HAT 8x8 LED panel. The address and data bus LEDs give you a visual indication of the state of the Intel 8080 CPU.
+The Docker Altair image runs on 64 bit Linux, macOS, Windows, and Raspberry Pi OS.
+
+## Pi Sense HAT or Retro Click LED panels
+
+If you have a Raspberry Pi and a Pi Sense HAT, or an Azure Sphere with the Retro Click, then the 8x8 LED panels can display:
+
+1. The Altair 8800 front panel address and data bus information. The address and data bus LEDs give you a visual indication of the state of the Intel 8080 CPU.
+1. The Pi Sense HAT and Retro Click 8x8 LED panels can also be switched to *Font* mode. When *Font* is enabled, you can display characters on the LED panels.
 
 ## Start the Altair Docker image
 
