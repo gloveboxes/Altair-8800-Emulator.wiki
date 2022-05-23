@@ -317,7 +317,7 @@ The following example shows how to use the Intel 8080 IO ports to display charac
 
 #### Azure Sphere Blinky
 
-The following example shows how to use the Intel 8080 IO ports to blink LEDs on an Azure Sphere. To understand IO ports, refer to the [io_ports.c](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/blob/main/AltairHL_emulator/io_ports.c) source code.
+The following example shows how to use the Intel 8080 IO ports to blink LEDs on an Azure Sphere. To understand how IO ports are implemented, refer to the [io_ports.c](https://github.com/gloveboxes/Altair8800.Emulator.UN-X/blob/main/AltairHL_emulator/io_ports.c) source code.
 
 ```basic
 5 OUT 80, 1 : REM switch display to font mode
