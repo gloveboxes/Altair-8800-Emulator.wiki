@@ -66,7 +66,7 @@ The Jupyter Notebook will take approx 2 to 5 minutes to execute depending on how
 
 When the Jupyter Notebook has completed, a chart similar to the following image will be displayed.
 
-![The image shows the output from from running the Anomaly Detector Jupyter Notebook.](media/univariate-anomalies.png)
+![The image shows the output from from running the Anomaly Detector Jupyter Notebook.](media/bokeh_plot.png)
 
 ## References
 
