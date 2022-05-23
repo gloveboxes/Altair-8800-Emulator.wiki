@@ -6,6 +6,8 @@ We need to create the following resources:
 1. Azure Stream Analytics Service to process and normalize the data from IoT Central.
 1. Azure Storage to store the data.
 
+For more information, refer to [Create a storage account](https://docs.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-cli).
+
 ## Install the Azure CLI tools
 
 If you haven't installed the Azure CLI tools then follow the [How to install the Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) guide to install the Azure CLI on your computer.
@@ -32,6 +34,34 @@ The following command will create a resource group at location **westus**. Repla
 
 ```bash
 az group create --name ClimateMonitor --location westus
+```
+
+## Create an Azure Storage account
+
+Climate data from the Altair emulator will be stored in an Azure Storage Account for analysis.
+
+### Create an Azure Storage account environment variable
+
+An Azure Storage Account must have a globally unique name. Append lower case characters to the end of **weatherstorage**. For example, a unique Azure Storage Account name could be **weatherstoragedng**.
+
+### Create the Azure Storage Account
+
+```bash
+az storage account create -n weatherstorage<append_unique_letters> -g ClimateMonitor --sku Standard_LRS
+```
+
+## Get the Azure Storage Account connection string
+
+```bash
+az storage account show-connection-string -n <REPLACE_WITH_NAME_OF_STORAGE_ACCOUNT_CREATED> -g ClimateMonitor 
+```
+
+Save the Azure Storage Account connection string somewhere safe as you'll need it when exporting data from IoT Central.
+
+## Create an Azure Storage Account Container
+
+```bash
+az storage container create --name weather --account-name  weatherstorage<append_unique_letters> --connection-string "REPLACE_WITH_STORAGE_ACCOUNT_CONNECTION_STRING"
 ```
 
 <!-- ## Create a namespace environment variable
@@ -66,27 +96,6 @@ az eventhubs eventhub create --name weather-hub --resource-group ClimateMonitor 
 az eventhubs eventhub authorization-rule create --eventhub-name weather-hub --name iot-central --namespace-name weather-eh-$APPEND --resource-group ClimateMonitor --rights Send
 ``` -->
 
-## Create an Azure Storage account
-
-Climate data from the Altair emulator will be stored in an Azure Storage Account for analysis.
-
-### Create an Azure Storage account environment variable
-
-An Azure Storage Account must have a globally unique name. Append lower case characters to the end of **weatherstorage**. For example, a unique Azure Storage Account name could be **weatherstoragedng**.
-
-### Create the Azure Storage Account
-
-```bash
-az storage account create -n weatherstorage<append_unique_letters> -g ClimateMonitor --sku Standard_LRS
-```
-
-## Get the Azure Storage Account connection string
-
-```bash
-az storage account show-connection-string -n <REPLACE_WITH_NAME_OF_STORAGE_ACCOUNT_CREATED> -g ClimateMonitor 
-```
-
-Save the Azure Storage Account connection string somewhere safe as you'll need it when exporting data from IoT Central.
 
 <!-- ## Create an Azure Stream Analytics Job
 
