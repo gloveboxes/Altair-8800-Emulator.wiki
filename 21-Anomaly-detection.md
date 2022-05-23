@@ -60,9 +60,9 @@ Select **Run All** from the Jupyter Notebook memu.
 
 ![The image shows where the Run All button is displayed in VS Code](media/JupyterNotebookRun.png)
 
-The Notebook will take approx 2 to 5 minutes to execute depending on how long you have been running the anomaly BASIC application.
+The Jupyter Notebook will take approx 2 to 5 minutes to execute depending on how long you have been running the anomaly BASIC application.
 
-When completed, a chart similar to the following image will be displayed.
+When the Jupyter Notebook has completed, a chart similar to the following image will be displayed.
 
 ![The image shows the output from from running the Anomaly Detector Jupyter Notebook.](media/univariate-anomalies.png)
 
