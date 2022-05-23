@@ -45,11 +45,11 @@ From Visual Studio Code, open the **Altair8800/AnomalyDetector/AnomalyDetection.
 
 ## Configure the Anomaly Detector Jupyter Notebook
 
-You need to update the following variables in the Jupyter Notebook.
+You need to update the following variables in the first Jupyter Notebook cell.
 
 ```python
-apikey = 'REPLACE_WITH_YOUR_AZURE_ANOMALY_DETECTOR_API_KEY'
-endpoint = 'REPLACE_WITH_YOUR_AZURE_ANOMALY_DETECTOR_API_ENDPOINT'
+apikey = "REPLACE_WITH_YOUR_AZURE_ANOMALY_DETECTOR_API_KEY"
+endpoint = "REPLACE_WITH_YOUR_AZURE_ANOMALY_DETECTOR_API_ENDPOINT"
 device_id = "REPLACE_WITH_YOUR_IOT_CENTRAL_DEVICE_ID"
 blob_conn_str="REPLACE_WITH_YOUR_STORAGE_ACCOUNT_CONNECTION_STRING"
 ```
@@ -62,7 +62,7 @@ Select **Run All** from the Jupyter Notebook memu.
 
 The Notebook will take approx 2 to 5 minutes to execute depending on how long you have been running the anomaly BASIC application.
 
-When completed, a char will be displayed similar to the following chart.
+When completed, a chart similar to the following image will be displayed.
 
 ![The image shows the output from from running the Anomaly Detector Jupyter Notebook.](media/univariate-anomalies.png)
 
