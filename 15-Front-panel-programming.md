@@ -220,3 +220,14 @@ The trace command disassembles while executing the next 20 instructions from the
     ```
 
 1. From the web terminal, select **Ctrl+M** to exit the CPU monitor. This will resume code execution from the current CPU instruction pointer. Depending on what you have been changing in memory, you may need to [reboot CP/M](10-Rebooting-the-Altair).
+
+## Loop example
+
+```text
+Disassemble: Address bus: 0000000100000000 (0x0100), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
+Disassemble: Address bus: 0000000100000001 (0x0101), Data bus 00000011 (0x03)
+Disassemble: Address bus: 0000000100000010 (0x0102), Data bus 00000001 (0x01)
+Disassemble: Address bus: 0000000100000011 (0x0103), Data bus 11000011 (0xc3), JMP adr          (3 byte instruction)
+Disassemble: Address bus: 0000000100000100 (0x0104), Data bus 00000000 (0x00)
+Disassemble: Address bus: 0000000100000101 (0x0105), Data bus 00000001 (0x01)
+``
