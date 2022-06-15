@@ -4,13 +4,11 @@ The goal of the cloud-connected Altair project is to provide a unique blend of [
 
 The [Altair 8800](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true) kick-started the personal computer revolution. Microsoft's first product was [Altair BASIC](https://en.wikipedia.org/wiki/Altair_BASIC?azure-portal=true) written for the Altair 8800 by Bill Gates and Paul Allen. At the time, Altair BASIC was a huge step forward as it allowed people to write programs using a high-level programming language.
 
-The Altair project can run standalone and is a fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development.
+The Altair project can be viewed through three lens:
 
-<!-- What will you learn:
-
-- Low-level machine and Assembly programming.
-- High-level software development with BASIC and C.
-- CPU architectures, and how to extend the Intel 8080 IO ports to integrate with cloud services. -->
+1. Learn how to develop multithreaded event driven IoT applications that scale from [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), to [Raspberry Pis](https://en.wikipedia.org/wiki/Raspberry_Pi), to desktop class computers.
+1. A fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development.
+1. You are interested in retro gaming, and you want to chill playing retro games from yesteryear.
 
 Optionally, the project integrates free weather and pollution cloud services from [Open Weather Map](http://openweathermap.org), along with [Azure IoT Central](https://azure.microsoft.com/en-au/services/iot-central/), and [Azure Anomaly Detection Cognitive Service](https://azure.microsoft.com/services/cognitive-services/anomaly-detector/). The following reports were generated from data published by the Altair emulator using data sourced from Open Weather Map.
 
@@ -209,7 +207,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data  | Loads |
 |------|-------|:---------|
-| 80   | 0, 1, 2 | 0 = Bus mode, 1 = Font mode, 2 = Bitmap mode 
+| 80   | 0, 1, 2 | 0 = Bus mode, 1 = Font mode, 2 = Bitmap mode
 | 81   | 0, 1, 2 | 8x8 LED Panel RGB color. 0 = Red, 1 = Green, 2 = Blue |
 | 82   | 0..255 | Set 8x8 LED Panel Red palette |
 | 83   | 0..255 | Set 8x8 LED Panel Green palette |
