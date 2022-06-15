@@ -6,7 +6,7 @@ The [Altair 8800](https://en.wikipedia.org/wiki/Altair_8800?azure-portal=true) k
 
 The Altair project can be viewed through three lens:
 
-1. Learn how to develop multithreaded event driven IoT applications that scale from [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), to [Raspberry Pis](https://en.wikipedia.org/wiki/Raspberry_Pi), to desktop class computers.
+1. Learn how to develop multithreaded event driven IoT C applications that scale from [microcontrollers](https://en.wikipedia.org/wiki/Microcontroller), to [Raspberry Pis](https://en.wikipedia.org/wiki/Raspberry_Pi), to desktop class computers.
 1. A fantastic safe way to explore machine-level programming, Intel 8080 Assembly programming, along with C and BASIC development.
 1. You are interested in retro gaming, and you want to chill playing retro games from yesteryear.
 
