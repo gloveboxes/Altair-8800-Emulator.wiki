@@ -209,6 +209,11 @@ The following tables shows output port numbers and port data values. Typically, 
 | 64   | 4      | Stop the accelerometer readings |
 | 64   | 5      | One off accelerometer reading |
 
+#### General ports
+
+| Port | Port data  | Loads |
+|------|-------|:---------|
+| 70   | 0     | Loads Altair emulator version |
 
 #### Display 8x8 LED panel ports
 
