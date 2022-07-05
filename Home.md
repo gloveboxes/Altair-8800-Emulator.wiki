@@ -213,7 +213,7 @@ The following tables shows output port numbers and port data values. Typically, 
 
 | Port | Port data  | Loads |
 |------|-------|:---------|
-| 70   | 0     | Loads Altair emulator version |
+| 70   | 0     | Loads Altair emulator version number |
 
 #### Display 8x8 LED panel ports
 
