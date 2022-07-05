@@ -201,6 +201,13 @@ The following tables shows output port numbers and port data values. Typically, 
 | 62   | 1 or 0 | Turn Blue LED on or off |
 | 63   | 0      | Loads onboard temperature |
 | 63   | 1      | Loads onboard pressure |
+| 63   | 2      | Loads onboard light sensor |
+| 64   | 0      | Loads accelerometer X axis |
+| 64   | 1      | Loads accelerometer Y axis |
+| 64   | 2      | Loads accelerometer Z axis |
+| 64   | 3      | Calibrate then start accelerometer readings |
+| 64   | 4      | Stop the accelerometer readings |
+| 64   | 5      | One off accelerometer reading |
 
 
 #### Display 8x8 LED panel ports
